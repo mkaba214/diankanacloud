@@ -1870,6 +1870,7 @@ function renderAskSuggestions(){
 
 // Shown when the site doesn't have the answer: say so plainly and invite the reader to tell us.
 let contactPrefill = '';
+let contactAutoText = '';   // what was last auto-filled into the contact message
 function unknownNotice(question, nothing){
   const c = el('div','mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4');
   c.appendChild(el('p','font-semibold mb-1', nothing
@@ -2384,8 +2385,12 @@ function render(){
     stopComments();
     if(hash === 'contact'){
       initFirebase().catch(()=>{});
+      // A prefill (banner, unanswered AI question) only applies to the click that set it:
+      // opening Contact any other way removes the auto-filled text, unless the visitor added to it.
       const ta = document.getElementById('contact-message');
-      if(contactPrefill && ta && !ta.value.trim()) ta.value = contactPrefill;
+      if(ta && (!ta.value.trim() || ta.value === contactAutoText)){
+        ta.value = contactAutoText = contactPrefill;
+      }
       contactPrefill = '';
     }
     if(PAGES.includes(hash)){
