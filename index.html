@@ -57,6 +57,15 @@
 <body class="min-h-screen">
 <div class="flag-stripe"></div>
 
+<!-- PARTNER BANNER: call for partners and sponsors, links to Contact (prefills the message) -->
+<div id="partner-banner" class="bg-[var(--teal)] text-white text-xs sm:text-sm">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 text-center leading-snug">
+    <span aria-hidden="true">🤝</span>
+    <span class="i18n" data-fr="Universités, institutions, ONG et entreprises : devenez partenaire ou sponsor de Diankana Cloud." data-en="Universities, institutions, NGOs and companies: become a Diankana Cloud partner or sponsor.">Universités, institutions, ONG et entreprises : devenez partenaire ou sponsor de Diankana Cloud.</span>
+    <a href="/contact/" onclick="partnerPrefill()" class="font-semibold underline underline-offset-2 whitespace-nowrap hover:text-[var(--sun)] i18n" data-fr="Nous contacter →" data-en="Contact us →">Nous contacter →</a>
+  </div>
+</div>
+
 <!-- HEADER -->
 <header class="sticky top-0 z-40 bg-[var(--paper)]/95 backdrop-blur border-b border-black/5">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
@@ -2014,6 +2023,11 @@ async function askBot(){
 
 /* ---------------- CONTACT (messages stored in Firestore "messages"; read them in the Firebase console) ---------------- */
 const CONTACT_EMAIL = 'contact@diankanacloud.com';
+
+// Partner banner: start the contact message so the request is easy to spot in the inbox.
+function partnerPrefill(){
+  contactPrefill = T('Partenariat / sponsoring : ','Partnership / sponsorship: ');
+}
 
 async function submitContact(e){
   e.preventDefault();
