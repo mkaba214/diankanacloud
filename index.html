@@ -217,9 +217,12 @@
 <section id="view-about" class="view py-10 sm:py-14">
   <div class="grid md:grid-cols-3 gap-10 items-start">
     <div class="md:col-span-1">
-      <img src="/img/mohamed-kaba.jpg" alt="Mohamed Adama Kaba" width="160" height="160" class="w-40 h-40 rounded-2xl object-cover shadow-sm">
+      <!-- photo, name and title centred together; the block is as wide as the name -->
+      <div class="w-fit max-w-full mx-auto md:mx-0 text-center">
+      <img src="/img/mohamed-kaba.jpg" alt="Mohamed Adama Kaba" width="160" height="160" class="w-40 h-40 mx-auto rounded-2xl object-cover shadow-sm">
       <h2 class="font-display font-700 text-2xl mt-4">Mohamed Adama Kaba</h2>
       <p class="text-sm text-[var(--teal-dark)] font-semibold i18n" data-fr="Fondateur, Diankana Cloud" data-en="Founder, Diankana Cloud">Fondateur, Diankana Cloud</p>
+      </div>
     </div>
     <div class="md:col-span-2 space-y-4 text-[var(--ink)]/80 leading-relaxed">
       <p class="i18n"
