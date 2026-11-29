@@ -10,6 +10,42 @@ const INBOX = 'contact@diankanacloud.com';
 const SENDER = { name: 'Diankana Cloud', email: INBOX };
 
 const BREVO_TIMEOUT_MS = 10000;
+
+// "I'm not a robot" checkbox: public reCAPTCHA checkbox key, same value as
+// RECAPTCHA_CHECKBOX_KEY in index.html. While null, messages aren't checked.
+const CAPTCHA_SITE_KEY = '6LerhTguAAAAAD84yR3Hs-e_Fa3znx5oQQnra2FZ';
+const CAPTCHA_HOSTS = ['diankanacloud.com', 'www.diankanacloud.com'];
+const CAPTCHA_TIMEOUT_MS = 8000;
+
+// Asks reCAPTCHA Enterprise whether the checkbox token is real, fresh and from our
+// site. Returns 'ok', 'captcha-missing', 'captcha-invalid' or 'captcha-error'.
+// getAccessToken returns an OAuth token for the function's service account.
+async function checkCaptcha({ token, projectId, getAccessToken, fetchImpl = fetch, siteKey = CAPTCHA_SITE_KEY }) {
+  if (!siteKey) return 'ok';
+  if (typeof token !== 'string' || !token || token.length > 4000) return 'captcha-missing';
+  try {
+    const access = await getAccessToken();
+    const res = await fetchImpl(`https://recaptchaenterprise.googleapis.com/v1/projects/${projectId}/assessments`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${access}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ event: { token, siteKey } }),
+      signal: AbortSignal.timeout(CAPTCHA_TIMEOUT_MS),
+    });
+    if (!res.ok) return 'captcha-error';
+    const t = (await res.json()).tokenProperties || {};
+    return t.valid && CAPTCHA_HOSTS.includes(t.hostname) ? 'ok' : 'captcha-invalid';
+  } catch (e) {
+    return 'captcha-error';
+  }
+}
+
+// OAuth token of the function's service account, from the metadata server.
+async function metadataAccessToken(fetchImpl = fetch) {
+  const res = await fetchImpl('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token',
+    { headers: { 'Metadata-Flavor': 'Google' }, signal: AbortSignal.timeout(3000) });
+  if (!res.ok) throw new Error(`metadata ${res.status}`);
+  return (await res.json()).access_token;
+}
 // Brevo's free plan sends 300 emails a day; anyone can post the form, so a flood
 // of messages stops being emailed after this many (they are still in Firestore).
 const DAILY_CAP = 100;
@@ -87,4 +123,4 @@ async function mailMessage({ data, id, apiKey, cap, fetchImpl = fetch, now = Dat
   }
 }
 
-module.exports = { DailyCap, buildEmail, mailMessage, INBOX, DAILY_CAP };
+module.exports = { DailyCap, buildEmail, mailMessage, checkCaptcha, metadataAccessToken, CAPTCHA_SITE_KEY, INBOX, DAILY_CAP };

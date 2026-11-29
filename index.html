@@ -47,10 +47,14 @@
   .scroller::-webkit-scrollbar{height:6px;}
   .scroller::-webkit-scrollbar-thumb{background:#cbd2da;border-radius:99px;}
   .lang-pill{transition:all .15s ease;}
-  /* reCAPTCHA badge: Firebase App Check renders it into the first element with id
-     fire_app_check_[DEFAULT], which is the slot in the contact form; show it there, inline. */
+  /* reCAPTCHA: Firebase App Check renders its invisible badge into the first element with id
+     fire_app_check_[DEFAULT] (the slot in the contact form). It shows there, inline, only while the
+     "I'm not a robot" checkbox is off; once the checkbox is on, the checkbox carries the branding. */
   .grecaptcha-badge{visibility:hidden;}
   .recaptcha-slot .grecaptcha-badge{visibility:visible;position:static !important;right:auto !important;bottom:auto !important;box-shadow:0 0 4px rgba(0,0,0,.25) !important;}
+  .has-checkbox .recaptcha-slot{display:none;}
+  /* the checkbox is 304px wide; shrink it a little on the narrowest phones */
+  @media (max-width: 380px){ #contact-captcha{transform:scale(.88);transform-origin:0 0;height:69px;} }
   /* Ad spaces stay hidden until AdSense is approved and real ad units are added. */
   .ad-slot{display:none !important;}
   mark.hl{background:#fbe9a8;color:inherit;border-radius:3px;padding:0 2px;}
@@ -266,6 +270,7 @@
     <textarea id="contact-message" required maxlength="5000" rows="4" placeholder="Message" class="w-full border border-black/15 rounded-lg px-3 py-2.5 text-sm"></textarea>
     <!-- honeypot: hidden from people, bots tend to fill it -->
     <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div id="contact-captcha" class="empty:hidden"></div>
     <button id="contact-submit" class="px-5 py-2.5 rounded-lg bg-[var(--teal)] text-white text-sm font-semibold disabled:opacity-60 i18n" data-fr="Envoyer" data-en="Send">Envoyer</button>
     <p id="contact-note" class="text-sm hidden" role="status"></p>
     <!-- Firebase App Check renders the reCAPTCHA badge here (same id it looks up) -->
@@ -2061,15 +2066,21 @@ async function submitContact(e){
     return false;
   }
   if(!name || !email || !message) return false;
+  if(RECAPTCHA_CHECKBOX_KEY && captchaWidget !== null && !captchaToken){
+    show(false, T("Cochez la case « Je ne suis pas un robot ».", "Please tick \"I'm not a robot\"."));
+    return false;
+  }
   btn.disabled = true;
   try{
     await initFirebase();
     const {f, db} = fb;
     await f.addDoc(f.collection(db,'messages'), {
       name: name.slice(0,100), email: email.slice(0,200), message: message.slice(0,5000),
-      lang: LANG, createdAt: f.serverTimestamp()
+      lang: LANG, createdAt: f.serverTimestamp(),
+      ...(captchaToken ? {captcha: captchaToken} : {})
     });
     form.reset();
+    resetCaptcha();
     show(true, T('Merci ! Votre message a bien été envoyé.','Thank you! Your message has been sent.'));
   }catch(err){
     show(false, T("L'envoi a échoué. Réessayez, ou écrivez directement à ","Sending failed. Please try again, or email ") + CONTACT_EMAIL + '.');
@@ -2095,6 +2106,32 @@ const FB_VERSION = '11.0.2';
 // Score-based reCAPTCHA key from Google Cloud Fraud Defense (formerly reCAPTCHA Enterprise),
 // created in the diankanacloud-a3ef1 Cloud project. Public value. While null, App Check is off.
 const RECAPTCHA_SITE_KEY = '6LcL2C8uAAAAAPI0lbwjK43-CMvwUF86uFfCl9gl';
+// "I'm not a robot" checkbox on the contact form: a separate reCAPTCHA key of the checkbox type
+// (public value; same as CAPTCHA_SITE_KEY in functions/contact-mail.js). While null, no checkbox.
+const RECAPTCHA_CHECKBOX_KEY = '6LerhTguAAAAAD84yR3Hs-e_Fa3znx5oQQnra2FZ';
+let captchaWidget = null, captchaToken = '';
+async function renderCaptcha(){
+  if(!RECAPTCHA_CHECKBOX_KEY || captchaWidget !== null) return;
+  const box = document.getElementById('contact-captcha');
+  try{ await initFirebase(); }catch(e){ return; }
+  // enterprise.js is loaded by App Check; wait for it, then draw the checkbox once
+  for(let i = 0; i < 50 && !(window.grecaptcha && grecaptcha.enterprise && grecaptcha.enterprise.render); i++)
+    await new Promise(r => setTimeout(r, 200));
+  if(!(window.grecaptcha && grecaptcha.enterprise)) return;
+  grecaptcha.enterprise.ready(() => {
+    if(captchaWidget !== null) return;
+    captchaWidget = grecaptcha.enterprise.render(box, {
+      sitekey: RECAPTCHA_CHECKBOX_KEY, hl: LANG,
+      callback: t => { captchaToken = t; },
+      'expired-callback': () => { captchaToken = ''; }
+    });
+    document.getElementById('contact-form').classList.add('has-checkbox');
+  });
+}
+function resetCaptcha(){
+  captchaToken = '';
+  if(captchaWidget !== null) try{ grecaptcha.enterprise.reset(captchaWidget); }catch(e){}
+}
 let fb = null;               // {auth, db, fns}
 let currentUser = null;
 // Firebase Auth UID of the site administrator (Firebase console > Authentication > Users).
@@ -2398,6 +2435,7 @@ function render(){
   } else {
     stopComments();
     if(hash === 'contact'){
+      renderCaptcha();
       initFirebase().catch(()=>{});
       // A prefill (banner, unanswered AI question) only applies to the click that set it:
       // opening Contact any other way removes the auto-filled text, unless the visitor added to it.

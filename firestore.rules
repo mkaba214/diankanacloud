@@ -33,7 +33,7 @@ service cloud.firestore {
         && (resource.data.uid == request.auth.uid || request.auth.uid == 'niSYLj4lQsSVBptMikHyjs4fhfv2');
     }
     match /messages/{messageId} {
-      allow create: if request.resource.data.keys().hasOnly(['name','email','message','lang','createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name','email','message','lang','createdAt','captcha'])
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 100
@@ -44,6 +44,9 @@ service cloud.firestore {
         && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 5000
         && request.resource.data.lang in ['fr', 'en']
+        // "I'm not a robot" checkbox token, checked by the mailContactMessage function
+        && (!('captcha' in request.resource.data)
+            || (request.resource.data.captcha is string && request.resource.data.captcha.size() <= 4000))
         && request.resource.data.createdAt == request.time;
       allow read, update, delete: if false;
     }

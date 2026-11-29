@@ -78,3 +78,22 @@ test('DailyCap: stops after the cap and frees up after 24 h', async () => {
   t = 24 * 60 * 60 * 1000;
   assert.strictEqual(await mailMessage({ data: msg, id: 'id', apiKey: 'k', cap, fetchImpl: f, now }), 'sent');
 });
+
+test('checkCaptcha: off without a site key, otherwise needs a valid token from our site', async () => {
+  const { checkCaptcha } = require('../contact-mail');
+  const getAccessToken = async () => 'tok';
+  const reply = body => { const calls = []; const f = async (url, opts) => { calls.push({ url, opts }); return { ok: true, json: async () => body }; }; f.calls = calls; return f; };
+  assert.strictEqual(await checkCaptcha({ token: '', projectId: 'p', getAccessToken, siteKey: null }), 'ok');
+  assert.strictEqual(await checkCaptcha({ token: '', projectId: 'p', getAccessToken, siteKey: 'k' }), 'captcha-missing');
+  const good = reply({ tokenProperties: { valid: true, hostname: 'diankanacloud.com' } });
+  assert.strictEqual(await checkCaptcha({ token: 't', projectId: 'p', getAccessToken, siteKey: 'k', fetchImpl: good }), 'ok');
+  assert.strictEqual(good.calls[0].url, 'https://recaptchaenterprise.googleapis.com/v1/projects/p/assessments');
+  assert.strictEqual(good.calls[0].opts.headers.authorization, 'Bearer tok');
+  assert.deepStrictEqual(JSON.parse(good.calls[0].opts.body), { event: { token: 't', siteKey: 'k' } });
+  const expired = reply({ tokenProperties: { valid: false, invalidReason: 'EXPIRED' } });
+  assert.strictEqual(await checkCaptcha({ token: 't', projectId: 'p', getAccessToken, siteKey: 'k', fetchImpl: expired }), 'captcha-invalid');
+  const otherSite = reply({ tokenProperties: { valid: true, hostname: 'evil.example' } });
+  assert.strictEqual(await checkCaptcha({ token: 't', projectId: 'p', getAccessToken, siteKey: 'k', fetchImpl: otherSite }), 'captcha-invalid');
+  const down = async () => { throw new TypeError('fetch failed'); };
+  assert.strictEqual(await checkCaptcha({ token: 't', projectId: 'p', getAccessToken, siteKey: 'k', fetchImpl: down }), 'captcha-error');
+});
