@@ -69,12 +69,11 @@
 <!-- HEADER -->
 <header class="sticky top-0 z-40 bg-[var(--paper)]/95 backdrop-blur border-b border-black/5">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
-    <a href="/" class="flex items-center gap-2 min-w-0">
-      <div class="shrink-0 w-9 h-9 rounded-xl bg-[var(--teal)] flex items-center justify-center text-white font-display font-800 text-sm">DC</div>
-      <div class="leading-tight min-w-0">
-        <div class="font-display font-700 text-[var(--ink)] text-base truncate">Diankana Cloud</div>
-        <div class="truncate text-[10px] uppercase tracking-wider text-[var(--teal-dark)] font-semibold i18n" data-fr="Tech · Mines · Pétrole" data-en="Tech · Mining · Oil">Tech · Mines · Pétrole</div>
-      </div>
+    <!-- Official logo (same artwork as img/og-image.png); setLang swaps the FR/EN image -->
+    <a href="/" class="flex items-center min-w-0 shrink">
+      <img class="i18n-img h-9 sm:h-10 w-auto max-w-full" src="/img/logo-header-fr.png" width="870" height="176"
+        data-fr="/img/logo-header-fr.png" data-en="/img/logo-header-en.png"
+        alt="Diankana Cloud — Tech · Mines · Pétrole" data-fr-alt="Diankana Cloud — Tech · Mines · Pétrole" data-en-alt="Diankana Cloud — Tech · Mining · Oil">
     </a>
 
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--ink)]/80">
@@ -1538,6 +1537,12 @@ function setLang(l){
   document.querySelectorAll('.i18n-html').forEach(el=>{
     const txt = el.getAttribute('data-'+l);
     if(txt !== null) el.innerHTML = txt;
+  });
+  // images with a French and an English version (the header logo)
+  document.querySelectorAll('img.i18n-img').forEach(img=>{
+    const src = img.getAttribute('data-'+l), alt = img.getAttribute('data-'+l+'-alt');
+    if(src) img.src = src;
+    if(alt) img.alt = alt;
   });
   document.getElementById('btn-fr').style.background = l==='fr' ? 'var(--teal)' : 'transparent';
   document.getElementById('btn-fr').style.color = l==='fr' ? '#fff' : 'inherit';
