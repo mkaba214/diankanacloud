@@ -7,7 +7,7 @@ const { onDocumentCreated } = require('firebase-functions/v2/firestore');
 const { defineSecret } = require('firebase-functions/params');
 const logger = require('firebase-functions/logger');
 const { CircuitBreaker, RateLimiter, visitorKey, handleAsk, MAX_BODY_BYTES, LOCAL } = require('./askai');
-const { DailyCap, mailMessage } = require('./contact-mail');
+const { DailyCap, mailMessage, checkCaptcha, metadataAccessToken } = require('./contact-mail');
 
 // Set with: firebase functions:secrets:set GROQ_API_KEY
 const GROQ_API_KEY = defineSecret('GROQ_API_KEY');
@@ -68,8 +68,15 @@ exports.mailContactMessage = onDocumentCreated(
   },
   async event => {
     const snap = event.data;
-    const outcome = await mailMessage({
-      data: snap && snap.data(),
+    const data = snap && snap.data();
+    // A message whose "I'm not a robot" tick doesn't check out is kept in Firestore but not emailed.
+    const captcha = await checkCaptcha({
+      token: data && data.captcha,
+      projectId: process.env.GCLOUD_PROJECT,
+      getAccessToken: () => metadataAccessToken(),
+    });
+    const outcome = captcha !== 'ok' ? captcha : await mailMessage({
+      data,
       id: event.params.messageId,
       apiKey: BREVO_API_KEY.value(),
       cap: mailCap,
