@@ -200,7 +200,7 @@
 <section id="view-ask" class="view py-10 sm:py-14">
   <div class="max-w-2xl">
     <h2 class="font-display font-700 text-2xl sm:text-3xl i18n" data-fr="Demander à l'IA de Diankana Cloud" data-en="Ask the Diankana Cloud AI">Demander à l'IA de Diankana Cloud</h2>
-        <p class="text-[var(--ink)]/70 mt-2 i18n" data-fr="Posez une question simple. L'assistant cherche dans les articles publiés ici et dans la page Wikipédia sur la Guinée, puis vous montre le passage qui répond le mieux." data-en="Ask a simple question. The assistant searches the articles published here and the Wikipedia page on Guinea, then shows you the passage that best answers it.">Posez une question simple. L'assistant cherche dans les articles publiés ici et dans la page Wikipédia sur la Guinée, puis vous montre le passage qui répond le mieux.</p>
+        <p class="text-[var(--ink)]/70 mt-2 i18n" data-fr="Posez une question simple. L'assistant cherche dans les articles publiés ici, puis vous montre le passage qui répond le mieux." data-en="Ask a simple question. The assistant searches the articles published here, then shows you the passage that best answers it.">Posez une question simple. L'assistant cherche dans les articles publiés ici, puis vous montre le passage qui répond le mieux.</p>
 
     <div class="mt-6 bg-white border border-black/10 rounded-2xl p-4 sm:p-5">
       <div class="flex gap-2">
@@ -1745,9 +1745,7 @@ ${audiences}
   `;
 }
 
-/* -------- Ask: local search over the site's articles + Wikipedia "Guinea" (no external AI call) --------
-   Wikipedia text: data/wikipedia-guinea.{en,fr}.json, CC BY-SA 4.0, loaded when needed. */
-const WIKI = {};          // lang -> {meta, docs}
+/* -------- Ask: local search over Diankana Cloud's own articles and notes -------- */
 const STOP = new Set(('a an the of in on at to for from by with and or is are was were be been being do does did what which who whom whose when where why how much many there their its it this that these those as about into than then can could would should will shall may might tell me please give know i you we they he she his her our your guinea guinee guinean guineen guineenne republic republique ' +
   'le la les l un une des du de d au aux et ou est sont etait etaient ete etre a ont avait quel quelle quels quelles qui que quoi quand ou comment pourquoi combien ce cet cette ces se sa son ses leur leurs en dans par pour sur avec y il elle ils elles on je tu nous vous me te moi est-ce qu c s n ne pas plus t dit-moi dis-moi seront sera serait va vont vaut valent become became happened happen use used like start starts devenue devenu devenir passe passee compte prend sait savoir parle-t-on est-elle').split(' '));
 
@@ -1812,7 +1810,7 @@ function buildIndex(docs){
     total[d.kind] = (total[d.kind]||0) + d.len; count[d.kind] = (count[d.kind]||0) + 1;
     new Set(d.toks).forEach(w => df.set(w,(df.get(w)||0)+1)); });
   const idf = new Map(); df.forEach((n,w) => idf.set(w, Math.log(1 + (N - n + 0.5)/(n + 0.5))));
-  // average length per kind: short article passages and long Wikipedia paragraphs are each judged against their own kind
+  // average length per kind: each kind of passage is judged against its own kind
   const avg = {}; Object.keys(total).forEach(k => avg[k] = total[k] / count[k]);
   return {docs, idf, avg};
 }
@@ -1836,16 +1834,6 @@ function bm25(index, q, opts){
     if(s && opts && opts.wantsNumber && /\d/.test(d.text)) s *= 1.2;
     return {d, s, hits};
   }).filter(r => r.s > 0).sort((x,y) => y.s - x.s);
-}
-
-async function loadWiki(lang){
-  if(WIKI[lang]) return WIKI[lang];
-  const r = await fetch(`/data/wikipedia-guinea.${lang}.json`);
-  if(!r.ok) throw new Error('wiki ' + r.status);
-  const meta = await r.json();
-  const docs = meta.paragraphs.map(p => ({kind:'wiki', section:p.s, text:p.t, toks: tokens(p.s + ' ' + p.s + ' ' + p.t)}));
-  WIKI[lang] = {meta, docs};
-  return WIKI[lang];
 }
 
 // Each article is indexed as several short passages (summary + key points, then each guide step),
@@ -1916,8 +1904,8 @@ function unknownNotice(question, nothing){
     ? T("Je ne sais pas encore répondre à cette question.","I don't know the answer to this question yet.")
     : T("Je n'ai pas assez d'informations pour répondre avec certitude.","I don't have enough information to answer this with confidence.")));
   c.appendChild(el('p','mb-2', nothing
-    ? T("Ni nos articles ni la page Wikipédia sur la Guinée ne traitent ce sujet. Je préfère vous le dire plutôt que d'inventer une réponse.",
-        "Neither our articles nor the Wikipedia page on Guinea cover this. I'd rather tell you than make up an answer.")
+    ? T("Nos articles ne traitent pas encore ce sujet. Je préfère vous le dire plutôt que d'inventer une réponse.",
+        "Our articles don't cover this yet. I'd rather tell you than make up an answer.")
     : T("Le passage ci-dessous est le plus proche que j'ai trouvé, mais il ne répond peut-être pas exactement à votre question.",
         "The passage below is the closest I found, but it may not answer your question exactly.")));
   const p = el('p','');
@@ -1983,14 +1971,9 @@ async function askBot(){
   box.innerHTML = '';
   if(!raw) return;
   const seq = ++askSeq, lang = LANG;
-  box.appendChild(el('p','text-[var(--ink)]/50', T('Recherche…','Searching…')));
-  let wiki;
-  try{ wiki = await loadWiki(lang); }catch(e){ wiki = null; }
-  if(seq !== askSeq) return;
-  box.innerHTML = '';
 
   const qi = queryTokens(raw), q = qi.q;
-  const docs = siteDocs().concat(wiki ? wiki.docs : []);
+  const docs = siteDocs();
   const index = buildIndex(docs);
   const seen = new Set();   // one result per article (an article now has several passages)
   const ranked = q.length ? bm25(index, q, qi) : [];
@@ -1999,9 +1982,7 @@ async function askBot(){
   if(!results.length){ box.appendChild(unknownNotice(raw, true)); return; }
   const card = (r, main) => {
     const c = el('div', main ? 'border border-black/10 rounded-xl p-4' : 'border-t border-black/5 pt-3');
-    const from = r.d.kind === 'wiki'
-      ? T('Wikipédia — Guinée › ','Wikipedia — Guinea › ') + r.d.section
-      : r.d.a.hidden ? T('Notes Diankana Cloud — ','Diankana Cloud notes — ') + r.d.section
+    const from = r.d.a.hidden ? T('Notes Diankana Cloud — ','Diankana Cloud notes — ') + r.d.section
       : T('Article Diankana Cloud — ','Diankana Cloud article — ') + r.d.section;
     const covered = coverage(qi, r.d, index.idf);
     const label = !main ? '' : covered >= 0.5 ? T('Réponse trouvée dans : ','Answer found in: ') : T('Passage le plus proche : ','Closest passage: ');
@@ -2034,20 +2015,10 @@ async function askBot(){
     more.forEach(r => m.appendChild(card(r, false)));
     box.appendChild(m);
   }
-  if(wiki && results.slice(0,3).some(r => r.d.kind === 'wiki')){
-    const at = el('p','text-[11px] text-[var(--ink)]/45 mt-4');
-    at.append(T('Texte issu de ','Text from '));
-    const a1 = el('a','underline', T('l’article Wikipédia « Guinée »','the Wikipedia article "Guinea"')); a1.href = wiki.meta.permalink; a1.target = '_blank'; a1.rel = 'noopener';
-    at.append(a1, T(` (version du ${wiki.meta.retrieved}), sous licence `, ` (version of ${wiki.meta.retrieved}), licensed `));
-    const a2 = el('a','underline','CC BY-SA 4.0'); a2.href = 'https://creativecommons.org/licenses/by-sa/4.0/'; a2.target = '_blank'; a2.rel = 'noopener';
-    at.append(a2, '.');
-    box.appendChild(at);
-  }
-
   // AI layer: the top passages go to the AI; its answer replaces only the main passage text.
   // Whether the contact notice shows then follows the AI's own "found" signal.
   const passages = ranked.slice(0, 5).map(r => ({
-    title: r.d.kind === 'wiki' ? 'Wikipedia — ' + r.d.section : r.d.section,
+    title: r.d.section,
     text: aiExcerpt(r.d, q, index.idf, qi)}));
   const ai = await askAI(raw, lang, passages);
   if(!ai || seq !== askSeq || LANG !== lang || !mainCard.isConnected) return;
