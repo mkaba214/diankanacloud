@@ -1,6 +1,6 @@
 # Diankana Cloud — Ask AI Upgrade: Requirements
 
-Nov 24, 2026 · @Mohamed Kaba
+Nov 24, 2026 · @Mohamed Adama Kaba
 
 ## Overview
 
