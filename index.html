@@ -47,10 +47,10 @@
   .scroller::-webkit-scrollbar{height:6px;}
   .scroller::-webkit-scrollbar-thumb{background:#cbd2da;border-radius:99px;}
   .lang-pill{transition:all .15s ease;}
-  /* Google's reCAPTCHA badge shows only where the protected forms are (contact, article comments). */
-  body:not(.show-recaptcha) .grecaptcha-badge{visibility:hidden;}
-  /* Firebase App Check renders the badge inside a display:none container; let it show there. */
-  body.show-recaptcha [id^="fire_app_check_"]{display:block !important;}
+  /* reCAPTCHA badge: Firebase App Check renders it into the first element with id
+     fire_app_check_[DEFAULT], which is the slot in the contact form; show it there, inline. */
+  .grecaptcha-badge{visibility:hidden;}
+  .recaptcha-slot .grecaptcha-badge{visibility:visible;position:static !important;right:auto !important;bottom:auto !important;box-shadow:0 0 4px rgba(0,0,0,.25) !important;}
   /* Ad spaces stay hidden until AdSense is approved and real ad units are added. */
   .ad-slot{display:none !important;}
   mark.hl{background:#fbe9a8;color:inherit;border-radius:3px;padding:0 2px;}
@@ -268,6 +268,8 @@
     <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <button id="contact-submit" class="px-5 py-2.5 rounded-lg bg-[var(--teal)] text-white text-sm font-semibold disabled:opacity-60 i18n" data-fr="Envoyer" data-en="Send">Envoyer</button>
     <p id="contact-note" class="text-sm hidden" role="status"></p>
+    <!-- Firebase App Check renders the reCAPTCHA badge here (same id it looks up) -->
+    <div id="fire_app_check_[DEFAULT]" class="recaptcha-slot"></div>
     <p class="text-xs text-[var(--ink)]/50 i18n-html" data-fr="Ce site est protégé par reCAPTCHA ; les <a class=&quot;underline&quot; href=&quot;https://policies.google.com/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>règles de confidentialité</a> et les <a class=&quot;underline&quot; href=&quot;https://policies.google.com/terms&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>conditions d'utilisation</a> de Google s'appliquent." data-en="This site is protected by reCAPTCHA and the Google <a class=&quot;underline&quot; href=&quot;https://policies.google.com/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Privacy Policy</a> and <a class=&quot;underline&quot; href=&quot;https://policies.google.com/terms&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Terms of Service</a> apply.">Ce site est protégé par reCAPTCHA ; les <a class="underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener">règles de confidentialité</a> et les <a class="underline" href="https://policies.google.com/terms" target="_blank" rel="noopener">conditions d'utilisation</a> de Google s'appliquent.</p>
     <p class="text-xs text-[var(--ink)]/50"><span class="i18n" data-fr="Vos données servent uniquement à vous répondre. Voir la" data-en="Your data is only used to reply to you. See the">Vos données servent uniquement à vous répondre. Voir la</span> <a href="/privacy/" class="underline i18n" data-fr="politique de confidentialité" data-en="privacy policy">politique de confidentialité</a>.</p>
   </form>
@@ -2387,7 +2389,6 @@ function render(){
   toggleMobileNav(false);
   const hash = currentRoute();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.body.classList.toggle('show-recaptcha', hash === 'contact' || hash.startsWith('article-'));
   updateHead(hash);
   if(hash.startsWith('article-')){
     document.getElementById('view-article').classList.add('active');
