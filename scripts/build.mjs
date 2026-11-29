@@ -45,7 +45,7 @@ async function render(urlPath) {
   return dom;
 }
 
-function finish(dom, { title, description, canonical, noindex = false }) {
+function finish(dom, { title, description, canonical, noindex = false, image = null }) {
   const { document } = dom.window;
   // drop anything that only makes sense live in a browser
   for (const id of ['comments-wrap', 'ask-answer']) { const e = document.getElementById(id); if (e) e.innerHTML = ''; }
@@ -65,9 +65,9 @@ function finish(dom, { title, description, canonical, noindex = false }) {
   meta('property', 'og:description', description);
   meta('property', 'og:type', canonical && canonical.includes('/articles/') ? 'article' : 'website');
   meta('property', 'og:locale', 'fr_FR');
-  meta('property', 'og:image', SITE + '/img/og-image.png');
-  meta('property', 'og:image:width', '1200');
-  meta('property', 'og:image:height', '630');
+  meta('property', 'og:image', SITE + (image ? image.src : '/img/og-image.png'));
+  meta('property', 'og:image:width', String(image ? image.width : 1200));
+  meta('property', 'og:image:height', String(image ? image.height : 630));
   meta('name', 'twitter:card', 'summary_large_image');
   const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   dom.window.close();
@@ -118,7 +118,7 @@ let articles = [];
 
 for (const [urlPath, [title, description]] of Object.entries(PAGES)) {
   const dom = await render(urlPath);
-  if (urlPath === '/') articles = dom.window.eval('PUBLISHED.map(a => ({id: a.id, date: a.date, title: a.title.fr, summary: a.summary.fr}))');
+  if (urlPath === '/') articles = dom.window.eval('PUBLISHED.map(a => ({id: a.id, date: a.date, title: a.title.fr, summary: a.summary.fr, image: a.image || null}))');
   write(urlPath, finish(dom, { title, description, canonical: SITE + urlPath }));
   urls.push({ loc: SITE + urlPath, lastmod: today });
 }
@@ -128,7 +128,8 @@ for (const a of articles) {
   const dom = await render(urlPath);
   const active = dom.window.document.querySelector('.view.active');
   if (!active || active.id !== 'view-article') throw new Error(`article page ${urlPath} did not render`);
-  write(urlPath, finish(dom, { title: `${a.title} — Diankana Cloud`, description: a.summary, canonical: SITE + urlPath }));
+  if (a.image && !fs.existsSync(path.join(ROOT, a.image.src))) throw new Error(`article ${a.id}: image file ${a.image.src} is missing`);
+  write(urlPath, finish(dom, { title: `${a.title} — Diankana Cloud`, description: a.summary, canonical: SITE + urlPath, image: a.image }));
   urls.push({ loc: SITE + urlPath, lastmod: a.date || today });
 }
 

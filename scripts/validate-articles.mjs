@@ -63,6 +63,22 @@ export function validateArticles(articles, topicKeys) {
       if (typeof src.url !== 'string' || !/^https:\/\/[^\s"'<>]+$/.test(src.url)) bad(`${field}.url must be an https:// link`);
     };
     checkSource('source', a.source);
+    // Optional photo: a freely licensed image stored under /img/articles/, with credit and licence.
+    if (a.image !== undefined) {
+      const im = a.image;
+      if (!im || typeof im !== 'object') bad('image must be an object');
+      else {
+        if (typeof im.src !== 'string' || !/^\/img\/articles\/[a-z0-9-]+\.(jpg|png|webp)$/.test(im.src)) bad('image.src must be /img/articles/<name>.jpg|png|webp');
+        for (const k of ['width', 'height']) if (!Number.isInteger(im[k]) || im[k] <= 0) bad(`image.${k} must be a positive whole number`);
+        for (const l of LANGS) text(`image.alt.${l}`, im.alt && im.alt[l]);
+        text('image.credit', im.credit);
+        text('image.license', im.license);
+        for (const k of ['page', 'licenseUrl']) {
+          if (k === 'licenseUrl' && im[k] === undefined) continue;
+          if (typeof im[k] !== 'string' || !/^https:\/\/[^\s"'<>]+$/.test(im[k])) bad(`image.${k} must be an https:// link`);
+        }
+      }
+    }
     if (a.moreSources !== undefined) {
       if (!Array.isArray(a.moreSources) || !a.moreSources.length) bad('moreSources must be a non-empty list');
       else a.moreSources.forEach((src, j) => checkSource(`moreSources[${j}]`, src));
