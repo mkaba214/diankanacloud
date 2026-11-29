@@ -28,7 +28,7 @@ execFileSync(path.join(ROOT, 'node_modules/.bin/tailwindcss'),
 const cssHash = createHash('sha256').update(fs.readFileSync(path.join(DIST, 'assets/site.css'))).digest('hex').slice(0, 10);
 
 // 2. Static files
-for (const dir of ['img', 'data']) fs.cpSync(rel(dir), path.join(DIST, dir), { recursive: true });
+for (const dir of ['img']) fs.cpSync(rel(dir), path.join(DIST, dir), { recursive: true });
 fs.copyFileSync(rel('CNAME'), path.join(DIST, 'CNAME'));
 if (fs.existsSync(rel('ads.txt'))) fs.copyFileSync(rel('ads.txt'), path.join(DIST, 'ads.txt'));
 
@@ -106,7 +106,7 @@ const PAGES = {
   '/topics/':   ['Sujets — Diankana Cloud', 'Tous les guides Diankana Cloud : technologie et certifications cloud, mines (bauxite, fer, or) et pétrole en Guinée.'],
   '/world/':   ['Ce qui se passe dans le monde — Diankana Cloud', "L'actualité internationale qui compte pour la tech, l'énergie et l'économie, résumée simplement en français et en anglais, avec ses sources."],
   '/archives/': ['Archives — Diankana Cloud', "Les actualités de plus de 30 jours publiées sur Diankana Cloud, toujours consultables et toujours trouvables par la recherche « Demander à l'IA »."],
-  '/ask/':      ["Demander à l'IA — Diankana Cloud", "Posez une question sur la Guinée ou sur nos guides : réponses tirées de nos articles et de l'article Wikipédia sur la Guinée."],
+  '/ask/':      ["Demander à l'IA — Diankana Cloud", "Posez une question sur la Guinée ou sur nos guides : réponses tirées des articles de Diankana Cloud."],
   '/about/':    ['À propos — Diankana Cloud', 'Diankana Cloud, créé par Mohamed Adama Kaba, consultant IT basé à New York, partage des guides utiles à la jeunesse guinéenne.'],
   '/contact/':  ['Contact — Diankana Cloud', 'Une idée de sujet, une source à proposer, une correction à signaler, un partenariat ou un sponsoring ? Écrivez à Diankana Cloud.'],
   '/privacy/':  ['Politique de confidentialité — Diankana Cloud', 'Quelles données Diankana Cloud collecte, pourquoi, où elles sont stockées et comment exercer vos droits.'],

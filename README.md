@@ -26,4 +26,3 @@ Bilingual (FR/EN) guides on tech, mining and oil, published at https://diankanac
 
 - `firestore.rules` — security rules for comments and contact messages. Publish changes in the
   Firebase console (Firestore → Rules); pushing to GitHub does not update them.
-- `data/wikipedia-guinea.*.json` — text of the Wikipedia "Guinea" article used by Ask (CC BY-SA 4.0).
