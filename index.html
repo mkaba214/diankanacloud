@@ -53,6 +53,8 @@
   .grecaptcha-badge{visibility:hidden;}
   .recaptcha-slot .grecaptcha-badge{visibility:visible;position:static !important;right:auto !important;bottom:auto !important;box-shadow:0 0 4px rgba(0,0,0,.25) !important;}
   .has-checkbox .recaptcha-slot{display:none;}
+  /* the checkbox is 304px wide; shrink it a little on the narrowest phones */
+  @media (max-width: 380px){ #contact-captcha{transform:scale(.88);transform-origin:0 0;height:69px;} }
   /* Ad spaces stay hidden until AdSense is approved and real ad units are added. */
   .ad-slot{display:none !important;}
   mark.hl{background:#fbe9a8;color:inherit;border-radius:3px;padding:0 2px;}
@@ -2106,7 +2108,7 @@ const FB_VERSION = '11.0.2';
 const RECAPTCHA_SITE_KEY = '6LcL2C8uAAAAAPI0lbwjK43-CMvwUF86uFfCl9gl';
 // "I'm not a robot" checkbox on the contact form: a separate reCAPTCHA key of the checkbox type
 // (public value; same as CAPTCHA_SITE_KEY in functions/contact-mail.js). While null, no checkbox.
-const RECAPTCHA_CHECKBOX_KEY = null;
+const RECAPTCHA_CHECKBOX_KEY = '6LerhTguAAAAAD84yR3Hs-e_Fa3znx5oQQnra2FZ';
 let captchaWidget = null, captchaToken = '';
 async function renderCaptcha(){
   if(!RECAPTCHA_CHECKBOX_KEY || captchaWidget !== null) return;

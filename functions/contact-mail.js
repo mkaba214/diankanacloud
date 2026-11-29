@@ -13,7 +13,7 @@ const BREVO_TIMEOUT_MS = 10000;
 
 // "I'm not a robot" checkbox: public reCAPTCHA checkbox key, same value as
 // RECAPTCHA_CHECKBOX_KEY in index.html. While null, messages aren't checked.
-const CAPTCHA_SITE_KEY = null;
+const CAPTCHA_SITE_KEY = '6LerhTguAAAAAD84yR3Hs-e_Fa3znx5oQQnra2FZ';
 const CAPTCHA_HOSTS = ['diankanacloud.com', 'www.diankanacloud.com'];
 const CAPTCHA_TIMEOUT_MS = 8000;
 
