@@ -49,6 +49,8 @@
   .lang-pill{transition:all .15s ease;}
   /* Google's reCAPTCHA badge shows only where the protected forms are (contact, article comments). */
   body:not(.show-recaptcha) .grecaptcha-badge{visibility:hidden;}
+  /* Firebase App Check renders the badge inside a display:none container; let it show there. */
+  body.show-recaptcha [id^="fire_app_check_"]{display:block !important;}
   /* Ad spaces stay hidden until AdSense is approved and real ad units are added. */
   .ad-slot{display:none !important;}
   mark.hl{background:#fbe9a8;color:inherit;border-radius:3px;padding:0 2px;}
