@@ -47,7 +47,8 @@
   .scroller::-webkit-scrollbar{height:6px;}
   .scroller::-webkit-scrollbar-thumb{background:#cbd2da;border-radius:99px;}
   .lang-pill{transition:all .15s ease;}
-  .grecaptcha-badge{visibility:hidden;}
+  /* Google's reCAPTCHA badge shows only where the protected forms are (contact, article comments). */
+  body:not(.show-recaptcha) .grecaptcha-badge{visibility:hidden;}
   /* Ad spaces stay hidden until AdSense is approved and real ad units are added. */
   .ad-slot{display:none !important;}
   mark.hl{background:#fbe9a8;color:inherit;border-radius:3px;padding:0 2px;}
@@ -2382,6 +2383,7 @@ function render(){
   toggleMobileNav(false);
   const hash = currentRoute();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.body.classList.toggle('show-recaptcha', hash === 'contact' || hash.startsWith('article-'));
   updateHead(hash);
   if(hash.startsWith('article-')){
     document.getElementById('view-article').classList.add('active');
