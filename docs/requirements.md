@@ -9,15 +9,16 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - The owner's name is **Mohamed Adama Kaba** everywhere on the site and in documents. File names and URLs keep their current form (`img/mohamed-kaba.jpg`, `linkedin.com/in/mohamed-a-kaba/`). [#16]
 - About page, French: « Maîtrise en MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université de Labé ». The English version keeps "Master's in Computer Science — University of Labé". [#28]
 - On the About page, the photo, name and title are centred together as one block. [#17]
-- The header uses the official logo image, which switches between French (TECH · MINES · PÉTROLE) and English (TECH · MINING · OIL) with the language buttons. Link previews use `img/og-image.png` unless an article has its own photo. [#18, #23]
-- Audience: students, graduates, enterprises and institutions, with a focus on Guinean youth. The home intro and the About page ("About Diankana Cloud", "Meet the Founder") use the owner's wording of 29 November 2026, in English and French. [this PR]
+- The header uses the official logo image, which switches between French (Tech · Mines · Pétrole) and English (Tech · Mines · Energy) with the language buttons. Link previews use `img/og-image.png` unless an article has its own photo. [#18, #23]
+- Audience: students, graduates, enterprises and institutions, with a focus on Guinean youth. The home intro and the About page ("About Diankana Cloud", "Meet the Founder") use the owner's wording of 29 November 2026, in English and French. [#30]
+- English says "Energy" where it used to say "Oil": tagline, topic name, page text. French keeps « Pétrole ». Facts about actual crude oil in articles (prices, imports, offshore searches) and source titles keep the word oil. [#31]
 - Never describe the site as a « projet personnel » or "personal project". [#20]
 - No labels saying content is AI-generated or AI-assisted: no badges, no footer line, no mention in page descriptions. The "Demander à l'IA / Ask the AI" feature keeps its name. [#20]
 - Diankana Cloud is a stand-alone project. It is never linked to or mentioned alongside any other project of the owner.
 
 ## Articles and sources
 
-- Topics are tech, mining and oil in Guinea, plus a "Le monde / World" section. General politics is out of scope.
+- Topics are tech, mining and energy (oil) in Guinea, plus a "Le monde / World" section. General politics is out of scope.
 - News articles follow the owner's template: a one-sentence takeaway, plain language, and a "Ce que cela change pour l'IT / What it means for IT" section with advice for students and new graduates, for IT teams and for IT services firms. The advice must be tied to the facts of the story. [#11]
 - **Sources:** government and institutional websites come first (ministries, the presidency, the state news agency AGP, the IMF, World Bank and UN, official company releases). Press articles are extra sources, or the main source only when no official page exists. Every source is a page that was opened and read. [#22]
 - Official and organiser figures are reported as stated, without comment on how reliable they are.
