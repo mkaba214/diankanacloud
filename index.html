@@ -77,11 +77,11 @@
 <!-- HEADER -->
 <header class="sticky top-0 z-40 bg-[var(--paper)]/95 backdrop-blur border-b border-black/5">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
-    <!-- Official logo (same artwork as img/og-image.png); setLang swaps the FR/EN image -->
+    <!-- Official logo (from img/logofr.jpg and img/logoen.jpg; og-image.png uses the same artwork); setLang swaps the FR/EN image -->
     <a href="/" class="flex items-center min-w-0 shrink">
-      <img class="i18n-img h-9 sm:h-10 w-auto max-w-full" src="/img/logo-header-fr.png" width="870" height="176"
+      <img class="i18n-img h-10 sm:h-14 w-auto max-w-full" src="/img/logo-header-fr.png" width="1092" height="200"
         data-fr="/img/logo-header-fr.png" data-en="/img/logo-header-en.png"
-        alt="Diankana Cloud — Tech · Mines · Pétrole" data-fr-alt="Diankana Cloud — Tech · Mines · Pétrole" data-en-alt="Diankana Cloud — Tech · Mining · Oil">
+        alt="Diankana Cloud — Tech · Mines · Pétrole" data-fr-alt="Diankana Cloud — Tech · Mines · Pétrole" data-en-alt="Diankana Cloud — Tech · Mines · Energy">
     </a>
 
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--ink)]/80">
@@ -119,7 +119,7 @@
     <div class="md:col-span-3">
       <h1 class="font-display font-800 text-3xl md:text-4xl leading-tight text-[var(--ink)] i18n"
         data-fr="Diankana Cloud propose des conseils clairs et concrets sur la technologie, les mines et le pétrole."
-        data-en="Diankana Cloud delivers clear, actionable guidance on technology, mining and oil.">
+        data-en="Diankana Cloud delivers clear, actionable guidance on technology, mining and energy.">
         Diankana Cloud propose des conseils clairs et concrets sur la technologie, les mines et le pétrole.
       </h1>
       <p class="mt-5 text-base sm:text-lg text-[var(--ink)]/70 max-w-xl i18n"
@@ -167,7 +167,7 @@
 <!-- TOPICS VIEW -->
 <section id="view-topics" class="view py-10 sm:py-14">
   <h2 class="font-display font-700 text-2xl sm:text-3xl i18n" data-fr="Sujets" data-en="Topics">Sujets</h2>
-  <p class="text-[var(--ink)]/70 mt-2 max-w-2xl i18n" data-fr="Technologie, mines et pétrole. D'autres viendront." data-en="Technology, mining and oil. More will follow.">Technologie, mines et pétrole. D'autres viendront.</p>
+  <p class="text-[var(--ink)]/70 mt-2 max-w-2xl i18n" data-fr="Technologie, mines et pétrole. D'autres viendront." data-en="Technology, mining and energy. More will follow.">Technologie, mines et pétrole. D'autres viendront.</p>
 
   <div class="flex flex-wrap gap-2 mt-6" id="topic-filters"></div>
 
@@ -244,7 +244,7 @@
       </h2>
       <p class="i18n"
         data-fr="Diankana Cloud propose des conseils clairs et concrets sur la technologie, les mines et le pétrole aux étudiants, aux jeunes diplômés, aux entreprises et aux institutions. Il transforme l'information publique en guides courts et pratiques et en points clés, en français et en anglais. Chaque contenu est relu et vérifié avant sa mise en ligne."
-        data-en="Diankana Cloud offers clear, actionable guidance on technology, mining and oil for students, graduates, enterprises and institutions. It turns public information into short, practical guides and key takeaways in French and English. Every piece is reviewed and verified before it goes live.">
+        data-en="Diankana Cloud offers clear, actionable guidance on technology, mining and energy for students, graduates, enterprises and institutions. It turns public information into short, practical guides and key takeaways in French and English. Every piece is reviewed and verified before it goes live.">
         Diankana Cloud propose des conseils clairs et concrets sur la technologie, les mines et le pétrole aux étudiants, aux jeunes diplômés, aux entreprises et aux institutions. Il transforme l'information publique en guides courts et pratiques et en points clés, en français et en anglais. Chaque contenu est relu et vérifié avant sa mise en ligne.
       </p>
       <h2 class="font-display font-700 text-xl text-[var(--ink)] pt-4 i18n"
@@ -264,7 +264,7 @@
       </p>
       <p class="i18n"
         data-fr="Diankana Cloud n'est pas un média d'information formel. Il partage des sujets utiles sur la technologie, les mines et le pétrole pour les étudiants, les jeunes diplômés, les entreprises et les institutions, avec une attention particulière pour la jeunesse guinéenne."
-        data-en="Diankana Cloud isn't a formal news outlet. It shares useful topics on technology, mining and oil for students, graduates, enterprises and institutions, with a focus on Guinean youth.">
+        data-en="Diankana Cloud isn't a formal news outlet. It shares useful topics on technology, mining and energy for students, graduates, enterprises and institutions, with a focus on Guinean youth.">
         Diankana Cloud n'est pas un média d'information formel. Il partage des sujets utiles sur la technologie, les mines et le pétrole pour les étudiants, les jeunes diplômés, les entreprises et les institutions, avec une attention particulière pour la jeunesse guinéenne.
       </p>
       <ul class="text-sm space-y-1.5 pt-2">
@@ -361,7 +361,7 @@ const ARTICLES = [
     verified: true,
     archivable: true,   // news: moves to Archives 30 days after its date
     topic: "petrole",
-    topicLabel: {fr:"Pétrole", en:"Oil"},
+    topicLabel: {fr:"Pétrole", en:"Energy"},
     title: {fr:"Carburant à 12 000 GNF : le prix est maintenu, le FMI demande une réforme progressive des subventions",
             en:"Fuel stays at 12,000 GNF as the IMF calls for a gradual subsidy reform"},
     summary: {fr:"Le litre reste à 12 000 GNF pour l'instant, mais la façon dont l'État aide à payer le carburant et l'électricité va être revue. Le 27 novembre 2026, la ministre de l'Économie, des Finances et du Budget, Mariama Ciré Sylla, a confirmé le maintien du prix à la pompe, quatre jours après l'approbation par le FMI d'un programme d'environ 417 millions de dollars qui prévoit la suppression progressive de ces subventions.",
@@ -815,7 +815,7 @@ const ARTICLES = [
     date: "2026-11-23",
     verified: true,
     topic: "petrole",
-    topicLabel: {fr:"Pétrole", en:"Oil"},
+    topicLabel: {fr:"Pétrole", en:"Energy"},
     title: {fr:"Comment le carburant arrive-t-il en Guinée ? Les bases de la distribution pétrolière",
             en:"How does fuel get to Guinea? The basics of its petroleum distribution"},
     summary: {fr:"Un aperçu simple de la chaîne d'importation et de distribution de carburant en Guinée, pays sans raffinerie en activité, à partir de sources publiques.",
@@ -1467,7 +1467,7 @@ const ARTICLES = [
     date: "2026-11-24",
     verified: true,
     topic: "petrole",
-    topicLabel: {fr:"Pétrole", en:"Oil"},
+    topicLabel: {fr:"Pétrole", en:"Energy"},
     title: {fr:"Y a-t-il du pétrole au large de la Guinée ? Histoire de l'exploration offshore",
             en:"Is there oil off Guinea's coast? A history of offshore exploration"},
     summary: {fr:"Des puits secs, une longue pause, puis un retour en 2026 avec Eni : ce que l'on sait vraiment du potentiel pétrolier offshore guinéen.",
@@ -1508,7 +1508,7 @@ const ARTICLES = [
     date: "2026-11-24",
     verified: true,
     topic: "petrole",
-    topicLabel: {fr:"Pétrole", en:"Oil"},
+    topicLabel: {fr:"Pétrole", en:"Energy"},
     title: {fr:"Pourquoi le litre d'essence reste à 12 000 GNF en Guinée",
             en:"Why a litre of fuel stays at 12,000 GNF in Guinea"},
     summary: {fr:"Le prix à la pompe est fixé par l'État et n'a pas bougé depuis juin 2022. Comment ce prix est maintenu, et ce que cela coûte au budget.",
@@ -1548,7 +1548,7 @@ const ARTICLES = [
 const TOPICS = [
   {key:"tech", fr:"Technologie", en:"Technology", emoji:"💻"},
   {key:"mines", fr:"Mines", en:"Mining", emoji:"⛏️"},
-  {key:"petrole", fr:"Pétrole", en:"Oil", emoji:"🛢️"},
+  {key:"petrole", fr:"Pétrole", en:"Energy", emoji:"🛢️"},
   {key:"finance", fr:"Finance", en:"Finance", emoji:"🏦"},
   {key:"monde", fr:"Le monde", en:"World", emoji:"🌍"}
 ];
@@ -2417,7 +2417,7 @@ function go(route){
 }
 
 const PAGE_TITLES = {
-  home:   ['Diankana Cloud — Tech · Mines · Pétrole', 'Diankana Cloud — Tech · Mining · Oil'],
+  home:   ['Diankana Cloud — Tech · Mines · Pétrole', 'Diankana Cloud — Tech · Mines · Energy'],
   topics: ['Sujets — Diankana Cloud', 'Topics — Diankana Cloud'],
   world:  ['Ce qui se passe dans le monde — Diankana Cloud', "What's happening in the World — Diankana Cloud"],
   archives:['Archives — Diankana Cloud', 'Archives — Diankana Cloud'],

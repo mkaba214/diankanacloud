@@ -1,6 +1,6 @@
 # Diankana Cloud — diankanacloud.com
 
-Bilingual (FR/EN) guides on tech, mining and oil, published at https://diankanacloud.com.
+Bilingual (FR/EN) guides on tech, mining and energy, published at https://diankanacloud.com.
 
 ## How the site is built
 
