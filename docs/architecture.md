@@ -6,6 +6,10 @@ diankanacloud.com is a static, bilingual (FR/EN) site built from a single `index
 
 ## Overview
 
+![Infrastructure of diankanacloud.com: GitHub builds and serves the pages; the browser talks to Firebase; contact messages are checked with reCAPTCHA Enterprise and emailed through Brevo and Cloudflare Email Routing; askAI asks Groq for answers.](infrastructure.svg)
+
+The same view as editable Mermaid text:
+
 ```mermaid
 flowchart LR
   subgraph Repo["GitHub repo mkaba214/diankanacloud"]
@@ -93,7 +97,8 @@ Each line is a merged pull request on `main`, oldest first.
 | #25 | 2026-11-29 | Ask the AI: Diankana Cloud articles only, no Wikipedia | `index.html`, `scripts/build.mjs`, `data/` removed |
 | #26 | 2026-11-29 | reCAPTCHA badge inside the contact form | `index.html` |
 | #27 | 2026-11-29 | "I'm not a robot" checkbox, checked by the server | `index.html`, `functions/`, `firestore.rules` |
-| this PR | — | MIAGE degree (FR), requirements and architecture docs | `index.html`, `docs/` |
+| #28 | 2026-11-29 | MIAGE degree (FR), requirements and architecture docs | `index.html`, `docs/` |
+| this PR | — | Infrastructure diagram image | `docs/infrastructure.svg`, `docs/architecture.md` |
 
 Changes made outside the repo:
 
