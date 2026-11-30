@@ -1,0 +1,62 @@
+# Diankana Cloud — Site requirements and settled decisions
+
+Last updated: 29 November 2026 · Mohamed Adama Kaba
+
+This file records what has been decided for diankanacloud.com, so settled questions are not reopened. Each rule says what applies and, in brackets, the PR that put it in place. To change a rule, edit it here in the same PR that changes the site. The Ask AI feature has its own spec: [diankana-cloud-ask-ai-requirements.md](diankana-cloud-ask-ai-requirements.md). How the parts fit together, and the full change log, are in [architecture.md](architecture.md).
+
+## Identity and wording
+
+- The owner's name is **Mohamed Adama Kaba** everywhere on the site and in documents. File names and URLs keep their current form (`img/mohamed-kaba.jpg`, `linkedin.com/in/mohamed-a-kaba/`). [#16]
+- About page, French: « Maîtrise en MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université de Labé ». The English version keeps "Master's in Computer Science — University of Labé". [this PR]
+- On the About page, the photo, name and title are centred together as one block. [#17]
+- The header uses the official logo image, which switches between French (TECH · MINES · PÉTROLE) and English (TECH · MINING · OIL) with the language buttons. Link previews use `img/og-image.png` unless an article has its own photo. [#18, #23]
+- Never describe the site as a « projet personnel » or "personal project". [#20]
+- No labels saying content is AI-generated or AI-assisted: no badges, no footer line, no mention in page descriptions. The "Demander à l'IA / Ask the AI" feature keeps its name. [#20]
+- Diankana Cloud is a stand-alone project. It is never linked to or mentioned alongside any other project of the owner.
+
+## Articles and sources
+
+- Topics are tech, mining and oil in Guinea, plus a "Le monde / World" section. General politics is out of scope.
+- News articles follow the owner's template: a one-sentence takeaway, plain language, and a "Ce que cela change pour l'IT / What it means for IT" section with advice for students and new graduates, for IT teams and for IT services firms. The advice must be tied to the facts of the story. [#11]
+- **Sources:** government and institutional websites come first (ministries, the presidency, the state news agency AGP, the IMF, World Bank and UN, official company releases). Press articles are extra sources, or the main source only when no official page exists. Every source is a page that was opened and read. [#22]
+- Official and organiser figures are reported as stated, without comment on how reliable they are.
+- **BCRG:** nothing about the BCRG (central bank) is published. Existing BCRG entries stay `hidden: true`, and BCRG remarks are left out of new articles. The data is kept for reference.
+- Each article is checked by the owner before `verified: true` is set. News articles carry `archivable: true` and move to Archives after 30 days.
+
+## Images
+
+- Images are retrieved, never generated.
+- Only images whose licence allows reuse are used (Wikimedia Commons: CC BY, CC BY-SA, public domain). Each one shows its credit, its licence and "via Wikimedia Commons" under the photo, as the licences require. [#23]
+- An article without a suitable free image has no image.
+- Images are stored in `img/articles/<article-id>.jpg`, 1200 px wide at most. The article's photo is also its link-preview image.
+
+## Ask the AI
+
+- Answers come only from Diankana Cloud's own articles and notes. Wikipedia is no longer used, and no answer is labelled as coming from Wikipedia. [#25]
+- When no article covers a question, the reply says so and points to the Contact page.
+- Groq writes the answer from the passages found. The key is stored only as the Firebase secret `GROQ_API_KEY`.
+
+## Contact form
+
+- Each message is stored in Firestore (`messages`) and emailed to contact@diankanacloud.com through Brevo, with the visitor as Reply-To. Emails are capped at 100 per day. The key is stored only as the Firebase secret `BREVO_API_KEY`. [#8]
+- Page intro: topic idea, source, correction, partnership or sponsorship proposal. [#14]
+- The partnership banner above the menu stays visible. Its "Contact us" link pre-fills « Partenariat / sponsoring : », and only that link does. [#13, #15]
+- **Spam protection** [#21, #24, #26, #27]:
+  - An "I'm not a robot" checkbox (reCAPTCHA key `6LerhTgu…`, Website · checkbox) must be ticked before sending.
+  - The `mailContactMessage` function checks the tick with reCAPTCHA Enterprise before emailing. A message without a valid tick stays in Firestore but is not emailed.
+  - The invisible reCAPTCHA (key `6LcL2C8…`, through Firebase App Check) keeps protecting Firestore. Its badge is hidden once the checkbox shows.
+  - The written reCAPTCHA notice stays under the form and in the footer.
+
+## Privacy and measurement
+
+- The privacy page lists every service that receives visitor data: Firebase, Brevo, Groq, reCAPTCHA, Cloudflare Web Analytics, Google Fonts, AdSense and GitHub Pages. It is updated in the same PR as any change to them. [#9, #10, #19]
+- Visit counts come from Cloudflare Web Analytics (cookieless, JS snippet, token `5a226667…`). Results are in Cloudflare → Analytics & Logs → Web analytics. [#19]
+- AdSense (publisher `ca-pub-3873733054563926`) runs automatic ads. The site's own ad slots stay hidden until AdSense approves the site and real ad units are added.
+
+## How changes are made
+
+- Tell the owner which files will change before changing them. Keep diffs small, and ask when something is ambiguous.
+- Every change goes through a pull request. Nothing is pushed directly to `main`; the owner merges.
+- Secrets are never pasted into chat and never committed.
+- To change Firestore rules, publish them in the Firebase console. Pushing to GitHub does not update them.
+- To deploy the Firebase functions, run `firebase deploy --only functions` from an up-to-date `main`, after the site PR it depends on is live.

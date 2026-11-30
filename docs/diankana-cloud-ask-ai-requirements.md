@@ -2,6 +2,8 @@
 
 Nov 24, 2026 · @Mohamed Adama Kaba
 
+> **Update, 29 Nov 2026:** the upgrade is live (PR #1). Since then, Ask no longer uses Wikipedia (PR #25). It searches only Diankana Cloud's own articles and notes, and `data/wikipedia-guinea.*.json` was removed. Wikipedia mentions below describe the state before that change. Site-wide decisions are in [requirements.md](requirements.md), and the overall design is in [architecture.md](architecture.md).
+
 ## Overview
 
 This specifies an upgrade to the "Ask" feature on Diankana Cloud (diankanacloud.com), a bilingual FR/EN static site. Today, Ask is a local, client-side BM25 keyword search over `ARTICLES` and Wikipedia data, with no generative AI. This upgrade adds an optional generative layer (RAG) on top of that search: local retrieval stays the primary, free, instant mechanism; a free-tier LLM call synthesizes a natural-language answer from the retrieved passages when available; the system falls back to the existing local search automatically under load, errors, or rate limits, with no visible degradation to the user.
@@ -66,8 +68,8 @@ If the Groq call itself errors or times out after being attempted (not just when
 ## Data requirements
 
 - Run a content gap audit first: compile real questions the target audience (young graduates, IT professionals, IT services in Guinea) would ask; run each through `askBot()` and record which return "Closest passage" / low-confidence results rather than "Answer found in."
-- Fill gaps with new `ARTICLES` entries (summary, howto, takeaways, both `fr` and `en`) rather than more Wikipedia content; use `hidden: true` for FAQ-style entries not meant to be published as visible articles.
-- Add topic-specific data files (same paragraph/section JSON structure as `wikipedia-guinea.*.json`) for subjects deep enough to warrant their own file, and extend `docs = siteDocs().concat(...)` to include them.
+- Fill gaps with new `ARTICLES` entries (summary, howto, takeaways, both `fr` and `en`), never with Wikipedia content; use `hidden: true` for FAQ-style entries not meant to be published as visible articles.
+- Add topic-specific data files (paragraph/section JSON) written from Diankana Cloud's own content for subjects deep enough to warrant their own file, and extend `docs = siteDocs().concat(...)` to include them.
 - Add a build-time validation step in `scripts/build.mjs` that fails the build if any `ARTICLES` entry is missing a required field (non-empty `fr`/`en` text for summary, howto, takeaways) or has a duplicate `id`.
 - Re-run the gap-question list after each content addition to confirm coverage actually improved.
 - **Archives rubric**: any article older than 30 days (by its `date` field) is moved into a new "Archives" rubric — e.g. an `archived: true` flag on its `ARTICLES` entry, surfaced through a dedicated `/archives` section or page — rather than remaining listed among current articles. Archived entries stay in the Ask search index (`siteDocs()` keeps indexing them), so they're still searchable; they're simply no longer presented as current/recent content on the site.
@@ -77,7 +79,7 @@ If the Groq call itself errors or times out after being attempted (not just when
 - A scheduled job (e.g. GitHub Actions cron) runs every 2–3 days and checks for new articles published that same day on Guinea's major topics (mining, oil and gas, economy, politics, tech/IT — the domains the site already covers).
 - Retrieves 3–4 candidate articles per run, and only when genuinely new same-day content exists; if nothing new is found, the run produces nothing rather than padding with older or repeated material.
 - Deduplicates against existing `ARTICLES` entries and `data/` files by topic/title before treating a result as "new."
-- **Focus going forward**: upcoming developments and what is changing or expected to happen, not historical or background facts — the existing Wikipedia data and `ARTICLES` content already cover the historical baseline.
+- **Focus going forward**: upcoming developments and what is changing or expected to happen, not historical or background facts — the `ARTICLES` content covers the baseline.
 - **Never auto-publishes.** Each run writes candidate entries to a staging location (e.g. a `data/staging/` file, or a draft PR) for Mo to review, edit, and approve; nothing reaches `ARTICLES` or a published `data/` file without that manual review. **Notification**: the moment candidates are staged, Mo is notified (e.g. the draft PR itself, which GitHub already notifies on, or an email sent by the job) so a pending review is never missed between runs.
 
 ## Non-functional requirements

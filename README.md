@@ -22,6 +22,12 @@ Bilingual (FR/EN) guides on tech, mining and oil, published at https://diankanac
    ```
 3. Commit and push to `main`; the site updates in about a minute.
 
+## Documentation
+
+- `docs/requirements.md`: settled decisions for the site (content, sources, images, contact, privacy, workflow).
+- `docs/architecture.md`: how the parts fit together, and a change log of every merged PR.
+- `docs/diankana-cloud-ask-ai-requirements.md`: the Ask AI spec.
+
 ## Other files
 
 - `firestore.rules` — security rules for comments and contact messages. Publish changes in the
