@@ -10,6 +10,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - About page, French: « Maîtrise en MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université de Labé ». The English version keeps "Master's in Computer Science — University of Labé". [#28]
 - On the About page, the photo, name and title are centred together as one block. [#17]
 - The header uses the official logo image, which switches between French (Tech · Mines · Pétrole) and English (Tech · Mines · Energy) with the language buttons. Link previews use `img/og-image.png` unless an article has its own photo. [#18, #23]
+- The browser-tab icons come from the logo's mountain icon: the mountain alone at 32 px, the full icon (mountain, circuit, waves) at 180 and 192 px. [#32]
 - Audience: students, graduates, enterprises and institutions, with a focus on Guinean youth. The home intro and the About page ("About Diankana Cloud", "Meet the Founder") use the owner's wording of 29 November 2026, in English and French. [#30]
 - English says "Energy" where it used to say "Oil": tagline, topic name, page text. French keeps « Pétrole ». Facts about actual crude oil in articles (prices, imports, offshore searches) and source titles keep the word oil. [#31]
 - Never describe the site as a « projet personnel » or "personal project". [#20]
