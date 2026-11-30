@@ -7,9 +7,10 @@ This file records what has been decided for diankanacloud.com, so settled questi
 ## Identity and wording
 
 - The owner's name is **Mohamed Adama Kaba** everywhere on the site and in documents. File names and URLs keep their current form (`img/mohamed-kaba.jpg`, `linkedin.com/in/mohamed-a-kaba/`). [#16]
-- About page, French: « Maîtrise en MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université de Labé ». The English version keeps "Master's in Computer Science — University of Labé". [this PR]
+- About page, French: « Maîtrise en MIAGE (Méthodes Informatiques Appliquées à la Gestion des Entreprises) — Université de Labé ». The English version keeps "Master's in Computer Science — University of Labé". [#28]
 - On the About page, the photo, name and title are centred together as one block. [#17]
 - The header uses the official logo image, which switches between French (TECH · MINES · PÉTROLE) and English (TECH · MINING · OIL) with the language buttons. Link previews use `img/og-image.png` unless an article has its own photo. [#18, #23]
+- Audience: students, graduates, enterprises and institutions, with a focus on Guinean youth. The home intro and the About page ("About Diankana Cloud", "Meet the Founder") use the owner's wording of 29 November 2026, in English and French. [this PR]
 - Never describe the site as a « projet personnel » or "personal project". [#20]
 - No labels saying content is AI-generated or AI-assisted: no badges, no footer line, no mention in page descriptions. The "Demander à l'IA / Ask the AI" feature keeps its name. [#20]
 - Diankana Cloud is a stand-alone project. It is never linked to or mentioned alongside any other project of the owner.
