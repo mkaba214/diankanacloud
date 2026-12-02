@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-02T03:23:40.260Z",
+  "window": {
+    "from": "2026-11-27T16:55:37.000Z",
+    "to": "2026-12-02T03:23:40.260Z"
+  },
+  "source": "GDELT (api.gdeltproject.org)",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "« Ce nest pas le FMI qui va dicter à la Guinée sa politique monétaire », déclare le gouverneur de la Banque centrale",
+      "url": "https://guineematin.com/2026/11/27/ce-nest-pas-le-fmi-qui-va-dicter-a-la-guinee-sa-politique-monetaire-declare-le-gouverneur-de-la-banque-centrale/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-11-27T23:45:00Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "Élections des conseillers régionaux : les premiers résultats attendus dès ce soir, annonce la DGE",
+      "url": "https://www.africaguinee.com/elections-des-conseillers-regionaux-les-premiers-resultats-attendus-des-ce-soir-annonce-la-dge/",
+      "outlet": "africaguinee.com",
+      "language": "fr",
+      "seen": "2026-11-29T12:45:00Z",
+      "topic": null,
+      "topicLabel": "Politique",
+      "forwardLooking": true
+    },
+    {
+      "title": "Sécurité numérique des enfants : Orange Guinée mise sur la sensibilisation dès le bas âge",
+      "url": "https://www.guinee7.com/2026/11/29/securite-numerique-des-enfants-orange-guinee-mise-sur-la-sensibilisation-des-le-bas-age/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-11-29T16:30:00Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": false
+    },
+    {
+      "title": "Orpaillage illégal : plusieurs personnes interpellées sur des sites miniers à Mandiana",
+      "url": "https://guineematin.com/2026/11/28/orpaillage-illegal-plusieurs-personnes-interpellees-sur-des-sites-miniers-a-mandiana/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-11-28T14:15:00Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": false
+    }
+  ]
+}
