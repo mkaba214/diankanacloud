@@ -1,0 +1,41 @@
+{
+  "generated": "2026-12-05T15:52:52.167Z",
+  "window": {
+    "from": "2026-12-02T03:23:25.000Z",
+    "to": "2026-12-05T15:52:52.167Z"
+  },
+  "source": "GDELT (api.gdeltproject.org)",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Agriculture, élevage, saponification … Les nouvelles pistes du gouvernement pour reconvertir les orpailleurs à Siguiri",
+      "url": "https://guineematin.com/2026/12/02/agriculture-elevage-saponification-les-nouvelles-pistes-du-gouvernement-pour-reconvertir-les-orpailleurs-a-siguiri/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-12-03T02:30:00Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": true
+    },
+    {
+      "title": "Kindia : des magistrats et greffiers en conclave pour une meilleure maîtrise du système de gestion du casier judiciaire numérique",
+      "url": "https://guineematin.com/2026/12/03/kindia-des-magistrats-et-greffiers-en-conclave-pour-une-meilleure-maitrise-du-systeme-de-gestion-du-casier-judiciaire-numerique/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-12-03T21:30:00Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": false
+    },
+    {
+      "title": "37 Maliens interpellés pour orpaillage clandestin à Mandiana : « Ils subiront la rigueur de la loi »",
+      "url": "https://guineematin.com/2026/12/03/37-maliens-interpelles-pour-orpaillage-clandestin-a-mandiana-ils-subiront-la-rigueur-de-la-loi/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-12-03T21:30:00Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": false
+    }
+  ]
+}
