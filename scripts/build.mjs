@@ -30,7 +30,7 @@ const cssHash = createHash('sha256').update(fs.readFileSync(path.join(DIST, 'ass
 // 2. Static files
 for (const dir of ['img']) fs.cpSync(rel(dir), path.join(DIST, dir), { recursive: true });
 fs.copyFileSync(rel('CNAME'), path.join(DIST, 'CNAME'));
-if (fs.existsSync(rel('ads.txt'))) fs.copyFileSync(rel('ads.txt'), path.join(DIST, 'ads.txt'));
+for (const f of ['ads.txt', 'favicon.ico']) if (fs.existsSync(rel(f))) fs.copyFileSync(rel(f), path.join(DIST, f));
 
 const source = fs.readFileSync(rel('index.html'), 'utf8')
   .replace('href="/assets/site.css"', `href="/assets/site.css?v=${cssHash}"`);
