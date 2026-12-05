@@ -356,6 +356,183 @@
 /* ---------------- DATA ---------------- */
 const ARTICLES = [
   {
+    id: "casier-judiciaire-numerique-2026",
+    added: "2026-12-05T12:00:00-05:00",
+    date: "2026-12-05",
+    verified: false,
+    archivable: true,   // news: moves to Archives 30 days after its date
+    topic: "tech",
+    topicLabel: {fr:"Technologie", en:"Technology"},
+    title: {fr:"Justice : la Guinée forme ses procureurs et greffiers au casier judiciaire numérique",
+            en:"Justice: Guinea trains prosecutors and court clerks on its digital criminal record"},
+    summary: {fr:"Le casier judiciaire guinéen passe du papier à une plateforme nationale, et ceux qui doivent la faire fonctionner y sont maintenant formés. Les 3 et 4 décembre 2026 à Kindia, la Direction générale du Casier judiciaire central a réuni des procureurs de la République et des chefs de greffe autour de la plateforme nationale de gestion et de délivrance des bulletins, lancée à Conakry le 8 mai 2026.",
+              en:"Guinea's criminal record is moving from paper to a national platform, and the people who must run it are now being trained. On 3 and 4 December 2026 in Kindia, the Central Criminal Record Directorate brought together public prosecutors and chief court clerks to learn the national platform for managing and issuing criminal record certificates, launched in Conakry on 8 May 2026."},
+    howto: {
+      fr:[
+        "La formation : un atelier de deux jours à Kindia, les 3 et 4 décembre 2026, destiné aux procureurs de la République et aux chefs de greffe. Il était organisé par le ministère de la Justice et des Droits de l'homme et la Direction générale du Casier judiciaire central, dirigée par Boubacar Baldé. Au programme : l'architecture de la plateforme, ses fonctionnalités et des simulations de traitement de demandes.",
+        "Le circuit d'une demande : la plateforme relie le casier judiciaire central et les juridictions. Le procureur valide chaque demande avant la signature électronique et l'édition sécurisée du bulletin. Elle gère les trois bulletins : le n°1 pour les autorités judiciaires, le n°2 pour les administrations et organismes habilités, et le n°3, strictement personnel, délivré à la personne concernée ou à son représentant légal.",
+        "Ce qu'elle remplace : un traitement manuel que les autorités décrivent comme lent, avec des données dispersées, des contraintes d'archivage et un risque de fraude documentaire.",
+        "Les objectifs annoncés : selon le ministère de la Justice, la plateforme doit réduire les délais de délivrance, sécuriser les données judiciaires, limiter les falsifications et améliorer la traçabilité. Le lancement officiel a eu lieu le vendredi 8 mai 2026 à Conakry, sous la présidence du garde des Sceaux, Ibrahima Sory II Tounkara, avec des chefs de juridiction et des responsables de greffe venus de différentes régions.",
+        "La suite : les participants doivent organiser des séances de restitution dans leurs juridictions et rendre compte au garde des Sceaux. Les sources consultées ne donnent ni le nom ni l'adresse de la plateforme, ni le nombre de juridictions connectées, ni les nouveaux délais, ni le coût du bulletin."
+      ],
+      en:[
+        "The training: a two-day workshop in Kindia on 3 and 4 December 2026 for public prosecutors and chief court clerks. It was organised by the Ministry of Justice and Human Rights and the Central Criminal Record Directorate, headed by Boubacar Baldé. It covered the platform's architecture, its functions and simulations of how requests are handled.",
+        "How a request flows: the platform links the central criminal record office with the courts. The prosecutor approves each request before the certificate is electronically signed and printed securely. It handles all three certificates: no. 1 for judicial authorities, no. 2 for authorised administrations and bodies, and no. 3, strictly personal, issued to the person concerned or their legal representative.",
+        "What it replaces: manual processing that the authorities describe as slow, with scattered data, archiving constraints and a risk of document fraud.",
+        "The stated goals: according to the Ministry of Justice, the platform should cut delivery times, secure judicial data, limit forgery and improve traceability. The official launch took place on Friday 8 May 2026 in Conakry, chaired by the Minister of Justice, Ibrahima Sory II Tounkara, with court heads and chief clerks from several regions.",
+        "What comes next: participants must hold briefing sessions in their own courts and report back to the Minister of Justice. The sources consulted give no name or web address for the platform, no number of connected courts, no new delivery times and no certificate price."
+      ]
+    },
+    takeaways: {
+      fr:[
+        "La publication du nom et de l'adresse de la plateforme, et la possibilité de faire une demande en ligne, y compris depuis l'étranger.",
+        "Le nombre de juridictions réellement connectées après les séances de restitution.",
+        "Les délais de délivrance constatés, comparés à l'ancien circuit papier.",
+        "La façon dont un employeur pourra vérifier qu'un bulletin n°3 est authentique."
+      ],
+      en:[
+        "When the platform's name and address are published, and whether requests can be made online, including from abroad.",
+        "How many courts are actually connected after the briefing sessions.",
+        "Actual delivery times compared with the old paper process.",
+        "How an employer will be able to check that a no. 3 certificate is genuine."
+      ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : une plateforme nationale qui fait circuler des données judiciaires sensibles entre le centre et les tribunaux doit gérer des rôles, une validation par le procureur, une signature électronique et une trace de chaque action. Ce sont des compétences précises, utiles à toute administration qui se numérise.",
+          "Compétence 1, les applications web à circuit de validation : construisez une petite application (Django ou Flask) où un usager dépose une demande, un « procureur » la valide et le système produit un PDF ; publiez-la sur GitHub.",
+          "Compétence 2, la signature électronique et les certificats (PKI) : avec OpenSSL, créez une autorité de certification de test, signez un PDF, puis vérifiez la signature ; expliquez dans un court document ce qui prouve qu'un bulletin n'a pas été modifié.",
+          "Compétence 3, la sécurité des bases de données : sous PostgreSQL, créez des rôles séparés (lecture, validation, administration) et un journal d'audit qui enregistre qui a consulté ou modifié chaque dossier."
+        ],
+        en:[
+          "The difficulty: a national platform that moves sensitive judicial data between the central office and the courts has to handle roles, approval by a prosecutor, electronic signatures and a record of every action. These are specific skills, useful to any administration going digital.",
+          "Skill 1, web apps with an approval workflow: build a small app (Django or Flask) where a user submits a request, a 'prosecutor' approves it and the system produces a PDF; publish it on GitHub.",
+          "Skill 2, electronic signatures and certificates (PKI): with OpenSSL, create a test certificate authority, sign a PDF and verify the signature; explain in a short note what proves a certificate has not been altered.",
+          "Skill 3, database security: in PostgreSQL, create separate roles (read, approve, administer) and an audit log that records who viewed or changed each record."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : la formation de Kindia a duré deux jours, et ce sont les participants qui doivent ensuite former leurs collègues. Dans chaque juridiction, l'équipe informatique devra suivre les comptes, les droits de validation, la connexion et l'assistance aux utilisateurs.",
+          "Format proposé : un référent par juridiction, un guide d'assistance d'une page (connexion, mot de passe oublié, demande bloquée, qui appeler) et une revue mensuelle des comptes qui peuvent valider des demandes.",
+          "Objectif mesurable : en un trimestre, chaque juridiction connectée a un référent nommé, aucun compte partagé, et une liste à jour des personnes habilitées à valider."
+        ],
+        en:[
+          "The gap to close: the Kindia training lasted two days, and participants must then train their colleagues. In each court, the IT team will have to manage accounts, approval rights, connectivity and user support.",
+          "Proposed format: one named contact per court, a one-page support guide (logging in, forgotten password, stuck request, who to call) and a monthly review of the accounts allowed to approve requests.",
+          "Measurable goal: within a quarter, every connected court has a named contact, no shared accounts, and an up-to-date list of the people allowed to approve."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : connexion et équipement des tribunaux, assistance aux utilisateurs, audits de sécurité des accès et des journaux, et formation de formateurs pour les séances de restitution.",
+          "Les clients probables : le ministère de la Justice et la Direction générale du Casier judiciaire central, les juridictions qui rejoignent la plateforme, et les partenaires qui financent la modernisation de la justice.",
+          "Une offre à proposer : un audit à périmètre fixe des droits d'accès, de la signature électronique et de la journalisation, avec une liste de corrections classées par priorité."
+        ],
+        en:[
+          "The services in demand: connecting and equipping courts, user support, security audits of access rights and logs, and train-the-trainer sessions for the court briefings.",
+          "Likely buyers: the Ministry of Justice and the Central Criminal Record Directorate, the courts joining the platform, and the partners funding the modernisation of justice.",
+          "An offer to make: a fixed-scope audit of access rights, electronic signatures and logging, with a prioritised list of fixes."
+        ]
+      }
+    },
+    source: {name:"Ministère de la Justice et des Droits de l'homme — Casier judiciaire : la Guinée engage la modernisation numérique", url:"https://justiceguinee.gov.gn/casier-judiciaire-la-guinee-engage-la-modernisation-numerique-de-son-administration-judiciaire/"},
+    moreSources: [
+      {name:"Lerenifleur224 — formation des procureurs et des chefs de greffe à Kindia", url:"https://www.lerenifleur224.com/2026/12/03/justice-la-guinee-franchit-une-nouvelle-etape-dans-la-digitalisation-du-casier-judiciaire-avec-la-formation-des-procureurs-et-des-chefs-de-greffe-a-kindia/"},
+      {name:"Lerenifleur224 — lancement de la digitalisation du casier judiciaire (8 mai 2026)", url:"https://www.lerenifleur224.com/2026/05/09/guinee-la-justice-entre-dans-lere-du-numerique-avec-la-digitalisation-du-casier-judiciaire/"}
+    ]
+  },
+  {
+    id: "orange-child-online-safety-2026",
+    added: "2026-12-05T12:30:00-05:00",
+    date: "2026-12-05",
+    verified: false,
+    archivable: true,   // news: moves to Archives 30 days after its date
+    topic: "tech",
+    topicLabel: {fr:"Technologie", en:"Technology"},
+    title: {fr:"Sécurité en ligne des enfants : Orange Guinée sensibilise une soixantaine d'enfants à Conakry",
+            en:"Children's online safety: Orange Guinée holds an awareness day for about sixty children in Conakry"},
+    summary: {fr:"Les risques en ligne touchent des enfants de plus en plus jeunes, et Orange Guinée commence la prévention avant l'adolescence. Le samedi 28 novembre 2026, à son siège de Koloma, l'opérateur a réuni une soixantaine d'enfants autour du cyberharcèlement, des fausses informations, du partage de photos et du temps d'écran, lors d'une journée baptisée « For Good Connections ».",
+              en:"Online risks are reaching ever younger children, and Orange Guinée is starting prevention before the teenage years. On Saturday 28 November 2026, at its Koloma head office, the operator brought together about sixty children to talk about cyberbullying, fake news, photo sharing and screen time, at a day called 'For Good Connections'."},
+    howto: {
+      fr:[
+        "La journée : le samedi 28 novembre 2026, au siège d'Orange Guinée à Koloma (Ratoma). Une soixantaine d'enfants y ont participé, âgés de 4 à une dizaine d'années selon Guinee7, venus d'académies de football, d'orphelinats et d'écoles. Guineenews cite aussi des enfants de familles de collaborateurs.",
+        "Le format : des matchs de football en séries féminine et masculine, des sketches joués par les enfants sur le cyberharcèlement et les mauvais usages des réseaux sociaux, puis des travaux de groupe pour repérer les dangers et les bons réflexes de protection.",
+        "Les thèmes abordés : le cyberharcèlement, les problèmes de cybersécurité, les fausses informations, le partage de photos ou de contenus inappropriés, le temps d'écran, et les comportements inappropriés à l'école.",
+        "Ce qu'en dit Orange : pour Mohamed Lamine Keïta, directeur de la communication institutionnelle et de la RSE, « les enfants sont les plus exposés à ces risques ». Il indique que l'opérateur a formé plus de 6 000 jeunes dans les lycées et collèges depuis le début de l'année, et que le programme se poursuivra en 2027.",
+        "Le contexte : en mai 2025, Orange Guinée avait déjà mené avec la Jeune Chambre Internationale (JCI) Conakry Excellence le projet « Jeune et Digital », qui a touché 6 853 élèves, dont 3 452 filles, dans 10 écoles de Conakry, selon le site d'Orange. Les sources ne mentionnent ni outil de contrôle parental ni numéro d'aide pour signaler un problème."
+      ],
+      en:[
+        "The day: Saturday 28 November 2026, at Orange Guinée's head office in Koloma (Ratoma). About sixty children took part, aged from 4 to around 10 according to Guinee7, from football academies, orphanages and schools. Guineenews also mentions children from employees' families.",
+        "The format: football matches in girls' and boys' groups, sketches performed by the children about cyberbullying and misuse of social media, then group work to spot the dangers and the right ways to protect themselves.",
+        "The topics: cyberbullying, cybersecurity problems, fake news, sharing inappropriate photos or content, screen time, and inappropriate behaviour at school.",
+        "What Orange says: Mohamed Lamine Keïta, director of corporate communication and CSR, said children are the most exposed to these risks. He said the operator has trained more than 6,000 young people in secondary schools since the start of the year, and that the programme will continue in 2027.",
+        "The background: in May 2025, Orange Guinée had already run the 'Jeune et Digital' project with the Junior Chamber International (JCI) Conakry Excellence, reaching 6,853 pupils, 3,452 of them girls, in 10 schools in Conakry, according to Orange's website. The sources mention no parental control tool and no helpline for reporting a problem."
+      ]
+    },
+    takeaways: {
+      fr:[
+        "Le contenu et la portée du programme annoncé pour 2027, et s'il s'étend hors de Conakry.",
+        "L'ajout éventuel d'outils pour les parents : contrôle parental, conseils de réglage des téléphones, canal de signalement.",
+        "La place donnée à l'éducation numérique dans les écoles, au-delà des journées ponctuelles.",
+        "D'autres opérateurs ou institutions qui lancent des actions semblables."
+      ],
+      en:[
+        "The content and reach of the programme announced for 2027, and whether it extends beyond Conakry.",
+        "Whether tools for parents are added: parental controls, phone settings advice, a reporting channel.",
+        "How much room schools give to digital education beyond one-off days.",
+        "Other operators or institutions launching similar initiatives."
+      ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : les risques cités (cyberharcèlement, fausses informations, partage de photos, temps d'écran) ne se règlent pas seulement avec la technique. Il faut des gens capables de les expliquer simplement et de mettre en place des protections faciles à utiliser.",
+          "Compétence 1, la sécurité des comptes : maîtrisez la double authentification et les réglages de confidentialité des principaux réseaux sociaux, puis préparez en français une séance de 30 minutes pour des élèves ou leurs parents.",
+          "Compétence 2, la vérification de l'information : entraînez-vous à la recherche d'image inversée et à la vérification de sources sur des contenus viraux, et rédigez une fiche de cinq réflexes à partager.",
+          "Compétence 3, le filtrage réseau : installez chez vous un filtre DNS comme Pi-hole sur un petit ordinateur, bloquez des catégories de sites et documentez la démarche ; c'est la base d'un réseau scolaire plus sûr."
+        ],
+        en:[
+          "The difficulty: the risks named (cyberbullying, fake news, photo sharing, screen time) are not solved by technology alone. They need people who can explain them simply and set up protections that are easy to use.",
+          "Skill 1, account security: master two-factor authentication and the privacy settings of the main social networks, then prepare a 30-minute session in French for pupils or their parents.",
+          "Skill 2, fact-checking: practise reverse image search and source checking on viral content, and write a sheet of five habits to share.",
+          "Skill 3, network filtering: set up a DNS filter such as Pi-hole on a small computer at home, block categories of sites and document how you did it; it is the basis of a safer school network."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : Orange a inclus des enfants de ses collaborateurs. Dans beaucoup d'entreprises et d'écoles, personne n'aide les familles à régler téléphones et box, et les élèves ne savent pas à qui signaler un harcèlement.",
+          "Format proposé : une séance trimestrielle « numérique en famille » pour les employés, et, dans les écoles, un filtrage DNS sur le Wi-Fi des élèves avec une procédure simple de signalement.",
+          "Objectif mesurable : en un trimestre, le Wi-Fi des élèves est filtré, une personne est nommée pour recevoir les signalements de cyberharcèlement, et la procédure est affichée."
+        ],
+        en:[
+          "The gap to close: Orange included children of its employees. In many companies and schools, nobody helps families set up phones and home routers, and pupils don't know who to report harassment to.",
+          "Proposed format: a quarterly 'digital family' session for employees, and, in schools, DNS filtering on the pupils' Wi-Fi with a simple reporting procedure.",
+          "Measurable goal: within a quarter, the pupils' Wi-Fi is filtered, a named person receives cyberbullying reports, and the procedure is posted."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : contenus de sensibilisation en français et en langues nationales, filtrage et séparation des réseaux Wi-Fi dans les écoles, déploiement de contrôle parental, et formation des enseignants.",
+          "Les clients probables : les écoles privées, les programmes RSE des opérateurs et des grandes entreprises, les ONG et les orphelinats.",
+          "Une offre à proposer : un forfait « réseau scolaire sûr » à prix fixe, avec filtrage DNS, Wi-Fi élèves séparé du Wi-Fi administratif et une séance de formation pour les enseignants."
+        ],
+        en:[
+          "The services in demand: awareness content in French and national languages, Wi-Fi filtering and network separation in schools, parental control rollouts, and teacher training.",
+          "Likely buyers: private schools, the CSR programmes of operators and large companies, NGOs and orphanages.",
+          "An offer to make: a fixed-price 'safe school network' package, with DNS filtering, pupil Wi-Fi kept apart from staff Wi-Fi, and one training session for teachers."
+        ]
+      }
+    },
+    source: {name:"Guinee7 — Sécurité numérique des enfants : Orange Guinée mise sur la sensibilisation dès le bas âge", url:"https://www.guinee7.com/2026/11/29/securite-numerique-des-enfants-orange-guinee-mise-sur-la-sensibilisation-des-le-bas-age/"},
+    moreSources: [
+      {name:"Guineenews — « For Good Connections Day » : Orange Guinée sensibilise les enfants", url:"https://guineenews.org/2026/11/29/for-good-connections-day-orange-guinee-sensibilise-les-enfants-a-un-usage-responsable-du-numerique/"},
+      {name:"Mediaguinee — For Good Connections : Orange Guinée sensibilise les enfants aux dangers du numérique", url:"https://mediaguinee.com/2026/11/for-good-connections-orange-guinee-sensibilise-les-enfants-aux-dangers-du-numerique"},
+      {name:"Orange Engage for Change — Orange Guinée et la JCI (campagne de mai 2025)", url:"https://engageforchange.orange.com/en/news/45ae641e-5279-44d6-85a2-fdc4d0913f9f"}
+    ]
+  },
+  {
     id: "fuel-price-imf-2026",
     added: "2026-11-28T12:00:00-05:00",
     date: "2026-11-28",
