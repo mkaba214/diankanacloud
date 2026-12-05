@@ -359,7 +359,7 @@ const ARTICLES = [
     id: "casier-judiciaire-numerique-2026",
     added: "2026-12-05T12:00:00-05:00",
     date: "2026-12-05",
-    verified: false,
+    verified: true,
     archivable: true,   // news: moves to Archives 30 days after its date
     topic: "tech",
     topicLabel: {fr:"Technologie", en:"Technology"},
@@ -369,17 +369,17 @@ const ARTICLES = [
               en:"Guinea's criminal record is moving from paper to a national platform, and the people who must run it are now being trained. On 3 and 4 December 2026 in Kindia, the Central Criminal Record Directorate brought together public prosecutors and chief court clerks to learn the national platform for managing and issuing criminal record certificates, launched in Conakry on 8 May 2026."},
     howto: {
       fr:[
-        "La formation : un atelier de deux jours à Kindia, les 3 et 4 décembre 2026, destiné aux procureurs de la République et aux chefs de greffe. Il était organisé par le ministère de la Justice et des Droits de l'homme et la Direction générale du Casier judiciaire central, dirigée par Boubacar Baldé. Au programme : l'architecture de la plateforme, ses fonctionnalités et des simulations de traitement de demandes.",
+        "La formation : un atelier de deux jours à Kindia, les 3 et 4 décembre 2026, destiné aux procureurs de la République et aux chefs de greffe. Il était organisé par le ministère de la Justice et des Droits de l'homme et la Direction générale du Casier judiciaire central, dirigée par Boubacar Baldé. Selon le ministère, l'ouverture a été présidée par son chef de cabinet, Maître Billy 1 Keita, représentant le garde des Sceaux, en présence du préfet de Kindia et d'un représentant du gouverneur. Au programme : l'architecture de la plateforme, ses fonctionnalités et des simulations de traitement de demandes.",
         "Le circuit d'une demande : la plateforme relie le casier judiciaire central et les juridictions. Le procureur valide chaque demande avant la signature électronique et l'édition sécurisée du bulletin. Elle gère les trois bulletins : le n°1 pour les autorités judiciaires, le n°2 pour les administrations et organismes habilités, et le n°3, strictement personnel, délivré à la personne concernée ou à son représentant légal.",
         "Ce qu'elle remplace : un traitement manuel que les autorités décrivent comme lent, avec des données dispersées, des contraintes d'archivage et un risque de fraude documentaire.",
-        "Les objectifs annoncés : selon le ministère de la Justice, la plateforme doit réduire les délais de délivrance, sécuriser les données judiciaires, limiter les falsifications et améliorer la traçabilité. Le lancement officiel a eu lieu le vendredi 8 mai 2026 à Conakry, sous la présidence du garde des Sceaux, Ibrahima Sory II Tounkara, avec des chefs de juridiction et des responsables de greffe venus de différentes régions.",
+        "Les objectifs annoncés : selon le ministère de la Justice, la plateforme doit réduire les délais de délivrance, sécuriser les données judiciaires, limiter les falsifications et améliorer la traçabilité, pour garantir aux citoyens « un accès plus rapide, équitable et sécurisé » aux bulletins. Le lancement officiel a eu lieu le vendredi 8 mai 2026 à Conakry, sous la présidence du garde des Sceaux, Ibrahima Sory II Tounkara, avec des chefs de juridiction et des responsables de greffe venus de différentes régions.",
         "La suite : les participants doivent organiser des séances de restitution dans leurs juridictions et rendre compte au garde des Sceaux. Les sources consultées ne donnent ni le nom ni l'adresse de la plateforme, ni le nombre de juridictions connectées, ni les nouveaux délais, ni le coût du bulletin."
       ],
       en:[
-        "The training: a two-day workshop in Kindia on 3 and 4 December 2026 for public prosecutors and chief court clerks. It was organised by the Ministry of Justice and Human Rights and the Central Criminal Record Directorate, headed by Boubacar Baldé. It covered the platform's architecture, its functions and simulations of how requests are handled.",
+        "The training: a two-day workshop in Kindia on 3 and 4 December 2026 for public prosecutors and chief court clerks. It was organised by the Ministry of Justice and Human Rights and the Central Criminal Record Directorate, headed by Boubacar Baldé. According to the ministry, the opening was chaired by its chief of staff, Maître Billy 1 Keita, representing the Minister of Justice, with the prefect of Kindia and a representative of the governor present. It covered the platform's architecture, its functions and simulations of how requests are handled.",
         "How a request flows: the platform links the central criminal record office with the courts. The prosecutor approves each request before the certificate is electronically signed and printed securely. It handles all three certificates: no. 1 for judicial authorities, no. 2 for authorised administrations and bodies, and no. 3, strictly personal, issued to the person concerned or their legal representative.",
         "What it replaces: manual processing that the authorities describe as slow, with scattered data, archiving constraints and a risk of document fraud.",
-        "The stated goals: according to the Ministry of Justice, the platform should cut delivery times, secure judicial data, limit forgery and improve traceability. The official launch took place on Friday 8 May 2026 in Conakry, chaired by the Minister of Justice, Ibrahima Sory II Tounkara, with court heads and chief clerks from several regions.",
+        "The stated goals: according to the Ministry of Justice, the platform should cut delivery times, secure judicial data, limit forgery and improve traceability, giving citizens faster, fairer and more secure access to their certificates. The official launch took place on Friday 8 May 2026 in Conakry, chaired by the Minister of Justice, Ibrahima Sory II Tounkara, with court heads and chief clerks from several regions.",
         "What comes next: participants must hold briefing sessions in their own courts and report back to the Minister of Justice. The sources consulted give no name or web address for the platform, no number of connected courts, no new delivery times and no certificate price."
       ]
     },
@@ -437,8 +437,11 @@ const ARTICLES = [
         ]
       }
     },
-    source: {name:"Ministère de la Justice et des Droits de l'homme — Casier judiciaire : la Guinée engage la modernisation numérique", url:"https://justiceguinee.gov.gn/casier-judiciaire-la-guinee-engage-la-modernisation-numerique-de-son-administration-judiciaire/"},
+    image: {src:"/img/articles/casier-judiciaire-numerique-2026.jpg", width:1200, height:913, alt:{fr:"Le bâtiment du ministère de la Justice (Chancellerie) à Conakry", en:"The Ministry of Justice building (Chancellerie) in Conakry"},
+            credit:"Aboubacarkhoraa", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", page:"https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_du_B%C3%A2timent_du_Minist%C3%A8re_de_la_Justice_guin%C3%A9en.jpg"},
+    source: {name:"Ministère de la Justice et des Droits de l'homme — Des procureurs et chefs de greffe formés à la plateforme nationale du casier judiciaire (3 décembre 2026)", url:"https://justiceguinee.gov.gn/%f0%9d%90%8c%f0%9d%90%89%f0%9d%90%83%f0%9d%90%87-%f0%9d%90%83%f0%9d%90%86-%f0%9d%90%82%f0%9d%90%89%f0%9d%90%82-%f0%9d%90%8c%f0%9d%90%8e%f0%9d%90%83%f0%9d%90%84%f0%9d%90%91%f0%9d%90%8d%f0%9d%90%88/"},
     moreSources: [
+      {name:"Ministère de la Justice et des Droits de l'homme — Casier judiciaire : la Guinée engage la modernisation numérique (lancement du 8 mai 2026)", url:"https://justiceguinee.gov.gn/casier-judiciaire-la-guinee-engage-la-modernisation-numerique-de-son-administration-judiciaire/"},
       {name:"Lerenifleur224 — formation des procureurs et des chefs de greffe à Kindia", url:"https://www.lerenifleur224.com/2026/12/03/justice-la-guinee-franchit-une-nouvelle-etape-dans-la-digitalisation-du-casier-judiciaire-avec-la-formation-des-procureurs-et-des-chefs-de-greffe-a-kindia/"},
       {name:"Lerenifleur224 — lancement de la digitalisation du casier judiciaire (8 mai 2026)", url:"https://www.lerenifleur224.com/2026/05/09/guinee-la-justice-entre-dans-lere-du-numerique-avec-la-digitalisation-du-casier-judiciaire/"}
     ]
@@ -447,7 +450,7 @@ const ARTICLES = [
     id: "orange-child-online-safety-2026",
     added: "2026-12-05T12:30:00-05:00",
     date: "2026-12-05",
-    verified: false,
+    verified: true,
     archivable: true,   // news: moves to Archives 30 days after its date
     topic: "tech",
     topicLabel: {fr:"Technologie", en:"Technology"},
@@ -525,8 +528,11 @@ const ARTICLES = [
         ]
       }
     },
+    image: {src:"/img/articles/orange-child-online-safety-2026.jpg", width:1200, height:800, alt:{fr:"Le siège de la direction d'Orange Guinée", en:"Orange Guinée's head office building"},
+            credit:"Aboubacarkhoraa", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", page:"https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_de_la_direction_de_la_soci%C3%A9t%C3%A9_Orange_Guin%C3%A9e.jpg"},
     source: {name:"Guinee7 — Sécurité numérique des enfants : Orange Guinée mise sur la sensibilisation dès le bas âge", url:"https://www.guinee7.com/2026/11/29/securite-numerique-des-enfants-orange-guinee-mise-sur-la-sensibilisation-des-le-bas-age/"},
     moreSources: [
+      {name:"Orange Guinée — site officiel", url:"https://www.orange-guinee.com"},
       {name:"Guineenews — « For Good Connections Day » : Orange Guinée sensibilise les enfants", url:"https://guineenews.org/2026/11/29/for-good-connections-day-orange-guinee-sensibilise-les-enfants-a-un-usage-responsable-du-numerique/"},
       {name:"Mediaguinee — For Good Connections : Orange Guinée sensibilise les enfants aux dangers du numérique", url:"https://mediaguinee.com/2026/11/for-good-connections-orange-guinee-sensibilise-les-enfants-aux-dangers-du-numerique"},
       {name:"Orange Engage for Change — Orange Guinée et la JCI (campagne de mai 2025)", url:"https://engageforchange.orange.com/en/news/45ae641e-5279-44d6-85a2-fdc4d0913f9f"}
