@@ -356,6 +356,101 @@
 /* ---------------- DATA ---------------- */
 const ARTICLES = [
   {
+    id: "ai-cryptography-2026",
+    added: "2026-12-05T20:00:00-05:00",
+    date: "2026-12-05",
+    verified: false,
+    archivable: true,   // news: moves to Archives 30 days after its date
+    topic: "monde",
+    topicLabel: {fr:"Le monde", en:"World"},
+    title: {fr:"IA et cryptographie : des failles découvertes par l'IA accélèrent le passage au chiffrement post-quantique",
+            en:"AI and cryptography: weaknesses found by AI speed up the move to post-quantum encryption"},
+    summary: {fr:"Cette semaine, des modèles d'IA ont trouvé des faiblesses dans une partie du chiffrement qui protège Internet. Les autorités américaines estiment qu'il n'y a pas de menace immédiate et généralisée, mais demandent d'accélérer le passage aux normes post-quantiques. Les grandes entreprises du numérique avancent leur calendrier à 2027.",
+              en:"This week, AI models found weaknesses in some of the encryption that protects the internet. US authorities say there is no immediate and widespread threat, but are asking organisations to speed up the move to post-quantum standards. Big tech companies are bringing their own deadlines forward to 2027."},
+    howto: {
+      fr:[
+        "30 novembre : Anthropic, l'entreprise qui développe l'IA Claude, publie quatre articles de mathématiques sur la cryptographie fondée sur les réseaux euclidiens (« lattices »). Selon l'analyse de Cloudflare, l'article principal propose de nouvelles pistes contre les problèmes mathématiques (Module-LWE et Module-SIS) sur lesquels reposent ML-KEM et ML-DSA, deux algorithmes post-quantiques normalisés par le NIST américain.",
+        "1er décembre : l'équipe cryptographie de Cloudflare conclut que ce travail est « purement théorique » et « n'affecte pas la sécurité des systèmes déployés ». L'attaque décrite demanderait au moins des milliards de qubits logiques, alors que les machines actuelles en sont à quelques milliers, et un calcul de l'ordre de 2 puissance 1 000 au moins, contre un niveau de sécurité visé de 2 puissance 128.",
+        "2 décembre : le Bureau du directeur national de la cybersécurité (ONCD), la NSA et la CISA publient une déclaration commune. Elle indique que des entreprises américaines d'IA ont signalé des découvertes qui touchent la sécurité de certains systèmes cryptographiques en usage. Leur évaluation actuelle : ces avancées ne constituent pas « une menace immédiate et généralisée ». Elles demandent toutefois à l'industrie et à l'État de moderniser rapidement leurs infrastructures, dans la ligne du décret présidentiel 14412 de juin 2026 sur le passage à la cryptographie post-quantique.",
+        "2 décembre : Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI et Oracle déclarent ensemble soutenir cet appel et invitent les organisations à adopter les normes post-quantiques du NIST le plus tôt possible.",
+        "3 décembre : Cloudflare avance de 2029 à 2027 la date à laquelle tous ses produits et son infrastructure interne seront entièrement post-quantiques. Selon l'entreprise, 73 % du trafic humain qui passe par Cloudflare est déjà chiffré en post-quantique.",
+        "5 décembre : Anthropic et OpenAI publient une déclaration commune. En testant des modèles non publiés, leurs chercheurs ont trouvé, chacun de leur côté, des faiblesses dans une partie de la cryptographie qui protège Internet. Selon les deux entreprises, ces faiblesses viennent des mathématiques elles-mêmes, ne touchent pas les normes post-quantiques du NIST, ne sont pas une menace immédiate pour le public et n'ont pas de lien avec les articles du 30 novembre. Elles ont été signalées au gouvernement américain, l'accès à ces résultats est restreint et les méthodes ne seront pas publiées. Les deux entreprises avancent la migration de leurs propres systèmes au premier semestre 2027.",
+        "Ce qu'on ne sait pas : aucune des sources officielles consultées ne nomme les algorithmes concernés par les découvertes signalées au gouvernement."
+      ],
+      en:[
+        "30 November: Anthropic, the company that develops the Claude AI, publishes four mathematics papers on lattice-based cryptography. According to Cloudflare's analysis, the main paper sets out new approaches to the maths problems (Module-LWE and Module-SIS) behind ML-KEM and ML-DSA, two post-quantum algorithms standardised by the US NIST.",
+        "1 December: Cloudflare's cryptography team concludes that the work is \"purely theoretical\" and \"does not impact the security of deployed cryptosystems\". The attack described would need at least billions of logical qubits, while today's machines have a few thousand, and a computation of the order of 2 to the power of 1,000 or more, against a target security level of 2 to the power of 128.",
+        "2 December: the Office of the National Cyber Director (ONCD), the NSA and CISA issue a joint statement. It says US AI companies have disclosed discoveries that affect the security of some cryptography currently in use. Their current assessment is that these advances \"do not present an immediate and widespread threat\". They still ask industry and government to upgrade their infrastructure quickly, in line with Executive Order 14412 of June 2026 on moving to post-quantum cryptography.",
+        "2 December: Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle say together that they support this call and urge organisations to adopt NIST's post-quantum standards as soon as possible.",
+        "3 December: Cloudflare brings forward from 2029 to 2027 the date by which all its products and internal infrastructure will be fully post-quantum. According to the company, 73% of human traffic through Cloudflare is already post-quantum encrypted.",
+        "5 December: Anthropic and OpenAI publish a joint statement. While testing unreleased models, their researchers separately found weaknesses in some of the cryptography that protects the internet. According to the two companies, the weaknesses lie in the underlying maths, do not affect NIST's post-quantum standards, are not an immediate threat to the public and are unrelated to the 30 November papers. They were reported to the US government, access to the findings is restricted and the methods will not be published. Both companies are bringing the migration of their own systems forward to the first half of 2027.",
+        "What we don't know: none of the official sources consulted names the algorithms affected by the discoveries reported to the government."
+      ]
+    },
+    takeaways: {
+      fr:[
+        "Le message commun des autorités et des entreprises : pas de panique, mais il faut passer aux algorithmes post-quantiques du NIST plus tôt que prévu.",
+        "À suivre : la publication éventuelle des algorithmes concernés, et les nouvelles consignes des autorités et des grands fournisseurs (navigateurs, cloud, certificats).",
+        "Pourquoi c'est important pour nous : les banques, les opérateurs télécoms et les administrations en Guinée utilisent les mêmes protocoles (HTTPS, VPN, signatures) que le reste du monde ; leurs mises à jour suivront le calendrier des grands fournisseurs."
+      ],
+      en:[
+        "The shared message from the authorities and the companies: no panic, but move to NIST's post-quantum algorithms sooner than planned.",
+        "To watch: whether the affected algorithms are ever named, and new guidance from the authorities and the big providers (browsers, cloud, certificates).",
+        "Why it matters for us: banks, telecom operators and administrations in Guinea use the same protocols (HTTPS, VPN, signatures) as the rest of the world; their upgrades will follow the big providers' timelines."
+      ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : le passage au post-quantique touche tout ce qui chiffre ou signe (sites web, VPN, applications mobiles, paiements), et peu de profils savent où se trouve la cryptographie dans un système ni comment la changer.",
+          "Compétence 1, les bases : apprenez ce que font RSA, les courbes elliptiques, ML-KEM (échange de clés) et ML-DSA (signature), et pourquoi les nouvelles normes reposent sur d'autres mathématiques.",
+          "Compétence 2, la pratique : avec OpenSSL 3.5 ou plus récent, générez une clé ML-DSA, signez puis vérifiez un fichier ; configurez un petit serveur web en TLS 1.3 avec l'échange de clés hybride X25519MLKEM768 et documentez le résultat sur GitHub.",
+          "Compétence 3, l'inventaire : écrivez un script qui liste les certificats et les algorithmes utilisés par un ensemble de sites ou de serveurs ; c'est la première étape de toute migration."
+        ],
+        en:[
+          "The difficulty: the move to post-quantum touches everything that encrypts or signs (websites, VPNs, mobile apps, payments), and few people know where the cryptography sits in a system or how to change it.",
+          "Skill 1, the basics: learn what RSA, elliptic curves, ML-KEM (key exchange) and ML-DSA (signatures) do, and why the new standards rest on different maths.",
+          "Skill 2, hands-on: with OpenSSL 3.5 or later, generate an ML-DSA key, sign a file and verify it; set up a small web server with TLS 1.3 and the hybrid X25519MLKEM768 key exchange, and document the result on GitHub.",
+          "Skill 3, the inventory: write a script that lists the certificates and algorithms used by a set of websites or servers; it is the first step of any migration."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : la plupart des équipes ne savent pas où leur organisation utilise RSA ou les courbes elliptiques (certificats, VPN, SSH, signature de code, applications métier, équipements anciens).",
+          "Format proposé : un inventaire cryptographique en une feuille (système, algorithme, fournisseur, date de renouvellement, possibilité de mise à jour), puis une priorité aux services exposés à Internet.",
+          "Objectif mesurable : en un trimestre, un inventaire complet des services exposés, TLS 1.3 activé partout où c'est possible, et une liste des équipements qui ne pourront pas être mis à jour."
+        ],
+        en:[
+          "The gap to close: most teams don't know where their organisation uses RSA or elliptic curves (certificates, VPNs, SSH, code signing, business applications, old equipment).",
+          "Proposed format: a one-sheet cryptography inventory (system, algorithm, vendor, renewal date, whether it can be upgraded), then priority to internet-facing services.",
+          "Measurable goal: within a quarter, a complete inventory of exposed services, TLS 1.3 enabled wherever possible, and a list of the equipment that cannot be upgraded."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : inventaires cryptographiques, mise à jour des configurations TLS et VPN, renouvellement des infrastructures de certificats (PKI) et accompagnement des fournisseurs de logiciels.",
+          "Les clients probables : les banques et sociétés de paiement, les opérateurs télécoms, les administrations qui délivrent des documents signés et les entreprises minières dont les systèmes industriels ont une longue durée de vie.",
+          "Une offre à proposer : un diagnostic « préparation post-quantique » à périmètre fixe, avec l'inventaire, les risques par système et une feuille de route alignée sur le calendrier 2027 des grands fournisseurs."
+        ],
+        en:[
+          "The services in demand: cryptography inventories, updating TLS and VPN configurations, renewing certificate infrastructure (PKI) and helping software vendors adapt.",
+          "Likely buyers: banks and payment companies, telecom operators, administrations that issue signed documents, and mining companies whose industrial systems stay in service for many years.",
+          "An offer to make: a fixed-scope \"post-quantum readiness\" review, with the inventory, the risks for each system and a roadmap aligned with the big providers' 2027 timelines."
+        ]
+      }
+    },
+    image: {src:"/img/articles/ai-cryptography-2026.jpg", width:1200, height:936, alt:{fr:"Vue aérienne du siège de la NSA à Fort Meade, dans le Maryland", en:"Aerial view of NSA headquarters at Fort Meade, Maryland"},
+            credit:"National Security Agency", license:"Public domain", page:"https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg"},
+    source: {name:"ONCD, NSA et CISA — Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2 décembre 2026)", url:"https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf"},
+    moreSources: [
+      {name:"Anthropic et OpenAI — Joint statement on recent advances in cryptography (5 décembre 2026)", url:"https://www.anthropic.com/news/joint-statement-cryptography"},
+      {name:"OpenAI et Anthropic — Joint statement on recent advances in cryptography (5 décembre 2026)", url:"https://openai.com/index/joint-statement-recent-advances-cryptography/"},
+      {name:"Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI et Oracle — Joint statement on transition to post-quantum cryptography (2 décembre 2026)", url:"https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"},
+      {name:"Cloudflare — Post-quantum cryptography is still safe (1er décembre 2026)", url:"https://blog.cloudflare.com/pq-is-still-safe/"},
+      {name:"Cloudflare — Cloudflare will be fully post-quantum in 2027 (3 décembre 2026)", url:"https://blog.cloudflare.com/project-quantum-leap/"}
+    ]
+  },
+  {
     id: "casier-judiciaire-numerique-2026",
     added: "2026-12-05T12:00:00-05:00",
     date: "2026-12-05",
