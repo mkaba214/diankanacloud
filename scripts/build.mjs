@@ -101,9 +101,9 @@ function write(urlPath, html) {
 
 // 5. Pages
 const PAGES = {
-  '/':          ['Diankana Cloud — Tech · Mines · Pétrole',
-                 "Guides pratiques en français et en anglais sur la tech, les mines et le pétrole en Guinée, vérifiés avant publication."],
-  '/topics/':   ['Sujets — Diankana Cloud', 'Tous les guides Diankana Cloud : technologie et certifications cloud, mines (bauxite, fer, or) et pétrole en Guinée.'],
+  '/':          ['Diankana Cloud — Tech · Mines · Énergie',
+                 "Guides pratiques en français et en anglais sur la tech, les mines et l'énergie en Guinée, vérifiés avant publication."],
+  '/topics/':   ['Sujets — Diankana Cloud', 'Tous les guides Diankana Cloud : technologie et certifications cloud, mines (bauxite, fer, or) et énergie en Guinée.'],
   '/world/':   ['Ce qui se passe dans le monde — Diankana Cloud', "L'actualité internationale qui compte pour la tech, l'énergie et l'économie, résumée simplement en français et en anglais, avec ses sources."],
   '/archives/': ['Archives — Diankana Cloud', "Les actualités de plus de 30 jours publiées sur Diankana Cloud, toujours consultables et toujours trouvables par la recherche « Demander à l'IA »."],
   '/ask/':      ["Demander à l'IA — Diankana Cloud", "Posez une question sur la Guinée ou sur nos guides : réponses tirées des articles de Diankana Cloud."],
