@@ -22,7 +22,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - Topics are tech, mining and energy (oil) in Guinea, plus a "Le monde / World" section. General politics is out of scope.
 - News articles follow the owner's template: a one-sentence takeaway, plain language, and a "Ce que cela change pour l'IT / What it means for IT" section with advice for students and new graduates, for IT teams and for IT services firms. The advice must be tied to the facts of the story. [#11]
 - **Sources:** government and institutional websites come first (ministries, the presidency, the state news agency AGP, the IMF, World Bank and UN, official company releases). Press articles are extra sources, or the main source only when no official page exists. Every source is a page that was opened and read. [#22]
-- **Official websites to check first** (main sites; each one opened and checked when added). The owner keeps adding sites; check that each new one opens before listing it. [#39, #40]
+- **Official websites to check first** (main sites; each one opened and checked when added). The owner keeps adding sites; check that each new one opens before listing it. Whenever an article takes data from an official site that isn't listed yet, add its main address here in the same PR, so it isn't searched for again. Press sites are not listed. [#39, #40, #44]
   - **Government of Guinea:**
     - Presidency: https://presidence.gov.gn
     - Government portal: https://gouvernement.gov.gn
@@ -47,10 +47,23 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - USGS: https://www.usgs.gov/centers/national-minerals-information-center/guinea
     - US trade.gov: https://www.trade.gov/country-commercial-guides
     - SEC EDGAR (US filings): https://www.sec.gov/edgar
+    - planetGOLD (artisanal gold programme, UNEP and GEF): https://www.planetgold.org
+  - **US government:**
+    - White House (statements from ONCD and other offices): https://www.whitehouse.gov
+  - **Tech companies:**
+    - Anthropic: https://www.anthropic.com/news
+    - OpenAI: https://openai.com/news/
+    - Cloudflare: https://blog.cloudflare.com
+    - NVIDIA newsroom: https://nvidianews.nvidia.com
+    - Google: https://blog.google and https://cloud.google.com
+    - Microsoft documentation: https://learn.microsoft.com
+    - Amazon Web Services: https://aws.amazon.com
+    - Orange group (Engage for Change): https://engageforchange.orange.com
   - **No website found or reachable** (5 December 2026), so there's no need to search again unless the owner provides an address:
     - Nimba Gold Refinery: no website found. Use the Presidency instead.
     - National Assembly and the Ministry of Posts and Telecoms: their sites don't open.
     - Maroc Telecom: blocks automated access.
+    - NSA (nsa.gov): blocks automated access. Its joint statements are also published on whitehouse.gov.
 - Official and organiser figures are reported as stated, without comment on how reliable they are.
 - **BCRG:** nothing about the BCRG (central bank) is published. Existing BCRG entries stay `hidden: true`, and BCRG remarks are left out of new articles. The data is kept for reference.
 - Each article is checked by the owner before `verified: true` is set. News articles carry `archivable: true` and move to Archives after 30 days.
