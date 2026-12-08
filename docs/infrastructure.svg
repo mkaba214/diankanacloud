@@ -36,7 +36,7 @@
       <text class="t2" x="140" y="256" text-anchor="middle">audit · tests · build</text>
       <rect class="box" x="40" y="340" width="200" height="64" rx="8"/>
       <text class="t1" x="140" y="366" text-anchor="middle">GitHub Pages</text>
-      <text class="t2" x="140" y="386" text-anchor="middle">28 pages + 404, images</text>
+      <text class="t2" x="140" y="386" text-anchor="middle">25 pages + 404, images</text>
       <path class="wire" d="M140,144 V208" marker-end="url(#ah)"/>
       <text class="lab" x="148" y="181">push to main / PR</text>
       <path class="wire" d="M140,274 V338" marker-end="url(#ah)"/>
