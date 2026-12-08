@@ -67,6 +67,9 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - Official and organiser figures are reported as stated, without comment on how reliable they are.
 - **BCRG:** nothing about the BCRG (central bank) is published. Existing BCRG entries stay `hidden: true`, and BCRG remarks are left out of new articles. The data is kept for reference.
 - Each article is checked by the owner before `verified: true` is set. News articles carry `archivable: true` and move to Archives after 30 days.
+- One subject, one substantial article: no short or overlapping pages on the same subject. Add to the existing article instead, and aim for about 600 words or more. [#46]
+- When an article is merged into another or removed, its old address keeps working: add it to `MOVED` in `index.html` (old id → new address). The build writes a redirect page for it and leaves it out of the sitemap. [#46]
+- The cloud certification guides (AZ-900, AWS Cloud Practitioner, Google ACE) were removed on 7 December 2026, because the same information is everywhere online. They may come back later, rewritten for Guinean students. [#46]
 
 ## Images
 
@@ -97,6 +100,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - The privacy page lists every service that receives visitor data: Firebase, Brevo, Groq, reCAPTCHA, Cloudflare Web Analytics, Google Fonts, AdSense and GitHub Pages. It is updated in the same PR as any change to them. [#9, #10, #19]
 - Visit counts come from Cloudflare Web Analytics (cookieless, JS snippet, token `5a226667…`). Results are in Cloudflare → Analytics & Logs → Web analytics. [#19]
 - AdSense (publisher `ca-pub-3873733054563926`) runs automatic ads. The site's own ad slots stay hidden until AdSense approves the site and real ad units are added.
+- AdSense refused the site on 7 December 2026 for "Low value content". Before requesting a new review (about 4–6 weeks later), the short and overlapping articles are merged or expanded and new articles are published every week. [#46]
 
 ## How changes are made
 
