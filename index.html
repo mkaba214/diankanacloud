@@ -1017,97 +1017,190 @@ const ARTICLES = [
     id: "bauxite-2026",
     added: "2026-11-23T22:49:01-05:00",
     date: "2026-11-23",
-    verified: true,
+    verified: false,
     topic: "mines",
     topicLabel: {fr:"Mines", en:"Mining"},
-    title: {fr:"La bauxite guinéenne en 2026 : où en est le secteur ?",
-            en:"Guinea's bauxite industry in 2026: where things stand"},
-    summary: {fr:"Un point de repère sur l'industrie de la bauxite en Guinée, premier producteur mondial, à partir de sources publiques (USGS, Policy Center, trade.gov).",
-              en:"A quick benchmark on Guinea's bauxite industry, the world's top producer, drawn from public sources (USGS, Policy Center, trade.gov)."},
+    title: {fr:"La bauxite guinéenne : production, acteurs et transformation locale",
+            en:"Guinea's bauxite: production, players and local processing"},
+    summary: {fr:"La Guinée est le premier producteur mondial de bauxite : environ 142 millions de tonnes en 2024, soit 33 % de la production mondiale selon l'USGS. Qui produit, où part le minerai, ce que l'État demande en matière de transformation locale, et ce que cela change pour l'IT.",
+              en:"Guinea is the world's leading bauxite producer: about 142 million tonnes in 2024, or 33% of world output according to the USGS. Who produces it, where the ore goes, what the state is asking for on local processing, and what it means for IT."},
     howto: {
       fr:[
-        "Repérez les acteurs principaux cités publiquement : SMB (Société Minière de Boké), CBG (Compagnie des Bauxites de Guinée), et des groupes chinois comme Chalco.",
-        "Consultez le cadastre minier du Ministère des Mines et le Code minier de 2013 pour comprendre le cadre légal avant toute analyse.",
-        "Suivez les projets de transformation locale (ex. le projet de raffinerie Alteo Refinery Guinea) : le gouvernement guinéen pousse à transformer une partie de la bauxite sur place plutôt que de tout exporter brut.",
-        "Si vous travaillez dans l'IT, regardez les besoins concrets du secteur : logiciels de suivi logistique et export, SIG (cartographie), systèmes de surveillance environnementale, ERP pour la gestion de concessions.",
-        "Pour aller plus loin sans contact direct : Natural Resources Governance Institute (Guinée) et l'Initiative pour la Transparence des Industries Extractives publient des données ouvertes sur le secteur."
+        "Le poids mondial : selon l'USGS (Service géologique des États-Unis), la Guinée est le premier producteur mondial de bauxite, avec environ 33,2 % de la production mondiale en 2024 (hors États-Unis). Sa production, mesurée à sec, est passée de 87,8 millions de tonnes en 2020 à 103,5 millions en 2022, 123,1 millions en 2023 et 141,7 millions en 2024.",
+        "Les réserves et les exportations : selon le guide commercial du gouvernement américain (trade.gov, 2024), la Guinée détient 23 % des réserves mondiales de bauxite, les plus importantes au monde. En 2022, elle a exporté un peu plus de 5,1 milliards de dollars de bauxite. Selon l'USGS, environ 70 % des exportations de bauxite et d'alumine partent vers la Chine ; le reste va vers l'Europe, l'Inde et d'autres pays.",
+        "SMB : fondée en 2014, la Société minière de Boké (consortium SMB-Winning) est aujourd'hui le premier producteur et exportateur de bauxite du pays. Selon son site, elle a produit 55 millions de tonnes en 2024, soit 38 % de la production nationale et 39 % des exportations. Le minerai part de ses mines du plateau de Santou et Houda, de Malapouya et de Dabiss vers les ports fluviaux de Dapilon et Katougouma, puis par barges jusqu'aux navires au large.",
+        "CBG : la Compagnie des Bauxites de Guinée exploite les mines de Sangarédi et a son siège à Kamsar. Elle produit et exporte plus de 17 millions de tonnes de bauxite par an et revendique plus de 63 ans d'activité. Selon trade.gov, c'est une coentreprise entre l'État guinéen, Alcoa, Rio Tinto et Dadco Investments.",
+        "Nimba Mining Company : créée en 2025 par décret présidentiel et détenue à 100 % par l'État, elle exploite la mine de Tinguilinta et le corridor ferroviaire jusqu'à Kamsar. Elle annonce environ 400 millions de tonnes de ressources de bauxite, 98 % d'employés guinéens et une étude d'avant-projet de raffinerie d'alumine de 1,2 million de tonnes. Le 17 septembre 2026, elle a signé avec Glencore un accord de préfinancement de plus de 300 millions de dollars pour commercialiser 10 à 12 millions de tonnes par an pendant cinq ans.",
+        "La transformation locale : l'État pousse les sociétés à transformer la bauxite en alumine en Guinée plutôt qu'à l'exporter brute. La production d'alumine reste faible : environ 351 000 tonnes en 2024 selon l'USGS. En octobre 2024, les douanes ont suspendu les exportations de bauxite de GAC (filiale d'Emirates Global Aluminium), notamment parce que la société n'avait pas tenu son engagement de construire une raffinerie d'alumine dans le pays.",
+        "Les règles : le Code minier (loi L/2011/006/CNT, modifiée par la loi L/2013/053/CNT) encadre le secteur. Depuis septembre 2022, les sociétés doivent appliquer un prix de référence de la bauxite fixé par l'État (trade.gov). Selon l'ITIE, les recettes minières vont à 80 % au budget national, 15 % aux budgets locaux et 5 % au Fonds d'investissement minier, et une taxe de 0,5 % sur la bauxite et le fer alimente le Fonds de développement économique local."
       ],
       en:[
-        "Identify the main publicly reported players: SMB (Société Minière de Boké), CBG (Compagnie des Bauxites de Guinée), and Chinese groups such as Chalco.",
-        "Check the Ministry of Mines' mining cadastre and the 2013 Mining Code to understand the legal framework before any analysis.",
-        "Track local-processing projects (e.g. the Alteo Refinery Guinea project): Guinea's government is pushing to process more bauxite locally instead of exporting it all raw.",
-        "If you work in IT, look at the sector's real needs: export/logistics tracking software, GIS mapping, environmental-monitoring systems, ERP for concession management.",
-        "To go further without direct contacts: the Natural Resources Governance Institute (Guinea) and the Extractive Industries Transparency Initiative publish open data on the sector."
+        "Global weight: according to the USGS (United States Geological Survey), Guinea is the world's leading bauxite producer, with about 33.2% of world output in 2024 (excluding the United States). Its production, measured dry, rose from 87.8 million tonnes in 2020 to 103.5 million in 2022, 123.1 million in 2023 and 141.7 million in 2024.",
+        "Reserves and exports: according to the US government's commercial guide (trade.gov, 2024), Guinea holds 23% of the world's bauxite reserves, the largest in the world. In 2022 it exported just over 5.1 billion dollars of bauxite. According to the USGS, about 70% of bauxite and alumina exports go to China; the rest goes to Europe, India and other countries.",
+        "SMB: founded in 2014, Société Minière de Boké (the SMB-Winning consortium) is now the country's largest bauxite producer and exporter. According to its website, it produced 55 million tonnes in 2024, 38% of national production and 39% of exports. Ore travels from its mines on the Santou and Houda plateau, Malapouya and Dabiss to the river ports of Dapilon and Katougouma, then by barge to ships offshore.",
+        "CBG: Compagnie des Bauxites de Guinée runs the Sangarédi mines and has its head office in Kamsar. It produces and exports more than 17 million tonnes of bauxite a year and says it has more than 63 years of operations. According to trade.gov, it is a joint venture between the Guinean state, Alcoa, Rio Tinto and Dadco Investments.",
+        "Nimba Mining Company: created in 2025 by presidential decree and 100% owned by the state, it runs the Tinguilinta mine and the rail corridor to Kamsar. It reports about 400 million tonnes of bauxite resources, 98% Guinean employees and a pre-feasibility study for a 1.2-million-tonne alumina refinery. On 17 September 2026 it signed a prefinancing agreement of more than 300 million dollars with Glencore to market 10 to 12 million tonnes a year for five years.",
+        "Local processing: the state is pushing companies to turn bauxite into alumina in Guinea rather than export it raw. Alumina output remains small: about 351,000 tonnes in 2024 according to the USGS. In October 2024, customs suspended bauxite exports by GAC (a subsidiary of Emirates Global Aluminium), partly because the company had not kept its commitment to build an alumina refinery in the country.",
+        "The rules: the Mining Code (law L/2011/006/CNT, amended by law L/2013/053/CNT) governs the sector. Since September 2022, companies must apply a bauxite reference price set by the state (trade.gov). According to the EITI, mining revenue goes 80% to the national budget, 15% to local budgets and 5% to the Mining Investment Fund, and a 0.5% levy on bauxite and iron ore funds the Local Economic Development Fund."
       ]
     },
     takeaways: {
       fr:[
-        "La Guinée est devenue le premier producteur mondial de bauxite en 2023, devant l'Australie, et détiendrait plus d'un tiers des réserves mondiales.",
-        "Environ 70 % des exportations de bauxite et d'alumine partent vers la Chine, le reste vers l'Europe, l'Inde et d'autres marchés.",
-        "L'État guinéen a créé une entreprise publique, la Nimba Mining Company, après avoir repris des droits miniers en 2025.",
-        "Le gouvernement met la pression pour davantage de transformation locale (alumine, aluminium) plutôt que l'export de minerai brut."
+        "En 2022, le secteur extractif représentait environ 20 % du PIB, 92 % des exportations et plus de 17 % des recettes de l'État (ITIE).",
+        "Selon trade.gov, les recettes de l'État tirées de la bauxite sont passées de 250 à 370 millions de dollars entre 2016 et 2022, une hausse modeste par rapport à celle des volumes.",
+        "À suivre : l'étude de raffinerie de Nimba Mining Company, les engagements de raffinerie des autres sociétés et les rapports annuels de l'ITIE Guinée."
       ],
       en:[
-        "Guinea became the world's top bauxite producer in 2023, overtaking Australia, and reportedly holds over a third of global reserves.",
-        "About 70% of bauxite and alumina exports go to China, with the rest to Europe, India and other markets.",
-        "The state created a public company, Nimba Mining Company, after reclaiming mining rights in 2025.",
-        "The government is pushing for more local processing (alumina, aluminum) instead of exporting raw ore."
+        "In 2022 the extractive sector accounted for about 20% of GDP, 92% of exports and more than 17% of government revenue (EITI).",
+        "According to trade.gov, government revenue from bauxite rose from 250 to 370 million dollars between 2016 and 2022, a modest rise compared with the growth in volumes.",
+        "To watch: Nimba Mining Company's refinery study, the other companies' refinery commitments and the annual reports of EITI Guinea."
       ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : plus de 140 millions de tonnes par an passent par des mines, des trains, des ports fluviaux et des barges ; il faut des gens capables de suivre ces flux avec des données fiables.",
+          "Compétence 1, la cartographie (SIG) : avec QGIS, gratuit, placez sur une carte les mines de Boké, de Sangarédi et de Tinguilinta, les voies ferrées et les ports cités dans cet article ; publiez la carte et sa méthode sur GitHub.",
+          "Compétence 2, l'analyse de données : reprenez le tableau de production de l'USGS (2020-2024), calculez la croissance annuelle et la part de SMB et de CBG, et présentez-les dans un tableau de bord (Excel, Power BI ou Python).",
+          "Compétence 3, les systèmes logistiques : construisez une petite application qui suit des lots de minerai de la mine au navire (pesée, wagon, barge, navire), avec un historique de chaque étape."
+        ],
+        en:[
+          "The difficulty: more than 140 million tonnes a year move through mines, trains, river ports and barges; the sector needs people who can track these flows with reliable data.",
+          "Skill 1, mapping (GIS): with the free QGIS, map the Boké, Sangarédi and Tinguilinta mines, the railways and the ports named in this article; publish the map and your method on GitHub.",
+          "Skill 2, data analysis: take the USGS production table (2020-2024), compute annual growth and the shares of SMB and CBG, and present them in a dashboard (Excel, Power BI or Python).",
+          "Skill 3, logistics systems: build a small app that tracks batches of ore from the mine to the ship (weighing, wagon, barge, ship), with a history of every step."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : entre la mine, le rail, le port fluvial et le transbordement, les tonnages passent par plusieurs systèmes, et l'État contrôle les volumes et les prix (prix de référence depuis 2022).",
+          "Format proposé : un inventaire des systèmes qui comptent le minerai (pesage, rail, barges, export), avec pour chacun son responsable, la fréquence des rapprochements et l'endroit où les écarts sont signalés.",
+          "Objectif mesurable : en un trimestre, un rapprochement mensuel automatique entre les tonnages chargés à la mine et ceux déclarés à l'export, avec une explication pour chaque écart."
+        ],
+        en:[
+          "The gap to close: between the mine, the railway, the river port and transshipment, tonnages pass through several systems, and the state checks volumes and prices (a reference price since 2022).",
+          "Proposed format: an inventory of the systems that count ore (weighing, rail, barges, export), with an owner for each, how often figures are reconciled and where gaps are reported.",
+          "Measurable goal: within a quarter, an automatic monthly reconciliation between tonnages loaded at the mine and those declared for export, with an explanation for every gap."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : SIG et cartographie des concessions, intégration des systèmes de pesage et de logistique, tableaux de bord de production, cybersécurité des systèmes industriels et appui aux déclarations ITIE.",
+          "Les clients probables : SMB, CBG, Nimba Mining Company, les autres sociétés de bauxite, le ministère des Mines et de la Géologie et l'ITIE Guinée.",
+          "Une offre à proposer : un diagnostic à périmètre fixe de la chaîne de données de tonnage, de la mine au navire, avec les écarts trouvés et un plan de correction."
+        ],
+        en:[
+          "The services in demand: GIS and concession mapping, integration of weighing and logistics systems, production dashboards, industrial cybersecurity and support for EITI reporting.",
+          "Likely buyers: SMB, CBG, Nimba Mining Company, the other bauxite companies, the Ministry of Mines and Geology and EITI Guinea.",
+          "An offer to make: a fixed-scope review of the tonnage data chain from mine to ship, with the gaps found and a plan to fix them."
+        ]
+      }
     },
     image: {src:"/img/articles/bauxite-2026.jpg", width:1200, height:800, alt:{fr:"Convoyeur de bauxite de GAC à Kamsar", en:"GAC bauxite conveyor at Kamsar"},
             credit:"Aboubacarkhoraa", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", page:"https://commons.wikimedia.org/wiki/File:Tapis_de_transport_de_Bauxite_de_GAC_Kamsar.jpg"},
-    source: {name:"trade.gov — Guinea Country Commercial Guide: Mining and Minerals; USGS Mineral Commodity Summaries; Policy Center for the New South", url:"https://www.trade.gov/country-commercial-guides/guinea-mining-and-minerals"},
+    source: {name:"USGS (Service géologique des États-Unis) — Guinea : production de bauxite, exportations et faits marquants", url:"https://www.usgs.gov/centers/national-minerals-information-center/guinea"},
     moreSources: [
-      {name:"USGS (Service géologique des États-Unis) — Guinea : production de bauxite et principaux acteurs", url:"https://www.usgs.gov/centers/national-minerals-information-center/guinea"},
-      {name:"CBG (Compagnie des Bauxites de Guinée) — site officiel", url:"https://www.cbg-guinee.com/"},
+      {name:"trade.gov — Guinea Country Commercial Guide: Mining and Minerals (2024)", url:"https://www.trade.gov/country-commercial-guides/guinea-mining-and-minerals"},
       {name:"SMB (Société minière de Boké) — site officiel", url:"https://www.smb-guinee.com/"},
+      {name:"CBG (Compagnie des Bauxites de Guinée) — site officiel", url:"https://www.cbg-guinee.com/"},
       {name:"Nimba Mining Company — site officiel", url:"https://www.nimbamining.gn/"},
-      {name:"ITIE Guinée — Initiative pour la transparence dans les industries extractives", url:"https://itie-guinee.org/"},
-      {name:"EITI — Guinea", url:"https://eiti.org/countries/guinea"}
+      {name:"EITI — Guinea", url:"https://eiti.org/countries/guinea"},
+      {name:"ITIE Guinée — Initiative pour la transparence dans les industries extractives", url:"https://itie-guinee.org/"}
     ]
   },
   {
     id: "fuel-distribution",
     added: "2026-11-23T22:49:00-05:00",
     date: "2026-11-23",
-    verified: true,
+    verified: false,
     topic: "petrole",
     topicLabel: {fr:"Énergie", en:"Energy"},
     title: {fr:"Comment le carburant arrive-t-il en Guinée ? Les bases de la distribution pétrolière",
             en:"How does fuel get to Guinea? The basics of its petroleum distribution"},
-    summary: {fr:"Un aperçu simple de la chaîne d'importation et de distribution de carburant en Guinée, pays sans raffinerie en activité, à partir de sources publiques.",
-              en:"A simple overview of Guinea's fuel import and distribution chain — a country with no operating refinery — based on public sources."},
+    summary: {fr:"La Guinée n'a pas de raffinerie en activité et importe son carburant. Depuis décembre 2021, la SONAP détient le monopole des importations. Comment le carburant arrive, comment il est distribué, comment le prix est fixé, et ce que cela change pour l'IT.",
+              en:"Guinea has no operating refinery and imports its fuel. Since December 2021, SONAP has held the import monopoly. How fuel arrives, how it is distributed, how the price is set, and what it means for IT."},
     howto: {
       fr:[
-        "Comprenez d'abord un fait de base : la Guinée importe la quasi-totalité du carburant qu'elle consomme, faute de raffinerie en activité sur son sol.",
-        "Repérez l'acteur central : la Société Nationale des Pétroles (SONAP), créée par décret en décembre 2021, gère l'import, le stockage, le transport, la distribution et la vente de carburant — avant elle, c'était la Société Guinéenne de Pétrole (SGP).",
-        "Un comité national d'importation organise des appels d'offres internationaux pour acheter le carburant à l'étranger.",
-        "Le carburant entre principalement par le port de Conakry, passe par des dépôts de stockage, puis est distribué vers les stations-service par les compagnies ou leurs sous-traitants.",
-        "Pour un profil IT, les points d'entrée utiles sont : outils de suivi des stocks en temps réel, visibilité de la chaîne d'approvisionnement, et systèmes d'alerte précoce sur les ruptures — un sujet régulièrement d'actualité dans le pays."
+        "Le fait de base : la Guinée importe la quasi-totalité du carburant qu'elle consomme, faute de raffinerie en activité sur son sol.",
+        "L'acteur central : la Société nationale des pétroles (SONAP) a été créée le 3 décembre 2021 par décret présidentiel. Placée sous la tutelle de la Présidence de la République, elle réunit l'ancien Office national des pétroles (ONAP) et l'ancienne société d'importation SONIP. Elle détient le monopole d'importation des produits pétroliers en Guinée.",
+        "Ses missions : en aval, l'approvisionnement, le transport, le stockage et le commerce des produits pétroliers ; en amont, la recherche et l'exploration des gisements d'hydrocarbures.",
+        "Le circuit : le carburant arrive par bateau au port de Conakry, passe par des dépôts de stockage, puis part en camions-citernes vers les stations-service du pays. Selon trade.gov, les grands consommateurs sont les sociétés minières, les stations-service et les groupes électrogènes diesel de la compagnie publique d'électricité.",
+        "Un peu d'histoire : selon la SONAP, le dépôt du port de Conakry avait autrefois une capacité de 40 000 m³ tous produits confondus, avec des dépôts relais à Mamou (1 800 m³) et Kankan (2 400 m³), et le réseau comptait 130 stations-service, puis 205 à l'époque de l'ONAH. La Société guinéenne de pétrole (SGP), créée par un protocole d'accord du 18 mai 1990, a ensuite géré le stockage jusqu'à la création de la SONAP.",
+        "Le prix : l'État fixe le prix à la pompe. Le 1er juin 2022, il est passé de 10 000 à 12 000 GNF le litre (trade.gov). La SONAP affiche aujourd'hui 12 000 GNF le litre d'essence et de gasoil sur le réseau de stations, 17 000 GNF pour le marché exonéré et 17 300 GNF le litre de gasoil pour le marché minier.",
+        "La sécurité : en juillet 2026, la direction de la SONAP a rencontré les transporteurs indépendants d'hydrocarbures pour réduire les accidents de camions-citernes, et la société s'est engagée dans une certification ISO 9001 (qualité) et ISO 45001 (santé et sécurité au travail)."
       ],
       en:[
-        "Start from one basic fact: Guinea imports nearly all the fuel it consumes, since it has no operating refinery of its own.",
-        "Identify the central actor: Société Nationale des Pétroles (SONAP), created by decree in December 2021, manages import, storage, transport, distribution and sale of fuel — before it, Société Guinéenne de Pétrole (SGP) held that role.",
-        "A National Import Committee runs international tenders to buy fuel abroad.",
-        "Fuel mostly enters through the Port of Conakry, moves through storage depots, then gets distributed to retail stations by companies or their subcontractors.",
-        "For an IT-minded reader, the useful angles are real-time inventory tracking tools, supply-chain visibility, and early-warning systems for shortages — a recurring news topic in the country."
+        "The basic fact: Guinea imports nearly all the fuel it consumes, since it has no operating refinery of its own.",
+        "The central player: Société Nationale des Pétroles (SONAP) was created on 3 December 2021 by presidential decree. Placed under the authority of the Presidency, it merged the former National Petroleum Office (ONAP) and the former importing company SONIP. It holds the monopoly on importing petroleum products into Guinea.",
+        "Its missions: downstream, the supply, transport, storage and sale of petroleum products; upstream, research into and exploration of hydrocarbon deposits.",
+        "The chain: fuel arrives by ship at the Port of Conakry, goes through storage depots, then travels by tanker truck to filling stations across the country. According to trade.gov, the main consumers are mining companies, filling stations and the diesel generators of the state power utility.",
+        "Some history: according to SONAP, the Conakry port depot once had a capacity of 40,000 m³ for all products, with relay depots in Mamou (1,800 m³) and Kankan (2,400 m³), and the network had 130 filling stations, then 205 in the ONAH era. Société Guinéenne de Pétrole (SGP), created by a memorandum of understanding of 18 May 1990, then managed storage until SONAP was created.",
+        "The price: the state sets the pump price. On 1 June 2022 it rose from 10,000 to 12,000 GNF a litre (trade.gov). SONAP currently lists 12,000 GNF a litre for petrol and diesel at filling stations, 17,000 GNF for the tax-exempt market and 17,300 GNF a litre of diesel for the mining market.",
+        "Safety: in July 2026, SONAP's management met independent fuel hauliers to reduce tanker-truck accidents, and the company has committed to ISO 9001 (quality) and ISO 45001 (occupational health and safety) certification."
       ]
     },
     takeaways: {
       fr:[
-        "La Guinée ne produit pas de pétrole brut à l'échelle commerciale et dépend presque entièrement des importations.",
-        "SONAP a remplacé la SGP en 2021 et centralise désormais l'essentiel du secteur aval.",
-        "Le pays a connu plusieurs épisodes de pénurie (ex. explosion d'un dépôt à Conakry fin 2023, pénurie à Kankan en 2026), souvent liés à des retards d'importation."
+        "Tout repose sur les importations : un retard de bateau ou un problème de dépôt se ressent vite à la pompe.",
+        "Le prix en station ne change que par décision de l'État ; voir notre article sur le maintien du litre à 12 000 GNF et la réforme des subventions demandée par le FMI.",
+        "À suivre : les nouveaux dépôts annoncés par le gouvernement et la publication par la SONAP de ses chiffres clés (camions-citernes, stations, dépôts), une rubrique encore vide sur son site."
       ],
       en:[
-        "Guinea does not produce crude oil at commercial scale and depends almost entirely on imports.",
-        "SONAP replaced SGP in 2021 and now centralizes most of the downstream sector.",
-        "The country has had several shortage episodes (e.g. a Conakry depot explosion in late 2023, a 2026 Kankan shortage), often linked to import delays."
+        "Everything depends on imports: a delayed ship or a depot problem is quickly felt at the pump.",
+        "The station price only changes by government decision; see our article on the litre staying at 12,000 GNF and the subsidy reform the IMF is asking for.",
+        "To watch: the new depots announced by the government and SONAP publishing its key figures (tanker trucks, stations, depots), a section still empty on its website."
       ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : un réseau de stations alimenté par camions depuis quelques dépôts doit savoir chaque jour où se trouve le carburant et combien il en reste.",
+          "Compétence 1, les bases de données et les API : construisez une petite API (FastAPI ou Express) où des stations déclarent leur stock, et un tableau de bord qui affiche les risques de rupture.",
+          "Compétence 2, le suivi de flotte : apprenez la cartographie en ligne (Leaflet, OpenStreetMap) en simulant le trajet de camions-citernes entre Conakry, Mamou et Kankan.",
+          "Compétence 3, la prévision : avec Python (pandas), prévoyez la consommation d'une station à partir d'un historique de ventes, et mesurez l'erreur de votre prévision."
+        ],
+        en:[
+          "The difficulty: a network of stations supplied by truck from a few depots needs to know every day where the fuel is and how much is left.",
+          "Skill 1, databases and APIs: build a small API (FastAPI or Express) where stations report their stock, and a dashboard that shows the risk of running out.",
+          "Skill 2, fleet tracking: learn web mapping (Leaflet, OpenStreetMap) by simulating tanker-truck trips between Conakry, Mamou and Kankan.",
+          "Skill 3, forecasting: with Python (pandas), forecast a station's consumption from its sales history, and measure your forecast's error."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : dépôts, transporteurs et stations utilisent des outils différents ; sans vue commune des stocks, une rupture se découvre trop tard.",
+          "Format proposé : un tableau de bord unique des stocks par dépôt et par station, mis à jour chaque jour, avec une alerte quand le stock passe sous trois jours de ventes.",
+          "Objectif mesurable : en un trimestre, tous les dépôts et les grandes stations déclarent leur stock chaque jour, et chaque alerte reçoit une réponse dans les 24 heures."
+        ],
+        en:[
+          "The gap to close: depots, hauliers and stations use different tools; without a shared view of stock, a shortage is spotted too late.",
+          "Proposed format: a single dashboard of stock by depot and by station, updated daily, with an alert when stock falls below three days of sales.",
+          "Measurable goal: within a quarter, every depot and major station reports its stock daily, and every alert gets a response within 24 hours."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : logiciels de gestion des stocks et des dépôts, suivi GPS des camions-citernes, terminaux de paiement en station et tableaux de bord pour l'administration.",
+          "Les clients probables : la SONAP, les distributeurs et réseaux de stations, les transporteurs d'hydrocarbures et les sociétés minières qui gèrent leur propre carburant.",
+          "Une offre à proposer : un pilote de suivi des stocks et des camions sur un axe, par exemple Conakry-Kankan, mesuré sur trois mois."
+        ],
+        en:[
+          "The services in demand: stock and depot management software, GPS tracking of tanker trucks, payment terminals at stations and dashboards for the administration.",
+          "Likely buyers: SONAP, fuel distributors and station networks, fuel hauliers and mining companies that manage their own fuel.",
+          "An offer to make: a pilot tracking stock and trucks along one route, for example Conakry-Kankan, measured over three months."
+        ]
+      }
     },
     image: {src:"/img/articles/fuel-distribution.jpg", width:1200, height:900, alt:{fr:"Le port autonome de Conakry", en:"The Port of Conakry"},
             credit:"Flucco", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", page:"https://commons.wikimedia.org/wiki/File:Port_autonome_de_Conakry.jpg"},
-    source: {name:"trade.gov Guinea Country Commercial Guide — Oil & Gas; Logistics Cluster (dlca)", url:"https://trade.gov/country-commercial-guides/guinea-oil-and-gas"}
+    source: {name:"SONAP (Société nationale des pétroles) — Présentation", url:"https://sonapguinee.com/presentation/"},
+    moreSources: [
+      {name:"SONAP — Missions", url:"https://sonapguinee.com/missions/"},
+      {name:"SONAP — Historique du secteur aval", url:"https://sonapguinee.com/historique-du-secteur-aval/"},
+      {name:"SONAP — site officiel (prix officiels des produits pétroliers)", url:"https://sonapguinee.com/"},
+      {name:"SONAP — échange avec les transporteurs indépendants d'hydrocarbures (15 juillet 2026)", url:"https://sonapguinee.com/2026/07/15/la-direction-generale-echange-avec-les-transporteurs-independants-dhydrocarbures/"},
+      {name:"trade.gov — Guinea Country Commercial Guide: Oil and Gas (2024)", url:"https://trade.gov/country-commercial-guides/guinea-oil-and-gas"}
+    ]
   }
   ,
   {
@@ -1501,46 +1594,92 @@ const ARTICLES = [
     id: "gold-guinea",
     added: "2026-11-24T01:09:03-05:00",
     date: "2026-11-24",
-    verified: true,
+    verified: false,
     topic: "mines",
     topicLabel: {fr:"Mines", en:"Mining"},
     title: {fr:"L'or en Guinée : grandes mines et orpaillage artisanal",
             en:"Gold in Guinea: large mines and artisanal mining"},
-    summary: {fr:"Deux mondes cohabitent dans l'or guinéen : les mines industrielles comme Siguiri, et des centaines de milliers d'orpailleurs. Un point de repère à partir de sources publiques.",
-              en:"Two worlds coexist in Guinean gold: industrial mines such as Siguiri, and hundreds of thousands of artisanal miners. A benchmark from public sources."},
+    summary: {fr:"L'or guinéen vient de deux mondes : de grandes mines industrielles comme Siguiri, qui a produit 289 000 onces en 2025, et plus de 245 000 orpailleurs, sur des sites dont près de la moitié utilisent du mercure. Les chiffres officiels, les enjeux, et ce que cela change pour l'IT.",
+              en:"Guinean gold comes from two worlds: large industrial mines such as Siguiri, which produced 289,000 ounces in 2025, and more than 245,000 artisanal miners, on sites almost half of which use mercury. The official figures, the issues, and what it means for IT."},
     howto: {
       fr:[
-        "Commencez par la géographie : l'essentiel de l'or guinéen se trouve en Haute-Guinée, autour de Siguiri, Mandiana et Kouroussa.",
-        "Identifiez les mines industrielles : Siguiri (AngloGold Ashanti) est la plus grande ; Lefa (Nordgold) est un autre site industriel important.",
-        "Comprenez l'orpaillage : une grande partie de l'or est extraite à la main par des mineurs artisanaux, souvent avec du mercure, dangereux pour la santé et l'environnement.",
-        "Pour des données fiables, consultez les rapports trimestriels des sociétés cotées (ex. AngloGold Ashanti) et les publications du programme planetGOLD.",
-        "Côté IT : traçabilité de l'or (« due diligence »), cartographie SIG des permis, paiement mobile pour les orpailleurs et suivi environnemental sont des besoins réels du secteur."
+        "La géographie : l'essentiel de l'or guinéen se trouve en Haute-Guinée, autour de Siguiri, Mandiana et Kouroussa.",
+        "Siguiri, la plus grande mine industrielle : selon AngloGold Ashanti, la mine est détenue à 85 % par AngloGold Ashanti et à 15 % par l'État guinéen. Située dans la région de Kankan, à environ 850 km de Conakry et 25 km de la ville de Siguiri, c'est une exploitation à ciel ouvert dont l'usine traite jusqu'à 11,8 millions de tonnes de minerai par an.",
+        "Les chiffres de Siguiri : 289 000 onces d'or produites en 2025, des réserves de 2,16 millions d'onces au 31 décembre 2025, 102 millions de dollars d'investissements et 4 284 travailleurs, sous-traitants compris. Au premier semestre 2026, la production a baissé d'environ 7 %, à cause de limites de stockage des résidus et d'un arrêt planifié de l'usine.",
+        "Les autres acteurs industriels : Lefa (Nordgold) est un autre site industriel important. Le 13 août 2026, la société publique Nimba Mining Company a créé Landaya Gold avec Resolute Mining.",
+        "L'orpaillage : selon le programme planetGOLD, l'orpaillage guinéen vaut environ 300 millions de dollars par an et fait vivre directement plus de 245 000 mineurs. Il produirait environ 32 tonnes d'or par an sur quelque 350 sites, dont près de la moitié utilisent du mercure. 65 % des participants sont des femmes.",
+        "Le mercure : l'orpaillage en utilise environ 42 tonnes par an. La Guinée a signé et ratifié la Convention de Minamata sur le mercure en octobre 2014. Le projet planetGOLD Guinée, financé par le Fonds pour l'environnement mondial (FEM) et mis en œuvre par le PNUE avec le Centre africain pour la santé environnementale (CASE), vise à réduire l'usage du mercure de 12,15 tonnes en cinq ans, avec 4 300 bénéficiaires et un partenariat avec AngloGold Ashanti.",
+        "La formalisation : le 30 juin 2026, une stratégie nationale d'inclusion financière pour l'orpaillage a été validée à Conakry, et un guide de formalisation a été remis le 1er juillet 2026 (planetGOLD). Selon l'ITIE, la taxe à l'exportation sur l'or artisanal est suspendue depuis juillet 2016, ce qui a fait augmenter les exportations d'or."
       ],
       en:[
-        "Start with geography: most of Guinea's gold is in Upper Guinea, around Siguiri, Mandiana and Kouroussa.",
-        "Identify the industrial mines: Siguiri (AngloGold Ashanti) is the largest; Lefa (Nordgold) is another major industrial site.",
-        "Understand artisanal mining: much of the gold is dug by hand by artisanal miners, often using mercury, which is dangerous to health and the environment.",
-        "For reliable data, read listed companies' quarterly reports (e.g. AngloGold Ashanti) and planetGOLD programme publications.",
-        "IT angle: gold traceability (due diligence), GIS mapping of permits, mobile payments for artisanal miners and environmental monitoring are real needs in the sector."
+        "Geography: most of Guinea's gold is in Upper Guinea, around Siguiri, Mandiana and Kouroussa.",
+        "Siguiri, the largest industrial mine: according to AngloGold Ashanti, the mine is 85% owned by AngloGold Ashanti and 15% by the Guinean state. Located in the Kankan region, about 850 km from Conakry and 25 km from the town of Siguiri, it is an open-pit operation whose plant treats up to 11.8 million tonnes of ore a year.",
+        "Siguiri's figures: 289,000 ounces of gold produced in 2025, reserves of 2.16 million ounces at 31 December 2025, 102 million dollars of capital spending and 4,284 workers, contractors included. In the first half of 2026, output fell about 7% because of tailings-storage limits and a planned plant shutdown.",
+        "Other industrial players: Lefa (Nordgold) is another major industrial site. On 13 August 2026, the state-owned Nimba Mining Company created Landaya Gold with Resolute Mining.",
+        "Artisanal mining: according to the planetGOLD programme, Guinea's artisanal gold mining is worth about 300 million dollars a year and directly supports more than 245,000 miners. It is estimated to produce about 32 tonnes of gold a year from some 350 sites, almost half of which use mercury. 65% of participants are women.",
+        "Mercury: artisanal mining uses about 42 tonnes of it a year. Guinea signed and ratified the Minamata Convention on Mercury in October 2014. The planetGOLD Guinea project, funded by the Global Environment Facility (GEF) and implemented by UNEP with the African Centre for Environmental Health (CASE), aims to cut mercury use by 12.15 tonnes over five years, with 4,300 beneficiaries and a partnership with AngloGold Ashanti.",
+        "Formalisation: on 30 June 2026 a national financial inclusion strategy for artisanal gold mining was validated in Conakry, and a formalisation guide was handed over on 1 July 2026 (planetGOLD). According to the EITI, the export tax on artisanal gold has been suspended since July 2016, which has increased gold exports."
       ]
     },
     takeaways: {
       fr:[
-        "Siguiri est détenue à 85 % par AngloGold Ashanti et à 15 % par l'État guinéen ; elle a produit environ 289 000 onces d'or en 2025.",
-        "Selon planetGOLD, l'orpaillage guinéen représente environ 300 millions USD par an et fait vivre directement plus de 245 000 mineurs.",
-        "La production de Siguiri a baissé d'environ 7 % au premier semestre 2026, à cause de limites de stockage des résidus et d'un arrêt planifié de l'usine."
+        "L'or industriel et l'or artisanal sont deux filières très différentes : l'une publie ses chiffres chaque trimestre, l'autre est surtout connue par des estimations.",
+        "Selon planetGOLD, un grand acheteur d'or s'est engagé à acheter pour 10 millions de dollars d'or produit de façon responsable, si les règles de diligence raisonnable sont respectées.",
+        "À suivre : les résultats trimestriels de Siguiri, la mise en œuvre de la stratégie d'inclusion financière et les données sur l'or des rapports ITIE."
       ],
       en:[
-        "Siguiri is 85% owned by AngloGold Ashanti and 15% by the Guinean state; it produced about 289,000 ounces of gold in 2025.",
-        "According to planetGOLD, Guinea's artisanal gold mining is worth about USD 300 million a year and directly supports more than 245,000 miners.",
-        "Siguiri's output fell about 7% in the first half of 2026 because of tailings-storage limits and a planned plant shutdown."
+        "Industrial gold and artisanal gold are two very different supply chains: one publishes its figures every quarter, the other is known mostly through estimates.",
+        "According to planetGOLD, a major gold buyer has committed to buying 10 million dollars of responsibly produced gold, provided due-diligence standards are met.",
+        "To watch: Siguiri's quarterly results, the roll-out of the financial inclusion strategy and the gold data in EITI reports."
       ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : pour vendre de l'or « responsable », il faut prouver d'où il vient, qui l'a extrait et comment ; c'est un problème de données autant que de mines.",
+          "Compétence 1, la traçabilité : concevez une petite base de données (PostgreSQL) qui suit un lot d'or du site d'orpaillage à l'acheteur, avec les justificatifs de chaque étape.",
+          "Compétence 2, le paiement mobile : réalisez la maquette d'une application qui enregistre les ventes d'un orpailleur et le paie par mobile money, dans l'esprit de la stratégie d'inclusion financière.",
+          "Compétence 3, l'imagerie satellite : avec QGIS et les images gratuites Sentinel-2, suivez l'évolution d'un site d'orpaillage autour de Siguiri sur plusieurs années."
+        ],
+        en:[
+          "The difficulty: to sell \"responsible\" gold, you have to prove where it comes from, who mined it and how; it is a data problem as much as a mining one.",
+          "Skill 1, traceability: design a small database (PostgreSQL) that tracks a batch of gold from the artisanal site to the buyer, with the supporting documents for each step.",
+          "Skill 2, mobile payments: build a mock-up of an app that records an artisanal miner's sales and pays them by mobile money, in the spirit of the financial inclusion strategy.",
+          "Skill 3, satellite imagery: with QGIS and free Sentinel-2 images, follow how an artisanal site around Siguiri changes over several years."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : une mine comme Siguiri fait tourner une usine de 11,8 millions de tonnes par an et doit surveiller ses parcs à résidus ; ces équipements industriels connectés doivent être suivis et protégés.",
+          "Format proposé : une revue trimestrielle des capteurs et automates de l'usine et des parcs à résidus (inventaire, mises à jour, accès à distance), avec un exercice de crise par an.",
+          "Objectif mesurable : en deux trimestres, 100 % des équipements industriels connectés inventoriés, et aucun accès à distance sans authentification forte."
+        ],
+        en:[
+          "The gap to close: a mine like Siguiri runs a plant of 11.8 million tonnes a year and must monitor its tailings facilities; these connected industrial devices need to be tracked and protected.",
+          "Proposed format: a quarterly review of the plant's and tailings facilities' sensors and controllers (inventory, updates, remote access), with one crisis exercise a year.",
+          "Measurable goal: within two quarters, 100% of connected industrial devices inventoried, and no remote access without strong authentication."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : systèmes de traçabilité de l'or, paiement mobile pour les orpailleurs, SIG des permis, surveillance environnementale (eau, mercure) et cybersécurité industrielle.",
+          "Les clients probables : les mines industrielles (AngloGold Ashanti à Siguiri, Nordgold à Lefa), les acheteurs et raffineurs d'or, les programmes comme planetGOLD et les services de l'État chargés des mines.",
+          "Une offre à proposer : un prototype de registre de traçabilité pour une coopérative d'orpailleurs, testé sur un site pendant trois mois."
+        ],
+        en:[
+          "The services in demand: gold traceability systems, mobile payments for artisanal miners, GIS for permits, environmental monitoring (water, mercury) and industrial cybersecurity.",
+          "Likely buyers: the industrial mines (AngloGold Ashanti at Siguiri, Nordgold at Lefa), gold buyers and refiners, programmes such as planetGOLD and the state's mining services.",
+          "An offer to make: a prototype traceability register for an artisanal miners' cooperative, tested on one site for three months."
+        ]
+      }
     },
     image: {src:"/img/articles/gold-guinea.jpg", width:1200, height:800, alt:{fr:"Camion transportant du minerai dans la fosse de Karta, mine d'or de Lero (SMD)", en:"Truck hauling ore from the Karta pit, Lero gold mine (SMD)"},
             credit:"darrylkeith", license:"CC BY-SA 3.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/", page:"https://commons.wikimedia.org/wiki/File:Truck_hauling_ore_from_Karta_Pit,_SMD_Crew_Gold_-_panoramio.jpg"},
-    source: {name:"planetGOLD — Guinea; AngloGold Ashanti, résultats S1 2026 / H1 2026 results; Agence Ecofin", url:"https://www.planetgold.org/guinea"},
+    source: {name:"AngloGold Ashanti — Siguiri, Guinea (page officielle de la mine, chiffres 2025)", url:"https://www.anglogoldashanti.com/portfolio/africa/siguiri/"},
     moreSources: [
-      {name:"AngloGold Ashanti — Siguiri, Guinea (page officielle de la mine)", url:"https://www.anglogoldashanti.com/portfolio/africa/siguiri/"},
+      {name:"planetGOLD — Guinea (orpaillage, mercure, projet); AngloGold Ashanti, résultats S1 2026 / H1 2026 results; Agence Ecofin", url:"https://www.planetgold.org/guinea"},
+      {name:"EITI — Guinea", url:"https://eiti.org/countries/guinea"},
+      {name:"Nimba Mining Company — site officiel (Landaya Gold)", url:"https://www.nimbamining.gn/"},
       {name:"ITIE Guinée — Initiative pour la transparence dans les industries extractives", url:"https://itie-guinee.org/"}
     ]
   }
@@ -1549,45 +1688,89 @@ const ARTICLES = [
     id: "offshore-exploration",
     added: "2026-11-24T01:09:01-05:00",
     date: "2026-11-24",
-    verified: true,
+    verified: false,
     topic: "petrole",
     topicLabel: {fr:"Énergie", en:"Energy"},
     title: {fr:"Y a-t-il du pétrole au large de la Guinée ? Histoire de l'exploration offshore",
             en:"Is there oil off Guinea's coast? A history of offshore exploration"},
-    summary: {fr:"Des puits secs, une longue pause, puis un retour en 2026 avec Eni : ce que l'on sait vraiment du potentiel pétrolier offshore guinéen.",
-              en:"Dry wells, a long pause, then a return in 2026 with Eni: what is actually known about Guinea's offshore oil potential."},
+    summary: {fr:"Le puits Fatala-1, foré en 2017, a trouvé de faibles quantités d'hydrocarbures, jugées non commerciales ; à ce jour, aucun gisement exploitable n'est connu au large de la Guinée. Ce que disent les documents officiels, ce que l'on sait des nouveaux permis, et ce que cela change pour l'IT.",
+              en:"The Fatala-1 well, drilled in 2017, found small amounts of hydrocarbons, judged not commercial; so far, no producible field is known off Guinea. What the official filings say, what is known about the new permits, and what it means for IT."},
     howto: {
       fr:[
-        "Partez d'un fait simple : à ce jour, aucun gisement de pétrole commercial n'a été découvert au large de la Guinée.",
-        "Retenez l'épisode Hyperdynamics : cette société américaine a longtemps détenu les seuls blocs offshore attribués ; son puits Fatala-1, foré en 2017 par 2 897 m de fond, n'a trouvé aucun hydrocarbure.",
-        "Comprenez pourquoi l'intérêt persiste : les bassins voisins de la marge ouest-africaine ont livré des découvertes (par exemple au Sénégal), ce qui pousse les compagnies à retenter leur chance.",
-        "Suivez l'actualité 2026 : Eni a signé un accord d'exploration couvrant 15 blocs offshore guinéens.",
-        "Côté IT : l'exploration repose sur le traitement de données sismiques, le calcul haute performance et le stockage massif — des compétences très demandées."
+        "Le fait de base : à ce jour, aucun gisement de pétrole commercial n'a été découvert au large de la Guinée.",
+        "Fatala-1, le puits de 2017 : la société américaine Hyperdynamics a foré le puits Fatala-1 sur le bloc E3, à environ 200 km des côtes, par 2 897 mètres d'eau, jusqu'à 5 117 mètres sous le niveau de la mer. Le forage a commencé en août 2017. Selon la société, c'était le puits le plus profond, en profondeur d'eau, jamais foré au large de l'Afrique.",
+        "Le premier résultat : le 8 septembre 2017, Hyperdynamics a annoncé, dans un document déposé à la SEC (l'autorité boursière américaine), que le puits « n'a pas rencontré d'hydrocarbures » : la cible principale, un chenal de 75 mètres, contenait surtout des siltites et des argiles, sans indice d'hydrocarbures.",
+        "La correction : le 21 septembre 2017, après une nouvelle analyse des diagraphies (les mesures prises dans le puits) par un consultant indépendant, la société a annoncé cinq mètres d'hydrocarbures calculés dans un chenal situé au-dessus de la cible, avec une porosité moyenne de 17 % et une saturation en hydrocarbures de 61 %. Elle a demandé à l'État une période d'évaluation de deux ans. Selon GeoExpro, la société jugeait toutefois le puits non viable commercialement.",
+        "Les partenaires : en avril 2017, Hyperdynamics avait cédé 50 % du projet à SAPETRO, qui a payé la moitié du coût du puits. Après le résultat, SAPETRO s'est retiré et a rendu sa part gratuitement ; Hyperdynamics, seule détentrice, a annoncé chercher de nouveaux partenaires. Le puits, prévu dès 2014, avait connu plusieurs retards, et la phase d'exploration avait été prolongée d'un an, jusqu'en septembre 2017, après l'abandon de 77 % de la surface du permis.",
+        "Pourquoi l'intérêt persiste : avant le forage, la cible était estimée à 647 millions de barils récupérables en moyenne (GeoExpro), et des découvertes ont été faites dans des bassins voisins de la marge ouest-africaine, par exemple au large du Sénégal.",
+        "En 2026 : selon la presse spécialisée, Eni a signé un accord d'exploration couvrant 15 blocs offshore guinéens, avec des permis valables un an et une prolongation possible d'un an. Nous n'avons pas trouvé de communiqué officiel d'Eni ou de l'État guinéen sur cet accord."
       ],
       en:[
-        "Start from a simple fact: so far, no commercial oil field has been discovered off Guinea.",
-        "Remember the Hyperdynamics episode: this US company long held the only awarded offshore blocks; its Fatala-1 well, drilled in 2017 in 2,897 m of water, found no hydrocarbons.",
-        "Understand why interest persists: neighbouring basins on the West African margin have produced discoveries (for example off Senegal), which keeps companies trying.",
-        "Follow the 2026 news: Eni signed an exploration agreement covering 15 Guinean offshore blocks.",
-        "IT angle: exploration relies on seismic data processing, high-performance computing and massive storage — skills in high demand."
+        "The basic fact: so far, no commercial oil field has been discovered off Guinea.",
+        "Fatala-1, the 2017 well: the US company Hyperdynamics drilled the Fatala-1 well on Block E3, about 200 km offshore, in 2,897 metres of water, to 5,117 metres below sea level. Drilling began in August 2017. According to the company, it was the deepest-water well ever drilled offshore Africa.",
+        "The first result: on 8 September 2017, Hyperdynamics announced in a filing with the SEC (the US securities regulator) that the well \"did not encounter hydrocarbons\": the main target, a 75-metre channel, contained mostly siltstone and clays, with no hydrocarbon shows.",
+        "The correction: on 21 September 2017, after an independent consultant re-analysed the well logs (the measurements taken in the well), the company announced five metres of calculated hydrocarbons in a channel above the target, with an average porosity of 17% and a hydrocarbon saturation of 61%. It asked the state for a two-year appraisal period. According to GeoExpro, the company still considered the well not commercially viable.",
+        "The partners: in April 2017, Hyperdynamics had farmed out 50% of the project to SAPETRO, which paid half the cost of the well. After the result, SAPETRO withdrew and handed back its share free of cost; Hyperdynamics, now the sole holder, said it would look for new partners. The well, first planned for 2014, had been delayed several times, and the exploration phase had been extended by one year, to September 2017, after 77% of the permit area was relinquished.",
+        "Why interest persists: before drilling, the target was estimated at 647 million recoverable barrels on average (GeoExpro), and discoveries have been made in neighbouring basins on the West African margin, for example off Senegal.",
+        "In 2026: according to the specialist press, Eni signed an exploration agreement covering 15 Guinean offshore blocks, with permits valid for one year and an optional one-year extension. We found no official release from Eni or the Guinean state about this agreement."
       ]
     },
     takeaways: {
       fr:[
-        "Seuls trois puits ont été forés au large de la Guinée, et tous se sont révélés secs.",
-        "Les permis signés avec Eni sont valables un an, avec une prolongation possible d'un an.",
-        "Exploration ne veut pas dire production : même en cas de découverte, il faut en général des années avant le premier baril."
+        "Des traces d'hydrocarbures ne font pas une découverte commerciale : il faut des volumes suffisants et un bon réservoir, ce que Fatala-1 n'a pas montré.",
+        "Les deux annonces de septembre 2017 montrent qu'une première conclusion peut être corrigée par une nouvelle analyse des données : lisez toujours les mises à jour.",
+        "Exploration ne veut pas dire production : même après une découverte, il faut en général des années avant le premier baril."
       ],
       en:[
-        "Only three wells have been drilled off Guinea, and all were dry.",
-        "The permits signed with Eni are valid for one year, with an optional one-year extension.",
+        "Traces of hydrocarbons do not make a commercial discovery: it takes enough volume and a good reservoir, which Fatala-1 did not show.",
+        "The two announcements of September 2017 show that a first conclusion can be corrected by re-analysing the data: always read the updates.",
         "Exploration is not production: even after a discovery, it usually takes years before the first barrel."
       ]
     },
-    source: {name:"GeoExpro — Exploration Update: Guinea; Edison Group; communiqué Hyperdynamics (SEC, 2017)", url:"https://geoexpro.com/exploration-update-guinea/"},
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : le résultat de Fatala-1 a changé en treize jours grâce à une nouvelle analyse des diagraphies ; l'exploration pétrolière est d'abord un travail de traitement et d'interprétation de données.",
+          "Compétence 1, le calcul scientifique : avec Python (NumPy, Matplotlib), chargez un jeu de données sismiques public et affichez une coupe ; documentez les étapes sur GitHub.",
+          "Compétence 2, les gros volumes de données : apprenez à stocker et indexer des fichiers de plusieurs gigaoctets dans le cloud (stockage objet, formats ouverts) et à en estimer le coût.",
+          "Compétence 3, la veille sur documents officiels : suivez une société cotée sur EDGAR (sec.gov) et résumez ses annonces, comme celles d'Hyperdynamics citées ici."
+        ],
+        en:[
+          "The difficulty: the Fatala-1 result changed within thirteen days because the well logs were re-analysed; oil exploration is first of all a data processing and interpretation job.",
+          "Skill 1, scientific computing: with Python (NumPy, Matplotlib), load a public seismic dataset and plot a section; document the steps on GitHub.",
+          "Skill 2, large data volumes: learn to store and index multi-gigabyte files in the cloud (object storage, open formats) and to estimate the cost.",
+          "Skill 3, monitoring official filings: follow a listed company on EDGAR (sec.gov) and summarise its announcements, like the Hyperdynamics filings cited here."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : les données d'exploration (sismique, diagraphies, rapports) sont volumineuses, confidentielles et utiles pendant des décennies ; elles se perdent quand les partenaires changent, comme en 2017.",
+          "Format proposé : un registre des données d'exploration avec, pour chaque jeu, son propriétaire, ses droits d'accès, son format et sa copie de sauvegarde.",
+          "Objectif mesurable : chaque jeu de données remis par une compagnie est enregistré, sauvegardé et consultable dans le mois qui suit."
+        ],
+        en:[
+          "The gap to close: exploration data (seismic, well logs, reports) is large, confidential and useful for decades; it gets lost when partners change, as in 2017.",
+          "Proposed format: a register of exploration data listing, for each dataset, its owner, access rights, format and backup copy.",
+          "Measurable goal: every dataset handed over by a company is registered, backed up and searchable within a month."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : stockage et sauvegarde de données sismiques, calcul haute performance dans le cloud, salles de données virtuelles pour présenter les blocs, et sécurité de ces données.",
+          "Les clients probables : l'administration chargée des hydrocarbures, la SONAP pour l'amont, les compagnies qui obtiennent des blocs et leurs sous-traitants.",
+          "Une offre à proposer : une salle de données virtuelle sécurisée, avec journal des accès, pour présenter les blocs offshore aux investisseurs."
+        ],
+        en:[
+          "The services in demand: storage and backup of seismic data, high-performance computing in the cloud, virtual data rooms to present the blocks, and security for this data.",
+          "Likely buyers: the authority in charge of hydrocarbons, SONAP for upstream, the companies awarded blocks and their contractors.",
+          "An offer to make: a secure virtual data room, with an access log, to present the offshore blocks to investors."
+        ]
+      }
+    },
+    source: {name:"Hyperdynamics — 8-K déposé à la SEC, 21 septembre 2017 : demande de période d'évaluation", url:"https://www.sec.gov/Archives/edgar/data/937136/000110465917058275/a17-22384_1ex99d1.htm"},
     moreSources: [
       {name:"Hyperdynamics — 8-K déposé à la SEC, 8 septembre 2017 : résultat du puits Fatala-1", url:"https://www.sec.gov/Archives/edgar/data/937136/000110465917056299/a17-21484_2ex99d1.htm"},
-      {name:"Hyperdynamics — 8-K déposé à la SEC, 21 septembre 2017 : demande de période d'évaluation", url:"https://www.sec.gov/Archives/edgar/data/937136/000110465917058275/a17-22384_1ex99d1.htm"}
+      {name:"GeoExpro — Exploration Update: Guinea (11 décembre 2017); Edison Group", url:"https://geoexpro.com/exploration-update-guinea/"}
     ]
   }
 ];
