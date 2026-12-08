@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="780" viewBox="0 0 1240 780" role="img" aria-label="Infrastructure of diankanacloud.com: GitHub builds and serves the pages; the visitor's browser sends tokens, sign-ins, messages and questions to Firebase; new messages trigger mailContactMessage, which checks the robot tick with reCAPTCHA Enterprise and emails through Brevo and Cloudflare Email Routing; askAI asks Groq for answers.">
+      <style>
+  svg { color: #14211f; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .box { fill: #ffffff; stroke: #c9d3d1; stroke-width: 1.2; }
+  .grp { fill: none; stroke: #c9d3d1; stroke-dasharray: 5 4; }
+  .grp-fb { fill: #e3f1ef; stroke: #0f7a6f; stroke-dasharray: none; }
+  .t1 { font-size: 13px; font-weight: 600; fill: #14211f; }
+  .t2 { font-size: 11px; fill: #5b6b68; }
+  .gl { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; fill: #5b6b68; }
+  .gl-fb { fill: #0f7a6f; }
+  .lab { font-size: 11px; fill: #14211f; }
+  .wire { stroke: #14211f; stroke-width: 1.3; fill: none; }
+  .dash { stroke: #7a8a87; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+</style>
+<rect x="0" y="0" width="1240" height="780" fill="#ffffff"/>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#14211f"/>
+        </marker>
+        <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#7a8a87"/>
+        </marker>
+      </defs>
+
+      <path class="dash" d="M140,80 V26 H745 V40" marker-end="url(#ahm)"/>
+      <text class="lab" x="442" y="20" text-anchor="middle">functions deployed and Firestore rules published by hand</text>
+
+      <rect class="grp" x="20" y="40" width="240" height="460" rx="10"/>
+      <text class="gl" x="34" y="60">GitHub</text>
+      <rect class="box" x="40" y="80" width="200" height="64" rx="8"/>
+      <text class="t1" x="140" y="106" text-anchor="middle">Repository</text>
+      <text class="t2" x="140" y="126" text-anchor="middle">index.html · functions · rules</text>
+      <rect class="box" x="40" y="210" width="200" height="64" rx="8"/>
+      <text class="t1" x="140" y="236" text-anchor="middle">GitHub Actions</text>
+      <text class="t2" x="140" y="256" text-anchor="middle">audit · tests · build</text>
+      <rect class="box" x="40" y="340" width="200" height="64" rx="8"/>
+      <text class="t1" x="140" y="366" text-anchor="middle">GitHub Pages</text>
+      <text class="t2" x="140" y="386" text-anchor="middle">28 pages + 404, images</text>
+      <path class="wire" d="M140,144 V208" marker-end="url(#ah)"/>
+      <text class="lab" x="148" y="181">push to main / PR</text>
+      <path class="wire" d="M140,274 V338" marker-end="url(#ah)"/>
+      <text class="lab" x="148" y="311">deploys dist/</text>
+
+      <rect class="box" x="40" y="560" width="200" height="56" rx="8"/>
+      <text class="t1" x="140" y="584" text-anchor="middle">GDELT news API</text>
+      <text class="t2" x="140" y="603" text-anchor="middle">candidate stories</text>
+      <path class="wire" d="M40,250 H30 V588 H38" marker-end="url(#ah)"/>
+      <text class="lab" x="140" y="545" text-anchor="middle">every 2 days · leads → draft PR</text>
+
+      <rect class="box" x="310" y="80" width="200" height="520" rx="10" style="stroke:#14211f"/>
+      <text class="t1" x="410" y="112" text-anchor="middle">Visitor's browser</text>
+      <text class="t2" x="410" y="142" text-anchor="middle">pages and articles</text>
+      <text class="t2" x="410" y="162" text-anchor="middle">Ask the AI</text>
+      <text class="t2" x="410" y="182" text-anchor="middle">contact form + robot checkbox</text>
+      <text class="t2" x="410" y="202" text-anchor="middle">comments</text>
+      <rect class="box" x="326" y="400" width="168" height="104" rx="6"/>
+      <text class="t1" x="410" y="424" text-anchor="middle">Page scripts</text>
+      <text class="t2" x="410" y="446" text-anchor="middle">Google Fonts</text>
+      <text class="t2" x="410" y="466" text-anchor="middle">AdSense (auto ads)</text>
+      <text class="t2" x="410" y="486" text-anchor="middle">Cloudflare Web Analytics</text>
+
+      <path class="wire" d="M240,372 H308" marker-end="url(#ah)"/>
+      <text class="lab" x="274" y="364" text-anchor="middle">serves</text>
+
+      <rect class="box" x="310" y="680" width="200" height="56" rx="8"/>
+      <text class="t1" x="410" y="704" text-anchor="middle">Cloudflare DNS</text>
+      <text class="t2" x="410" y="723" text-anchor="middle">diankanacloud.com, DNS only</text>
+      <path class="wire" d="M410,600 V678" marker-end="url(#ah)"/>
+      <text class="lab" x="418" y="644">looks up domain</text>
+      <path class="wire" d="M310,708 H284 V406 H242" marker-end="url(#ah)"/>
+      <text class="lab" x="278" y="560" text-anchor="middle" transform="rotate(-90 278 560)">points to Pages</text>
+
+      <rect class="grp grp-fb" x="570" y="40" width="350" height="600" rx="10"/>
+      <text class="gl gl-fb" x="584" y="60">Firebase · Google Cloud · diankanacloud-a3ef1</text>
+      <rect class="box" x="590" y="80" width="310" height="52" rx="8"/>
+      <text class="t1" x="745" y="102" text-anchor="middle">App Check</text>
+      <text class="t2" x="745" y="120" text-anchor="middle">invisible reCAPTCHA guards Firestore and Auth</text>
+      <rect class="box" x="590" y="150" width="310" height="52" rx="8"/>
+      <text class="t1" x="745" y="172" text-anchor="middle">Firebase Auth</text>
+      <text class="t2" x="745" y="190" text-anchor="middle">Google sign-in for comments</text>
+      <rect class="box" x="590" y="220" width="310" height="64" rx="8"/>
+      <text class="t1" x="745" y="246" text-anchor="middle">Firestore (nam5)</text>
+      <text class="t2" x="745" y="266" text-anchor="middle">comments · messages · firestore.rules</text>
+      <rect class="box" x="590" y="340" width="310" height="64" rx="8"/>
+      <text class="t1" x="745" y="366" text-anchor="middle">mailContactMessage</text>
+      <text class="t2" x="745" y="386" text-anchor="middle">function · us-central1 · max 100 emails a day</text>
+      <rect class="box" x="590" y="444" width="310" height="52" rx="8"/>
+      <text class="t1" x="745" y="466" text-anchor="middle">Secret Manager</text>
+      <text class="t2" x="745" y="484" text-anchor="middle">BREVO_API_KEY · GROQ_API_KEY</text>
+      <rect class="box" x="590" y="540" width="310" height="64" rx="8"/>
+      <text class="t1" x="745" y="566" text-anchor="middle">askAI</text>
+      <text class="t2" x="745" y="586" text-anchor="middle">function · europe-west1 · rate limit + breaker</text>
+      <path class="wire" d="M745,284 V338" marker-end="url(#ah)"/>
+      <text class="lab" x="753" y="316">new message triggers</text>
+      <path class="dash" d="M745,444 V406" marker-end="url(#ahm)"/>
+      <text class="lab" x="753" y="429">Brevo key</text>
+      <path class="dash" d="M745,496 V538" marker-end="url(#ahm)"/>
+      <text class="lab" x="753" y="522">Groq key</text>
+
+      <path class="wire" d="M510,106 H588" marker-end="url(#ah)"/>
+      <text class="lab" x="549" y="99" text-anchor="middle">token</text>
+      <path class="wire" d="M510,176 H588" marker-end="url(#ah)"/>
+      <text class="lab" x="549" y="169" text-anchor="middle">signs in</text>
+      <path class="wire" d="M510,252 H588" marker-end="url(#ah)"/>
+      <text class="lab" x="549" y="245" text-anchor="middle">writes</text>
+      <path class="wire" d="M510,572 H588" marker-end="url(#ah)"/>
+      <text class="lab" x="549" y="565" text-anchor="middle">asks</text>
+
+      <text class="gl" x="1000" y="286">Outside services</text>
+      <rect class="box" x="1000" y="300" width="220" height="52" rx="8"/>
+      <text class="t1" x="1110" y="322" text-anchor="middle">reCAPTCHA Enterprise</text>
+      <text class="t2" x="1110" y="340" text-anchor="middle">verifies the checkbox tick</text>
+      <rect class="box" x="1000" y="380" width="220" height="52" rx="8"/>
+      <text class="t1" x="1110" y="402" text-anchor="middle">Brevo</text>
+      <text class="t2" x="1110" y="420" text-anchor="middle">sends it, Reply-To = visitor</text>
+      <rect class="box" x="1000" y="460" width="220" height="52" rx="8"/>
+      <text class="t1" x="1110" y="482" text-anchor="middle">Cloudflare Email Routing</text>
+      <text class="t2" x="1110" y="500" text-anchor="middle">contact@diankanacloud.com → inbox</text>
+      <rect class="box" x="1000" y="546" width="220" height="52" rx="8"/>
+      <text class="t1" x="1110" y="568" text-anchor="middle">Groq</text>
+      <text class="t2" x="1110" y="586" text-anchor="middle">drafts the answer from passages</text>
+
+      <path class="wire" d="M900,360 L998,328" marker-end="url(#ah)"/>
+      <text class="lab" x="950" y="333" text-anchor="middle">checks tick</text>
+      <path class="wire" d="M900,390 L998,406" marker-end="url(#ah)"/>
+      <text class="lab" x="950" y="412" text-anchor="middle">emails</text>
+      <path class="wire" d="M1110,432 V458" marker-end="url(#ah)"/>
+      <text class="lab" x="1118" y="449">delivers</text>
+      <path class="wire" d="M900,572 H998" marker-end="url(#ah)"/>
+      <text class="lab" x="950" y="565" text-anchor="middle">passages</text>
+
+      <line class="wire" x1="1000" y1="700" x2="1040" y2="700"/>
+      <text class="lab" x="1048" y="704">request at run time</text>
+      <line class="dash" x1="1000" y1="724" x2="1040" y2="724"/>
+      <text class="lab" x="1048" y="728">manual deploy or key read</text>
+    </svg>
