@@ -25,17 +25,19 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - **Official websites to check first** (main sites; each one opened and checked when added). The owner keeps adding sites; check that each new one opens before listing it. Whenever an article takes data from an official site that isn't listed yet, add its main address here in the same PR, so it isn't searched for again. Press sites are not listed. [#39, #40, #44]
   - **Government of Guinea:**
     - Presidency: https://presidence.gov.gn
+    - Ministry of Economy and Finance: https://www.mef.gov.gn
     - Government portal: https://gouvernement.gov.gn
     - Ministry of Mines and Geology: https://mines.gov.gn
     - Ministry of Justice and Human Rights: https://justiceguinee.gov.gn
     - AGP (state news agency): https://agpguinee.com
     - ARPT (telecoms regulator): https://www.arpt.gov.gn
-    - Simandou 2040 programme: https://www.simandou2040.gn
+    - DTfA/WARDIP Guinée (World Bank-funded West Africa regional digital infrastructure programme): https://www.wardip-guinee.org.gn/en_GB
+    - Simandou 2040 programme: https://www.simandou2040.gn (and its sub-pages)
     - ITIE Guinée (extractive industries transparency): https://itie-guinee.org
   - **Companies:**
-    - CBG: https://www.cbg-guinee.com
+    - CBG: https://www.cbg-guinee.com (English: https://cbg-guinee.com/en/)
     - SMB: https://www.smb-guinee.com
-    - Nimba Mining Company: https://www.nimbamining.gn
+    - Nimba Mining Company: https://www.nimbamining.gn (English: https://nimbamining.gn/en/)
     - SONAP (Société nationale des pétroles): https://sonapguinee.com
     - GUILAB (La Guinéenne de Large Bande): https://guilab.com.gn
     - Rio Tinto Guinée (SimFer): https://riotintoguinee.com
@@ -48,6 +50,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - US trade.gov: https://www.trade.gov/country-commercial-guides
     - SEC EDGAR (US filings): https://www.sec.gov/edgar
     - planetGOLD (artisanal gold programme, UNEP and GEF): https://www.planetgold.org
+    - European Investment Bank (EIB): https://www.eib.org
   - **US government:**
     - White House (statements from ONCD and other offices): https://www.whitehouse.gov
   - **Tech companies:**
