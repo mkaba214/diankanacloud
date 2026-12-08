@@ -1,6 +1,6 @@
 # Diankana Cloud — Architecture and change log
 
-Last updated: 29 November 2026 · Mohamed Adama Kaba
+Last updated: 8 December 2026 · Mohamed Adama Kaba
 
 diankanacloud.com is a static, bilingual (FR/EN) site built from a single `index.html`. A few Firebase services handle the dynamic parts: comments, contact messages, the Ask AI answers and the contact emails. The rules behind each part are in [requirements.md](requirements.md).
 
@@ -25,7 +25,7 @@ flowchart LR
     CRON["content-refresh.yml<br/>every 2 days, 06:30 UTC"]
   end
 
-  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 28 pages + 404"]
+  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 25 pages + 404"]
   CRON --> REFRESH -->|"draft PR: staging/leads-*.json"| Repo
   DNS["Cloudflare<br/>DNS + email routing"] --> GHP
 
@@ -53,7 +53,7 @@ Solid arrows are requests at run time. Dotted arrows are third-party scripts in 
 | Part | Where | What it does |
 | --- | --- | --- |
 | Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`. |
-| Build | `scripts/build.mjs` | Renders every route with jsdom into `dist/`, with its own title, description, canonical link and og:image, plus sitemap and robots.txt. Builds the Tailwind CSS and copies `img/`. |
+| Build | `scripts/build.mjs` | Renders every route with jsdom into `dist/`, with its own title, description, canonical link and og:image, plus sitemap and robots.txt. Writes a redirect page for each old article address in `MOVED` (merged or removed articles). Builds the Tailwind CSS and copies `img/`, `ads.txt` and `favicon.ico`. |
 | Article checks | `scripts/validate-articles.mjs` | Fails the build on a missing or invalid field: text, sources, audiences, image licence and size. |
 | Deploy | `.github/workflows/pages.yml` | On a PR: `npm audit`, the tests, then the build. On `main`: the same, then publish to GitHub Pages. |
 | News leads | `.github/workflows/content-refresh.yml`, `scripts/refresh/` | Every other day, looks for new stories on GDELT and opens a draft PR with `staging/leads-*.json`. Nothing is published without review. |
@@ -98,7 +98,27 @@ Each line is a merged pull request on `main`, oldest first.
 | #26 | 2026-11-29 | reCAPTCHA badge inside the contact form | `index.html` |
 | #27 | 2026-11-29 | "I'm not a robot" checkbox, checked by the server | `index.html`, `functions/`, `firestore.rules` |
 | #28 | 2026-11-29 | MIAGE degree (FR), requirements and architecture docs | `index.html`, `docs/` |
-| this PR | — | Infrastructure diagram image | `docs/infrastructure.svg`, `docs/architecture.md` |
+| #29 | 2026-12-08 | Infrastructure diagram image | `docs/infrastructure.svg`, `docs/architecture.md` |
+| #30 | 2026-11-30 | Home intro and About page: new wording for all audiences | `index.html`, `scripts/build.mjs`, `docs/requirements.md` |
+| #31 | 2026-11-30 | New logo; "Energy" instead of "Oil" in English (merged into #30's branch, reached `main` with #32) | `index.html`, `img/` |
+| #32 | 2026-11-30 | Favicon from the mountain icon | `index.html`, `img/` |
+| #34 | 2026-12-05 | Home shows only the headline; root `favicon.ico` and `?v=2` on icon links | `index.html`, `favicon.ico`, `scripts/build.mjs` |
+| #35 | 2026-12-05 | Two Tech articles: digital criminal record, children's online safety | `index.html` |
+| #36 | 2026-12-05 | Functions: websocket-driver 0.8.3 (npm audit fix) | `functions/package-lock.json` |
+| #37 | 2026-12-05 | Tech articles verified, official sources, photo | `index.html`, `img/articles/` |
+| #38 | 2026-12-05 | Orange article: head-office photo removed | `index.html`, `img/articles/` |
+| #39 | 2026-12-08 | Official sources added to six articles (merged through #46) | `index.html` |
+| #40 | 2026-12-05 | Requirements: official websites to check first | `docs/requirements.md` |
+| #42 | 2026-12-06 | World article: AI and cryptography, the move to post-quantum | `index.html`, `img/articles/` |
+| #43 | 2026-12-06 | AI and cryptography article verified; Claude note removed from the November AI article | `index.html` |
+| #44 | 2026-12-06 | Requirements: every official site used as a source is listed | `docs/requirements.md` |
+| #45 | 2026-12-06 | French: « Énergie » instead of « Pétrole » | `index.html`, `scripts/build.mjs`, `docs/requirements.md` |
+| #46 | 2026-12-08 | AdSense "low value content": overlapping articles merged, certification guides removed, old addresses redirected (`MOVED`) | `index.html`, `scripts/build.mjs`, `docs/requirements.md` |
+| #47 | 2026-12-08 | Bauxite, gold, offshore and fuel-distribution articles expanded from official sources | `index.html` |
+| #48 | 2026-12-08 | Those four verified; 2023 Kaloum depot explosion added; SGP and SONAP clarified | `index.html` |
+| #49 | 2026-12-08 | Mining article: Siguiri, retraining gold panners | `index.html`, `img/articles/` |
+| #50 | 2026-12-08 | Siguiri article verified | `index.html` |
+| this PR | — | Change log brought up to date (#29–#50) | `docs/architecture.md` |
 
 Changes made outside the repo:
 
