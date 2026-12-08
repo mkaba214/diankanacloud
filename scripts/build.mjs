@@ -103,7 +103,7 @@ function write(urlPath, html) {
 const PAGES = {
   '/':          ['Diankana Cloud — Tech · Mines · Énergie',
                  "Guides pratiques en français et en anglais sur la tech, les mines et l'énergie en Guinée, vérifiés avant publication."],
-  '/topics/':   ['Sujets — Diankana Cloud', 'Tous les guides Diankana Cloud : technologie et certifications cloud, mines (bauxite, fer, or) et énergie en Guinée.'],
+  '/topics/':   ['Sujets — Diankana Cloud', 'Tous les guides Diankana Cloud : technologie, mines (bauxite, fer, or) et énergie en Guinée.'],
   '/world/':   ['Ce qui se passe dans le monde — Diankana Cloud', "L'actualité internationale qui compte pour la tech, l'énergie et l'économie, résumée simplement en français et en anglais, avec ses sources."],
   '/archives/': ['Archives — Diankana Cloud', "Les actualités de plus de 30 jours publiées sur Diankana Cloud, toujours consultables et toujours trouvables par la recherche « Demander à l'IA »."],
   '/ask/':      ["Demander à l'IA — Diankana Cloud", "Posez une question sur la Guinée ou sur nos guides : réponses tirées des articles de Diankana Cloud."],
@@ -131,6 +131,23 @@ for (const a of articles) {
   if (a.image && !fs.existsSync(path.join(ROOT, a.image.src))) throw new Error(`article ${a.id}: image file ${a.image.src} is missing`);
   write(urlPath, finish(dom, { title: `${a.title} — Diankana Cloud`, description: a.summary, canonical: SITE + urlPath, image: a.image }));
   urls.push({ loc: SITE + urlPath, lastmod: a.date || today });
+}
+
+// Old article addresses (merged or removed articles, MOVED in index.html): a small page that
+// sends visitors and search engines to the new address. Not listed in the sitemap.
+{
+  const dom = await render('/');
+  const moved = JSON.parse(dom.window.eval('JSON.stringify(MOVED)'));
+  dom.window.close();
+  for (const [id, to] of Object.entries(moved)) {
+    if (articles.some(a => a.id === id)) throw new Error(`MOVED: "${id}" is still a published article`);
+    const target = to.match(/^\/articles\/([a-z0-9-]+)\/$/);
+    if (target && !articles.some(a => a.id === target[1])) throw new Error(`MOVED: "${id}" points to ${to}, which is not a published article`);
+    write(`/articles/${id}/`, `<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><title>Diankana Cloud</title>`
+      + `<link rel="canonical" href="${SITE}${to}"><meta name="robots" content="noindex">`
+      + `<meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script>`
+      + `</head><body><p><a href="${to}">${SITE}${to}</a></p></body></html>\n`);
+  }
 }
 
 // 404: the home page, not indexed (GitHub Pages serves it for unknown addresses)
