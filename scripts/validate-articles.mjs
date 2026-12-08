@@ -57,6 +57,24 @@ export function validateArticles(articles, topicKeys) {
       }
     }
 
+    // Optional data table: { caption, head, rows, note? }, each { fr: ..., en: ... }; every row has one cell per heading.
+    if (a.table !== undefined) {
+      const t = a.table || {};
+      for (const l of LANGS) {
+        text(`table.caption.${l}`, t.caption && t.caption[l]);
+        if (t.note !== undefined) text(`table.note.${l}`, t.note && t.note[l]);
+        const head = t.head && t.head[l], rows = t.rows && t.rows[l];
+        if (!Array.isArray(head) || !head.length) { bad(`table.head.${l} must be a non-empty list`); continue; }
+        head.forEach((h, j) => text(`table.head.${l}[${j}]`, h));
+        if (!Array.isArray(rows) || !rows.length) { bad(`table.rows.${l} must be a non-empty list`); continue; }
+        rows.forEach((r, j) => {
+          if (!Array.isArray(r) || r.length !== head.length) return bad(`table.rows.${l}[${j}] must have ${head.length} cells`);
+          r.forEach((c, k) => text(`table.rows.${l}[${j}][${k}]`, c));
+        });
+      }
+      if (t.rows && Array.isArray(t.rows.fr) && Array.isArray(t.rows.en) && t.rows.fr.length !== t.rows.en.length) bad('table.rows.fr and table.rows.en must have the same number of rows');
+    }
+
     const checkSource = (field, src) => {
       if (!src || typeof src !== 'object') return bad(`${field} is missing`);
       text(`${field}.name`, src.name);
