@@ -31,12 +31,13 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - Ministry of Justice and Human Rights: https://justiceguinee.gov.gn
     - AGP (state news agency): https://agpguinee.com
     - ARPT (telecoms regulator): https://www.arpt.gov.gn
-    - Simandou 2040 programme: https://www.simandou2040.gn
+    - DTfA/WARDIP Guinée (World Bank-funded West Africa regional digital infrastructure programme): https://www.wardip-guinee.org.gn/en_GB
+    - Simandou 2040 programme: https://www.simandou2040.gn (and its sub-pages)
     - ITIE Guinée (extractive industries transparency): https://itie-guinee.org
   - **Companies:**
-    - CBG: https://www.cbg-guinee.com
+    - CBG: https://www.cbg-guinee.com (English: https://cbg-guinee.com/en/)
     - SMB: https://www.smb-guinee.com
-    - Nimba Mining Company: https://www.nimbamining.gn
+    - Nimba Mining Company: https://www.nimbamining.gn (English: https://nimbamining.gn/en/)
     - SONAP (Société nationale des pétroles): https://sonapguinee.com
     - GUILAB (La Guinéenne de Large Bande): https://guilab.com.gn
     - Rio Tinto Guinée (SimFer): https://riotintoguinee.com
