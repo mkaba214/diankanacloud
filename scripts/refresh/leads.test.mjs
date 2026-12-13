@@ -1,7 +1,7 @@
 // node --test scripts/refresh/leads.test.mjs  (no network)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanText, cleanTitle, safeUrl, classify, aboutGuinea, similar, gdeltDate, pickLeads, prBody } from './leads.mjs';
+import { cleanText, cleanTitle, safeUrl, classify, aboutGuinea, similar, gdeltDate, pickLeads, prBody, decodeEntities, parseFeed } from './leads.mjs';
 
 const art = (title, extra = {}) => ({
   title, url: `https://africaguinee.com/${encodeURIComponent(title.slice(0, 20))}`, domain: 'africaguinee.com',
@@ -99,4 +99,37 @@ test('prBody escapes web text and never mentions anyone', () => {
   assert.ok(body.includes('\\@someone'));
   assert.ok(body.includes('(https://x.org/a%28b%29)'));
   assert.ok(!/\| `code` \|/.test(body));
+});
+
+test('decodeEntities handles numeric and common named entities', () => {
+  assert.equal(decodeEntities('L&#8217;&Eacute;tat &amp; la &laquo;bauxite&raquo; &#x2019;'), 'L’&Eacute;tat & la «bauxite» ’');
+  assert.equal(decodeEntities('&#0; &#99999999;'), '   ', 'invalid code points become spaces');
+});
+
+test('parseFeed turns RSS items into GDELT-shaped articles', () => {
+  const xml = `<rss><channel><title>AGP GUINEE</title><link>https://agpguinee.com/</link>
+    <item><title>Boké : la SMB annonce un nouveau port &#8211; bauxite</title><link>https://agpguinee.com/boke-smb/</link>
+      <dc:creator><![CDATA[AGP]]></dc:creator><pubDate>Sun, 13 Dec 2026 07:40:22 +0000</pubDate></item>
+    <item><title><![CDATA[Simandou : <b>record</b> d'exportation]]></title><link>https://agpguinee.com/simandou/</link><pubDate>not a date</pubDate></item>
+  </channel></rss>`;
+  const items = parseFeed(xml, 'agpguinee.com');
+  assert.equal(items.length, 2);
+  assert.deepEqual(items[0], { url: 'https://agpguinee.com/boke-smb/', title: 'Boké : la SMB annonce un nouveau port – bauxite',
+    seendate: '20261213T074022Z', domain: 'agpguinee.com', language: 'French', sourcecountry: 'Guinea' });
+  assert.equal(items[1].seendate, '', 'bad date -> empty, so pickLeads drops it');
+  assert.deepEqual(parseFeed('<html>not a feed</html>', 'x.org'), []);
+  const leads = pickLeads(items, { since: '2026-12-10T00:00:00Z' });
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].topic, 'mines');
+});
+
+test('pickLeads leaves out world news from Guinean outlets and politics', () => {
+  const raw = [
+    art('Sénégal : le FMI met la pression sur le vote du budget 2027'),
+    art('Mali : nouvelle mine d or inaugurée à Kayes'),
+    art('Guinée-Mali : accord sur le corridor minier de Siguiri'),
+    art('Remaniement : un nouveau gouvernement annoncé'),
+  ];
+  const titles = pickLeads(raw, { since: '2026-11-20T00:00:00Z' }).map(l => l.title);
+  assert.deepEqual(titles, ['Guinée-Mali : accord sur le corridor minier de Siguiri']);
 });
