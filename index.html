@@ -2299,6 +2299,7 @@ let activeTopicFilter = 'all';
 function setLang(l){
   LANG = l;
   try{ localStorage.setItem('dc_lang', l); }catch(e){}
+  document.documentElement.lang = l;   // screen readers and search engines read the page in this language
   document.querySelectorAll('.i18n').forEach(el=>{
     const txt = el.getAttribute('data-'+l);
     if(txt !== null) el.textContent = txt;
