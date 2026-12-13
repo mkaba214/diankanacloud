@@ -43,7 +43,7 @@
       <text class="lab" x="148" y="311">deploys dist/</text>
 
       <rect class="box" x="40" y="560" width="200" height="56" rx="8"/>
-      <text class="t1" x="140" y="584" text-anchor="middle">GDELT news API</text>
+      <text class="t1" x="140" y="584" text-anchor="middle">RSS feeds + GDELT</text>
       <text class="t2" x="140" y="603" text-anchor="middle">candidate stories</text>
       <path class="wire" d="M40,250 H30 V588 H38" marker-end="url(#ah)"/>
       <text class="lab" x="140" y="545" text-anchor="middle">every 2 days · leads → draft PR</text>

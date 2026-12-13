@@ -1,5 +1,6 @@
 # Content refresh: every 2 days, looks for new Guinea news (mining, oil and energy, economy,
-# politics, tech) on GDELT and stages up to 4 leads for review. It never publishes anything:
+# tech; politics is left out) in the RSS feeds of AGP, the Presidency, the Ministry of Mines
+# and Guinee7, and on GDELT when it answers, and stages up to 4 leads for review. It never publishes anything:
 # the leads go to staging/ (not part of the site build) on a new branch, and a draft pull
 # request assigned to the repository owner is the notification. No run, no PR when there is
 # nothing new since the previous successful run.

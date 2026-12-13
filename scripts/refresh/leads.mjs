@@ -4,8 +4,8 @@
 
 export const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-// Subjects the site covers. "politique" has no site topic yet: those leads are staged
-// with topic null so the reviewer decides where they belong.
+// Subjects the site covers. Politics is out of the site's scope: its words are kept so
+// a political headline is recognised, and pickLeads then leaves it out.
 export const TOPICS = [
   { key: 'mines', label: 'Mines', weight: 2,
     words: ['bauxite', 'simandou', 'minier', 'miniere', 'mines', 'mine', 'mining', 'miner', 'orpaillage', 'orpailleur',
@@ -30,6 +30,10 @@ const FORWARD = ['va', 'vont', 'prevoit', 'prevu', 'projet', 'lancement', 'lance
   'etend', 'extends', 'interdiction', 'interdit', 'ban', 'bans', 'reforme', 'reform', 'mesure', 'measures', 'objectif', 'target'];
 
 const NOT_GUINEA = /bissau|equatorial|ecuatorial|papua|new guinea|nouvelle-guinee|guinee equatoriale/;
+// Guinean outlets also run world news (AGP's international pages): a headline about another
+// country is kept only if it also names Guinea or a Guinean place.
+const GUINEA_MARK = /\bguin(ee|ea|ean|eens?|eennes?)\b|conakry|simandou|kamsar|boke|siguiri|kankan|nzerekore|labe|kindia|mamou|bcrg|doumbouya/;
+const FOREIGN = /\b(senegal|mali|cote d ivoire|ivoirien|burkina|niger|nigeria|sierra leone|liberia|ghana|togo|benin|cameroun|cameroon|gabon|congo|rdc|maroc|morocco|algerie|tunisie|egypte|france|etats unis|usa|israel|gaza|iran|ukraine|russie|russia|netanyahu|trump)\b/;
 const STOP = new Set(['les', 'des', 'une', 'pour', 'dans', 'sur', 'avec', 'par', 'est', 'sont', 'qui', 'que', 'aux', 'the', 'and', 'for', 'with',
   'from', 'that', 'this', 'are', 'was', 'its', 'guinee', 'guinea', 'guinean', 'conakry']);
 
@@ -87,7 +91,8 @@ export function classify(title) {
 export const aboutGuinea = (title, guineanOutlet) => {
   const t = words(title);
   if (NOT_GUINEA.test(t)) return false;
-  return guineanOutlet || /\bguin(ee|ea|ean|eens?|eennes?)\b|conakry|simandou|kamsar|boke|siguiri|kankan|nzerekore|labe|kindia|mamou|bcrg|doumbouya/.test(t);
+  if (GUINEA_MARK.test(t)) return true;
+  return guineanOutlet && !FOREIGN.test(t);
 };
 
 const keyWords = s => new Set(words(s).split(' ').filter(w => w.length >= 3 && !STOP.has(w)));
@@ -107,7 +112,37 @@ export const gdeltDate = s => {
   return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z` : null;
 };
 
-// Raw GDELT articles -> ranked, de-duplicated leads (at most `max`, at most 2 per subject).
+// RSS feeds (official sites and Guinean outlets). Feed text is untrusted like GDELT's:
+// entities are decoded here, then cleanText/cleanTitle/safeUrl run in pickLeads as for GDELT.
+const NAMED = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', hellip: '…', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', ndash: '–', mdash: '—' };
+export function decodeEntities(s) {
+  return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === '#') {
+      const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ' ';
+    }
+    return NAMED[e.toLowerCase()] ?? m;
+  });
+}
+
+// RSS 2.0 <item>s -> the same shape as GDELT articles, so pickLeads handles both.
+export function parseFeed(xml, outlet, language = 'French') {
+  const items = String(xml || '').match(/<item[\s>][\s\S]*?<\/item>/g) || [];
+  return items.slice(0, 50).map(it => {
+    const tag = n => {
+      const m = it.match(new RegExp(`<${n}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${n}>`));
+      return m ? m[1].replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, '$1').trim() : '';
+    };
+    const d = new Date(tag('pubDate'));
+    return {
+      url: decodeEntities(tag('link')).trim(), title: decodeEntities(tag('title')),
+      seendate: isNaN(d) ? '' : d.toISOString().replace(/\.\d{3}Z$/, 'Z').replace(/[-:]/g, ''),
+      domain: outlet, language, sourcecountry: 'Guinea',
+    };
+  });
+}
+
+// Raw GDELT articles and feed items -> ranked, de-duplicated leads (at most `max`, at most 2 per subject).
 // `known` = titles and urls already on the site or already staged.
 export function pickLeads(raw, { known = { titles: [], urls: [] }, since = null, max = 4 } = {}) {
   const knownUrls = new Set(known.urls.map(safeUrl).filter(Boolean));
@@ -123,7 +158,7 @@ export function pickLeads(raw, { known = { titles: [], urls: [] }, since = null,
     const guinean = a.sourcecountry === 'Guinea';
     if (!aboutGuinea(title, guinean) || NOT_GUINEA.test(fold(outlet))) continue;
     const topic = classify(title);
-    if (!topic) continue;
+    if (!topic || topic.key === null) continue; // none of our subjects, or politics (out of scope)
     if (knownUrls.has(url) || known.titles.some(k => similar(k, title))) continue;
     const forward = FORWARD.some(w => has(words(title), w));
     candidates.push({
@@ -146,12 +181,12 @@ export function pickLeads(raw, { known = { titles: [], urls: [] }, since = null,
 }
 
 // Markdown for the review PR. Every value is escaped: it is web text.
-export function prBody(leads, { from, to, file }) {
+export function prBody(leads, { from, to, file, sources = 'GDELT' }) {
   const md = s => String(s).replace(/[\\`*_{}\[\]()#+!|<>~@]/g, c => '\\' + c);
   const rows = leads.map((l, i) =>
     `| ${i + 1} | [${md(l.title)}](${l.url.replace(/\(/g, '%28').replace(/\)/g, '%29')}) | ${md(l.outlet)} | ${l.seen.slice(0, 10)} | ${md(l.topicLabel)}${l.forwardLooking ? ' · à venir' : ''} |`);
   return [
-    `**${leads.length} news lead${leads.length > 1 ? 's' : ''} for review** — published between ${from.slice(0, 16).replace('T', ' ')} and ${to.slice(0, 16).replace('T', ' ')} UTC (source: GDELT).`,
+    `**${leads.length} news lead${leads.length > 1 ? 's' : ''} for review** — published between ${from.slice(0, 16).replace('T', ' ')} and ${to.slice(0, 16).replace('T', ' ')} UTC (sources: ${md(sources)}).`,
     '',
     '| # | Headline | Outlet | Date | Subject |',
     '|---|---|---|---|---|',

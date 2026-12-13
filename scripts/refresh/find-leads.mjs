@@ -1,4 +1,5 @@
-// Content refresh job: finds new Guinea news leads on GDELT and stages them for review.
+// Content refresh job: finds new Guinea news leads in the RSS feeds of official sites and
+// Guinean outlets (and on GDELT when it answers) and stages them for review.
 // Never publishes: it writes staging/leads-<date>.json and a PR description; the workflow
 // opens a draft pull request with them. staging/ is not part of the site build.
 //
@@ -11,7 +12,7 @@ import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
 import vm from 'node:vm';
-import { pickLeads, prBody, safeUrl } from './leads.mjs';
+import { pickLeads, prBody, safeUrl, parseFeed } from './leads.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const STAGING = path.join(ROOT, 'staging');
@@ -23,11 +24,19 @@ let since = new Date(arg('--since') || process.env.SINCE || now - 3 * DAY);
 if (isNaN(since) || since > now) since = new Date(now - 3 * DAY);
 if (now - since > 7 * DAY) since = new Date(now - 7 * DAY);
 
-// GDELT: Guinean outlets (any subject; classified locally from the headline), then
-// international English coverage. The second query is optional: GDELT often times out on it.
+// RSS feeds, read first: official sites, then a Guinean outlet. A feed lists only its
+// latest items, so busy feeds are read over a few pages (?paged=2, 3) to cover the window.
+const FEEDS = [
+  { url: 'https://agpguinee.com/feed/', outlet: 'agpguinee.com', pages: 3 },
+  { url: 'https://presidence.gov.gn/feed/', outlet: 'presidence.gov.gn', pages: 1 },
+  { url: 'https://mines.gov.gn/feed/', outlet: 'mines.gov.gn', pages: 1 },
+  { url: 'https://www.guinee7.com/feed/', outlet: 'guinee7.com', pages: 2 },
+];
+// GDELT: Guinean outlets, then international English coverage. Both optional: GitHub's
+// shared runners are often rate-limited by GDELT, and the feeds above cover the core.
 const QUERIES = [
-  { query: 'sourcecountry:guinea', required: true },
-  { query: '(Simandou OR Conakry OR Guinean) sourcelang:english', required: false },
+  { query: 'sourcecountry:guinea' },
+  { query: '(Simandou OR Conakry OR Guinean) sourcelang:english' },
 ];
 const stamp = d => d.toISOString().replace(/[-:]/g, '').slice(0, 15).replace('T', '');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -39,7 +48,7 @@ function get(url, timeoutMs = 60000) {
       let body = '';
       res.setEncoding('utf8');
       res.on('data', c => { body += c; if (body.length > 5e6) req.destroy(new Error('response too large')); });
-      res.on('end', () => resolve({ status: res.statusCode, body }));
+      res.on('end', () => resolve({ status: res.statusCode, body, location: res.headers.location }));
     });
     req.setTimeout(timeoutMs, () => req.destroy(new Error('timeout')));
     req.on('error', reject);
@@ -48,6 +57,19 @@ function get(url, timeoutMs = 60000) {
 
 // GitHub's runners share IP addresses, so GDELT's one-request-per-5-seconds limit is often
 // already used up by other people: keep retrying, further apart, for about 9 minutes.
+// One feed page. presidence.gov.gn answers 302 but still sends the feed in the body:
+// a body with items is used whatever the status; otherwise one https redirect is followed.
+async function feedPage(url) {
+  let r = await get(url, 30000);
+  if (!/<item[\s>]/.test(r.body) && r.status >= 300 && r.status < 400 && r.location) {
+    const next = new URL(r.location, url);
+    if (next.protocol !== 'https:') throw new Error('redirect to a non-https address');
+    r = await get(next.toString(), 30000);
+  }
+  if (!/<item[\s>]/.test(r.body)) throw new Error(`HTTP ${r.status}, no feed items`);
+  return r.body;
+}
+
 async function gdelt(query, attempts) {
   const u = new URL('https://api.gdeltproject.org/api/v2/doc/doc');
   Object.entries({ query, mode: 'artlist', format: 'json', maxrecords: '250', sort: 'datedesc',
@@ -85,18 +107,35 @@ function known() {
   return { titles, urls: urls.map(safeUrl).filter(Boolean) };
 }
 
-const raw = [];
+const raw = [], answered = [];
+for (const f of FEEDS) {
+  let n = 0;
+  for (let page = 1; page <= f.pages; page++) {
+    try {
+      const items = parseFeed(await feedPage(page > 1 ? `${f.url}?paged=${page}` : f.url), f.outlet);
+      raw.push(...items); n += items.length;
+      // stop paging once the page reaches back before the window
+      if (items.some(a => a.seendate && a.seendate < since.toISOString().replace(/\.\d{3}Z$/, 'Z').replace(/[-:]/g, ''))) break;
+    } catch (e) {
+      console.log(`Feed ${f.outlet} page ${page}: ${e.message} (skipped)`);
+      break;
+    }
+  }
+  console.log(`Feed ${f.outlet}: ${n} items`);
+  if (n) answered.push(f.outlet);
+}
 for (const [i, q] of QUERIES.entries()) {
-  if (i) await sleep(6000); // GDELT allows one request every 5 seconds
+  if (i || answered.length) await sleep(6000); // GDELT allows one request every 5 seconds
   try {
-    const list = await gdelt(q.query, q.required ? 8 : 2);
+    const list = await gdelt(q.query, 3);
     console.log(`GDELT "${q.query}": ${list.length} articles since ${since.toISOString()}`);
     raw.push(...list);
+    if (!answered.includes('GDELT')) answered.push('GDELT');
   } catch (e) {
-    if (q.required) { console.error(e.message); process.exit(1); }
     console.log(`${e.message} (optional, skipped)`);
   }
 }
+if (!answered.length) { console.error('No source answered: no feed and no GDELT query.'); process.exit(1); }
 
 const leads = pickLeads(raw, { known: known(), since: since.toISOString(), max: 4 });
 if (!leads.length) {
@@ -111,9 +150,9 @@ for (let n = 2; fs.existsSync(file); n++) file = path.join(STAGING, `leads-${day
 const relFile = path.relative(ROOT, file);
 fs.writeFileSync(file, JSON.stringify({
   generated: now.toISOString(), window: { from: since.toISOString(), to: now.toISOString() },
-  source: 'GDELT (api.gdeltproject.org)', status: 'staged, not reviewed', leads,
+  source: answered.join(', '), status: 'staged, not reviewed', leads,
 }, null, 2) + '\n');
-const body = prBody(leads, { from: since.toISOString(), to: now.toISOString(), file: relFile });
+const body = prBody(leads, { from: since.toISOString(), to: now.toISOString(), file: relFile, sources: answered.join(', ') });
 if (arg('--body')) fs.writeFileSync(arg('--body'), body + '\n');
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `file=${relFile}\n`);
 console.log(`Staged ${leads.length} lead(s) in ${relFile}:`);
