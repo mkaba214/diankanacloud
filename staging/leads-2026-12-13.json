@@ -1,0 +1,31 @@
+{
+  "generated": "2026-12-13T22:06:51.426Z",
+  "window": {
+    "from": "2026-12-11T23:51:16.000Z",
+    "to": "2026-12-13T22:06:51.426Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Yomou : la cueillette du café, une activité agricole au cœur de l’économie rurale",
+      "url": "https://agpguinee.com/yomou-la-cueillette-du-cafe-une-activite-agricole-au-coeur-de-leconomie-rurale/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-13T19:56:32Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": false
+    },
+    {
+      "title": "Gbèssia: le Conseil Communal reporte l’adoption du budget remanié 2026",
+      "url": "https://agpguinee.com/gbessia-le-conseil-communal-reporte-ladoption-du-budget-remanie-2026/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-12T06:47:24Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": false
+    }
+  ]
+}
