@@ -187,7 +187,7 @@
 <section id="view-article" class="view py-8 sm:py-12">
   <a id="article-back" href="/topics/" class="inline-block text-sm font-semibold text-[var(--teal-dark)] mb-5 i18n" data-fr="← Retour aux sujets" data-en="← Back to topics">← Retour aux sujets</a>
   <div class="grid md:grid-cols-4 gap-8">
-    <div class="md:col-span-3">
+    <div class="md:col-span-3 min-w-0">
       <article id="article-body"></article>
       <div id="comments-wrap" class="mt-12 border-t border-black/10 pt-8"></div>
     </div>
@@ -355,6 +355,272 @@
 <script>
 /* ---------------- DATA ---------------- */
 const ARTICLES = [
+  {
+    id: "alumina-simandou-gbx-2026",
+    added: "2026-12-13T14:00:00-05:00",
+    date: "2026-12-13",
+    verified: false,
+    archivable: true,   // news: moves to Archives 30 days after its date
+    topic: "mines",
+    topicLabel: {fr:"Mines", en:"Mining"},
+    title: {fr:"Trois raffineries d'alumine, Simandou sur le podium mondial, un indice de prix pour la bauxite : la Guinée veut valoriser ses minerais",
+            en:"Three alumina refineries, Simandou on the world podium, a bauxite price index: Guinea wants more value from its ores"},
+    summary: {fr:"Le 7 décembre 2026, le ministre des Mines a annoncé l'achèvement de trois raffineries d'alumine entre 2027 et 2029. En octobre, la Guinée est devenue le troisième exportateur mondial de minerai de fer par voie maritime, et l'État prépare un indice public du prix de la bauxite dès 2027. Les chiffres, les écarts entre sources, et ce que cela change pour l'IT.",
+              en:"On 7 December 2026, the Minister of Mines announced that three alumina refineries will be completed between 2027 and 2029. In October, Guinea became the world's third-largest seaborne iron ore exporter, and the state is preparing a public bauxite price index for as early as 2027. The figures, where sources differ, and what it means for IT."},
+    howto: {
+      fr:[
+        "Le point de départ : la Guinée a exporté 182,8 millions de tonnes de bauxite en 2025 (ministère des Mines et de la Géologie), en grande partie à l'état brut. L'alumine, tirée de la bauxite, est l'étape suivante avant l'aluminium. Le lundi 7 décembre 2026, devant les députés, le ministre des Mines, Bouna Sylla, a fait le point sur la construction de trois raffineries d'alumine : celle de SPIC doit être achevée en décembre 2027, celle de Winning Consortium à la fin de 2028 et celle de Chalco en décembre 2029 (Vision Guinée). « Comme pour la bauxite, nous devons être le leader mondial de l'alumine et de l'aluminium », a-t-il déclaré.",
+        "SPIC à Boffa : les travaux de la raffinerie de State Power Investment Corporation (SPIC) ont été lancés le 26 mars 2025 dans la préfecture de Boffa. Selon la Présidence, elle produira 1,2 million de tonnes d'alumine par an, pour un investissement d'environ un milliard de dollars, avec une centrale thermique de 250 MW, dont 100 MW raccordés au réseau national, un quai de 35 000 tonnes et 600 emplois directs. En mars 2025, la Présidence annonçait une mise en service « dès juin 2028 » ; le ministre parle désormais d'un achèvement en décembre 2027. Le 19 août 2026, le Premier ministre a reçu une délégation de SPIC pour faire le point sur l'avancement du chantier (AGP).",
+        "Winning Consortium à Dobali : les travaux de la raffinerie de Winning Consortium Alumina Guinea (WCAG) ont été lancés le 12 décembre 2025 à Dobali, dans la sous-préfecture de Kanfarandé (Boké). Selon les chiffres présentés ce jour-là au nom des actionnaires et publiés par la Présidence, le site couvre 109 hectares, l'investissement est d'environ 1,2 milliard de dollars et la capacité de 1,2 million de tonnes d'alumine par an, avec une centrale électrique dédiée de plus de 300 MW et jusqu'à 10 000 emplois directs et indirects.",
+        "Chalco à Lisso Démougala : les accords ont été signés le 21 mai 2026 et la première pierre posée le 13 juin 2026 à Lisso Démougala, à un peu plus de 40 km de Boffa. Selon la Présidence, la raffinerie produira 1,2 million de tonnes d'alumine par an, pour environ un milliard de dollars, avec environ 1 000 emplois directs et 1 200 indirects, 500 bourses d'études sur 20 ans et une école d'ingénieurs à Boffa. Africaguinee et Financial Afrik donnent un coût total de 1,68 milliard de dollars, dont plus d'un milliard pour les installations de raffinage. Djiba Diakité, président du Comité stratégique de Simandou, a prévenu : « La Guinée sera exigeante sur les délais, sur le contenu local, sur l'emploi et la formation des Guinéens. » Une quatrième raffinerie, celle de Nimba Mining Company, est à l'étude pour 2031 (voir notre article sur la convention de Nimba Mining Company).",
+        "Simandou, le fer : les premiers navires de minerai de fer de Simandou ont été reçus lors d'une cérémonie le 11 novembre 2025 (programme Simandou 2040) ; Rio Tinto date la première expédition de décembre 2025. Le minerai descend par environ 600 km de voie ferrée jusqu'au port de Morébaya, dans la préfecture de Forécariah (Rio Tinto). Selon des données du gouvernement guinéen citées par The Northern Miner, les exportations ont atteint 8,9 millions de tonnes au troisième trimestre 2026, 48 % de plus qu'au trimestre précédent.",
+        "Le podium : selon Shanghai Metals Market (SMM), la Guinée a exporté plus de 5 millions de tonnes de minerai de fer en octobre 2026, environ 3 % des exportations mondiales du mois, et a dépassé l'Afrique du Sud pour devenir le troisième exportateur mondial. Il s'agit d'un classement mensuel. Comme les navires partent de loin, la Guinée a représenté 6 % de la demande mondiale en tonnes-milles ce mois-là. Depuis le début de 2026, ses exportations dépassent 22 millions de tonnes, et presque tout part vers la Chine ; en novembre, les deux premières cargaisons pour l'Europe sont parties vers Dunkerque et Gijón (Kpler).",
+        "Les prévisions : selon S&P Global Platts, cité par BTG Pactual, Simandou expédierait environ 32 millions de tonnes en 2026, environ 65 millions en 2027, 83 millions en 2028 et près de 120 millions vers 2030. Kpler prévoit 31,5 millions de tonnes en 2026 et 72,6 millions en 2027. La Compagnie du TransGuinéen (CTG), qui exploite le chemin de fer et le port, veut pouvoir exporter 120 millions de tonnes par an d'ici la fin de 2027 (The Northern Miner). Ce sont des prévisions, pas des résultats.",
+        "L'indice de la bauxite : le 13 novembre 2026, en marge du Simandou Mining Summit à Conakry, Bouna Sylla a annoncé que la Guinée pourrait lancer dès 2027 un indice public du prix de sa bauxite, le Guinea Bauxite Index (GBX), pour éviter des ventes à des prix inférieurs à ceux du marché (Agence Ecofin). Aucune méthode, aucune date précise et aucun gestionnaire n'ont été publiés. Depuis 2022, l'administration fiscale utilise déjà un indice de CM Group pour vérifier les prix déclarés à l'export ; Fastmarkets publie un prix hebdomadaire FOB Guinée depuis décembre 2025, et Platts depuis janvier 2026. Selon les douanes chinoises, la Guinée a fourni près de 80 % des importations de bauxite de la Chine sur les neuf premiers mois de 2026.",
+        "Glencore : en septembre 2026, après l'accord de préfinancement de plus de 300 millions de dollars entre Glencore et Nimba Mining Company, Bouna Sylla a déclaré à Reuters que la Guinée développerait le partenariat avec Glencore au-delà de la bauxite, notamment dans le raffinage d'alumine et l'énergie. Glencore n'a pas fait d'autre commentaire, et nous n'avons trouvé aucun accord annoncé depuis."
+      ],
+      en:[
+        "The starting point: Guinea exported 182.8 million tonnes of bauxite in 2025 (Ministry of Mines and Geology), mostly unprocessed. Alumina, made from bauxite, is the next step before aluminium. On Monday 7 December 2026, before lawmakers, the Minister of Mines, Bouna Sylla, gave an update on the construction of three alumina refineries: SPIC's is due to be completed in December 2027, Winning Consortium's at the end of 2028 and Chalco's in December 2029 (Vision Guinée). \"As with bauxite, we must be the world leader in alumina and aluminium,\" he said.",
+        "SPIC at Boffa: work on the State Power Investment Corporation (SPIC) refinery started on 26 March 2025 in Boffa prefecture. According to the Presidency, it will produce 1.2 million tonnes of alumina a year, for an investment of about one billion dollars, with a 250 MW thermal power plant, 100 MW of which will feed the national grid, a 35,000-tonne quay and 600 direct jobs. In March 2025 the Presidency announced start-up \"from June 2028\"; the minister now speaks of completion in December 2027. On 19 August 2026, the Prime Minister received a SPIC delegation to review progress on the site (AGP).",
+        "Winning Consortium at Dobali: work on the Winning Consortium Alumina Guinea (WCAG) refinery started on 12 December 2025 at Dobali, in Kanfarandé sub-prefecture (Boké). According to the figures presented that day on behalf of the shareholders and published by the Presidency, the site covers 109 hectares, the investment is about 1.2 billion dollars and capacity is 1.2 million tonnes of alumina a year, with a dedicated power plant of more than 300 MW and up to 10,000 direct and indirect jobs.",
+        "Chalco at Lisso Démougala: the agreements were signed on 21 May 2026 and the foundation stone was laid on 13 June 2026 at Lisso Démougala, a little over 40 km from Boffa. According to the Presidency, the refinery will produce 1.2 million tonnes of alumina a year, for about one billion dollars, with about 1,000 direct and 1,200 indirect jobs, 500 scholarships over 20 years and an engineering school in Boffa. Africaguinee and Financial Afrik give a total cost of 1.68 billion dollars, more than one billion of it for the refining plant. Djiba Diakité, chair of the Simandou Strategic Committee, warned that Guinea \"will be demanding on deadlines, local content, jobs and the training of Guineans\". A fourth refinery, Nimba Mining Company's, is being studied for 2031 (see our article on the Nimba Mining Company agreement).",
+        "Simandou, the iron: the first ships for Simandou iron ore were received at a ceremony on 11 November 2025 (Simandou 2040 programme); Rio Tinto dates the first shipment to December 2025. The ore travels about 600 km by rail to the port of Morébaya, in Forécariah prefecture (Rio Tinto). According to Guinean government data cited by The Northern Miner, exports reached 8.9 million tonnes in the third quarter of 2026, 48% more than in the previous quarter.",
+        "The podium: according to Shanghai Metals Market (SMM), Guinea exported more than 5 million tonnes of iron ore in October 2026, about 3% of the world's exports that month, overtaking South Africa to become the world's third-largest exporter. This is a monthly ranking. Because the ships sail long distances, Guinea accounted for 6% of world tonne-mile demand that month. Since the start of 2026 its exports have passed 22 million tonnes, and almost all of it goes to China; in November, the first two cargoes for Europe left for Dunkirk and Gijón (Kpler).",
+        "The forecasts: according to S&P Global Platts, as cited by BTG Pactual, Simandou would ship about 32 million tonnes in 2026, about 65 million in 2027, 83 million in 2028 and nearly 120 million around 2030. Kpler forecasts 31.5 million tonnes in 2026 and 72.6 million in 2027. Compagnie du TransGuinéen (CTG), which runs the railway and the port, aims to be able to export 120 million tonnes a year by the end of 2027 (The Northern Miner). These are forecasts, not results.",
+        "The bauxite index: on 13 November 2026, on the sidelines of the Simandou Mining Summit in Conakry, Bouna Sylla announced that Guinea could launch a public price index for its bauxite, the Guinea Bauxite Index (GBX), as early as 2027, to prevent sales at prices below market levels (Ecofin Agency). No method, firm date or administrator has been published. Since 2022 the tax administration has used a CM Group index to check declared export prices; Fastmarkets has published a weekly FOB Guinea price since December 2025, and Platts since January 2026. According to Chinese customs, Guinea supplied nearly 80% of China's bauxite imports in the first nine months of 2026.",
+        "Glencore: in September 2026, after the prefinancing agreement of more than 300 million dollars between Glencore and Nimba Mining Company, Bouna Sylla told Reuters that Guinea would develop the partnership with Glencore \"beyond bauxite\", including alumina refining and energy. Glencore declined to comment further, and we have found no agreement announced since."
+      ]
+    },
+    table: {
+      caption: {fr:"Les raffineries d'alumine annoncées : ce que disent les sources",
+                en:"The alumina refineries announced: what the sources say"},
+      head: {fr:["Raffinerie", "Lieu", "Capacité", "Coût annoncé", "Début des travaux", "Achèvement annoncé"],
+             en:["Refinery", "Location", "Capacity", "Announced cost", "Work started", "Announced completion"]},
+      rows: {
+        fr:[
+          ["SPIC", "Préfecture de Boffa", "1,2 Mt d'alumine par an", "Environ 1 milliard $", "26 mars 2025", "Décembre 2027 (ministre, décembre 2026) ; mise en service « dès juin 2028 » (Présidence, mars 2025)"],
+          ["Winning Consortium Alumina Guinea (WCAG)", "Dobali, Kanfarandé (Boké)", "1,2 Mt d'alumine par an", "Environ 1,2 milliard $", "12 décembre 2025", "Fin 2028 (ministre)"],
+          ["Chalco", "Lisso Démougala (Boffa)", "1,2 Mt d'alumine par an", "Environ 1 milliard $ (Présidence) ; 1,68 milliard $ au total (Africaguinee, Financial Afrik)", "13 juin 2026", "Décembre 2029 (ministre)"],
+          ["Nimba Mining Company", "Non précisé", "1,2 Mt d'alumine par an", "Non précisé", "Études en cours", "Mise en service visée en 2031 (NMC)"]
+        ],
+        en:[
+          ["SPIC", "Boffa prefecture", "1.2 Mt of alumina a year", "About $1 billion", "26 March 2025", "December 2027 (minister, December 2026); start-up \"from June 2028\" (Presidency, March 2025)"],
+          ["Winning Consortium Alumina Guinea (WCAG)", "Dobali, Kanfarandé (Boké)", "1.2 Mt of alumina a year", "About $1.2 billion", "12 December 2025", "End of 2028 (minister)"],
+          ["Chalco", "Lisso Démougala (Boffa)", "1.2 Mt of alumina a year", "About $1 billion (Presidency); $1.68 billion in total (Africaguinee, Financial Afrik)", "13 June 2026", "December 2029 (minister)"],
+          ["Nimba Mining Company", "Not given", "1.2 Mt of alumina a year", "Not given", "Studies under way", "Start-up targeted for 2031 (NMC)"]
+        ]
+      },
+      note: {fr:"Lieux, capacités, coûts et dates de lancement : Présidence de la République et AGP. Dates d'achèvement : déclaration du ministre des Mines du 7 décembre 2026 (Vision Guinée). Quand deux sources diffèrent, les deux sont indiquées.",
+             en:"Locations, capacities, costs and start dates: Presidency and AGP. Completion dates: statement by the Minister of Mines on 7 December 2026 (Vision Guinée). Where two sources differ, both are shown."}
+    },
+    takeaways: {
+      fr:[
+        "Les chantiers des raffineries : la première, celle de SPIC, doit être achevée en décembre 2027 ; le respect de cette date sera le premier test.",
+        "Les chiffres réels de Simandou en 2027, à comparer aux prévisions de 65 à 72,6 millions de tonnes.",
+        "La méthode et la date de lancement de l'indice GBX, et l'issue des discussions avec Glencore sur l'alumine et l'énergie."
+      ],
+      en:[
+        "The refinery sites: the first, SPIC's, is due to be completed in December 2027; meeting that date will be the first test.",
+        "Simandou's actual figures in 2027, to compare with forecasts of 65 to 72.6 million tonnes.",
+        "The method and launch date of the GBX index, and the outcome of the talks with Glencore on alumina and energy."
+      ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : un indice de prix repose sur des données de transactions collectées, corrigées (qualité du minerai, fret) et publiées à date fixe ; c'est un travail de données autant que de marché.",
+          "Compétence 1, la construction d'un indice : avec Python (pandas), créez un indice fictif à partir de prix de transactions simulés, corrigez-les selon la teneur en alumine et le coût du fret, puis publiez une valeur hebdomadaire.",
+          "Compétence 2, le suivi des navires : apprenez à lire des données AIS (positions des navires) et à compter les départs depuis un port ; c'est ainsi que Kpler et d'autres estiment les exportations.",
+          "Compétence 3, la visualisation : tracez sur un même graphique les prévisions de Platts et de Kpler pour Simandou, puis ajoutez les chiffres réels à mesure qu'ils sont publiés."
+        ],
+        en:[
+          "The difficulty: a price index relies on transaction data that is collected, adjusted (ore quality, freight) and published on a fixed schedule; it is a data job as much as a market one.",
+          "Skill 1, building an index: with Python (pandas), create a mock index from simulated transaction prices, adjust them for alumina content and freight cost, then publish a weekly value.",
+          "Skill 2, ship tracking: learn to read AIS data (ship positions) and count departures from a port; this is how Kpler and others estimate exports.",
+          "Skill 3, visualisation: plot Platts' and Kpler's forecasts for Simandou on one chart, then add the actual figures as they are published."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : trois raffineries, chacune avec sa propre centrale électrique, vont produire des données d'exploitation, de sécurité et d'environnement ; l'État a dit qu'il serait exigeant sur les délais et le contenu local, ce qui suppose des rapports comparables.",
+          "Format proposé : un même modèle de rapport mensuel pour chaque raffinerie (avancement du chantier, emplois guinéens, formation, énergie produite, incidents), transmis sous forme de fichier structuré plutôt que de document libre.",
+          "Objectif mesurable : en un trimestre, les trois chantiers transmettent leur rapport dans le même format, et un tableau de bord les compare automatiquement."
+        ],
+        en:[
+          "The gap to close: three refineries, each with its own power plant, will generate operating, safety and environmental data; the state has said it will be demanding on deadlines and local content, which requires comparable reports.",
+          "Proposed format: the same monthly report template for each refinery (site progress, Guinean jobs, training, power generated, incidents), sent as a structured file rather than a free-form document.",
+          "Measurable goal: within a quarter, all three sites send their report in the same format, and a dashboard compares them automatically."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : réseaux et systèmes industriels pour les raffineries et leurs centrales, cybersécurité de ces installations, plateformes de données de marché pour l'indice GBX, et outils de suivi logistique pour le fer et la bauxite.",
+          "Les clients probables : SPIC, WCAG, Chalco et Nimba Mining Company, la Compagnie du TransGuinéen, le ministère des Mines et l'administration fiscale.",
+          "Une offre à proposer : une maquette de plateforme de collecte et de publication de prix pour l'indice GBX, avec la traçabilité de chaque transaction utilisée."
+        ],
+        en:[
+          "The services in demand: industrial networks and systems for the refineries and their power plants, cybersecurity for these sites, market data platforms for the GBX index, and logistics tracking tools for iron ore and bauxite.",
+          "Likely buyers: SPIC, WCAG, Chalco and Nimba Mining Company, Compagnie du TransGuinéen, the Ministry of Mines and the tax administration.",
+          "An offer to make: a prototype platform to collect and publish prices for the GBX index, with an audit trail for each transaction used."
+        ]
+      }
+    },
+    image: {src:"/img/articles/alumina-simandou-2026.jpg", width:1200, height:620, alt:{fr:"L'usine d'alumine de Fria (2021)", en:"The Fria alumina plant (2021)"},
+            credit:"Aboubacarkhoraa", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", page:"https://commons.wikimedia.org/wiki/File:Usine_d%27alumine_de_Fria.jpg"},
+    source: {name:"Présidence de la République — démarrage des travaux de la raffinerie d'alumine de Chalco à Boffa, la troisième raffinerie lancée (14 juin 2026)", url:"https://presidence.gov.gn/programme-simandou-2040-demarrage-effectif-des-travaux-de-construction-de-la-raffinerie-dalumine-de-chalco-a-boffa-la-troisieme-raffinerie-dalumine-lancee-en-sous-limpuls/"},
+    moreSources: [
+      {name:"Vision Guinée — Bouna Sylla : « nous devons être le leader mondial de l'alumine et de l'aluminium » (9 décembre 2026)", url:"https://www.visionguinee.info/bouna-sylla-ministre-des-mines-comme-pour-la-bauxite-nous-devons-etre-le-leader-mondial-de-lalumine-et-de-laluminium/"},
+      {name:"Ministère des Mines et de la Géologie — ratification de la convention minière de NMC (5 décembre 2026)", url:"https://mines.gov.gn/ratification-de-la-convention-miniere-de-nmc-le-ministre-defend-ses-enjeux-economiques-et-industriels-devant-les-deputes/"},
+      {name:"Présidence de la République — démarrage des travaux de la raffinerie d'alumine de SPIC (26 mars 2025)", url:"https://presidence.gov.gn/raffinerie-dalumine-le-president-du-comite-strategique-de-laccord-cadre-sino-guineen-djiba-diakite-preside-le-demarrage-effectif-des-travaux-de-construction-de-la-raffinerie-d/"},
+      {name:"Présidence de la République — lancement de la raffinerie d'alumine de Winning Consortium Alumina Guinea (13 décembre 2025)", url:"https://presidence.gov.gn/simandou-2040-le-president-du-comite-strategique-de-simandou-djiba-diakite-preside-le-lancement-historique-de-la-raffinerie-dalumine-de-winning-consortium-alumina-guinea-wcag-symbole-de/"},
+      {name:"AGP — raffinerie d'alumine de Boffa : le Premier ministre reçoit une délégation de SPIC (19 août 2026)", url:"https://agpguinee.com/conakry-raffinerie-dalumine-de-boffa-le-pm-recoit-une-delegation-de-la-state-power-investment-corporation/"},
+      {name:"Africaguinee — vers la construction d'une nouvelle raffinerie (22 mai 2026)", url:"https://www.africaguinee.com/guinee-vers-la-construction-dune-une-nouvelle-raffinerie/"},
+      {name:"Financial Afrik — l'État guinéen et Chalco Guinea Company signent l'accord de la raffinerie de Boffa (23 mai 2026)", url:"https://www.financialafrik.com/2026/05/23/programme-simandou-2040-letat-guineen-et-chalco-guinea-company-signent-laccord-de-construction-dune-raffinerie-dalumine-a-boffa/"},
+      {name:"Programme Simandou 2040 — étapes clés", url:"https://www.simandou2040.gn/etapes-cles"},
+      {name:"Rio Tinto — Simandou", url:"https://www.riotinto.com/en/operations/projects/simandou"},
+      {name:"SMM (Shanghai Metals Market) — Guinea overtakes South Africa as world's third-largest iron ore exporter (20 novembre 2026)", url:"https://news.metal.com/newscontent/MUTVAXYBNS3EJUB6RIJEIOP3WN7FO5DJ6HKSZWI-guinea-overtakes-south-africa-as-worlds-third-largest-iron-ore-exporter-with-over-5-mt-shipped-in-october"},
+      {name:"Kpler — Simandou iron ore heads to Europe for the first time (27 novembre 2026)", url:"https://www.kpler.com/blog/simandou-iron-ore-heads-to-europe-for-the-first-time"},
+      {name:"The Northern Miner — Simandou targets full iron ore export capacity in 2027 (11 novembre 2026)", url:"https://www.northernminer.com/news/simandou-targets-full-iron-ore-export-capacity-in-2027/1003897679/"},
+      {name:"Wisevoter — iron ore price as Simandou ramps up (prévisions Platts et BTG Pactual, 9 décembre 2026)", url:"https://wisevoter.com/world/2026/12/09/iron-ore-price-simandou-mine-ramp-up"},
+      {name:"Agence Ecofin — Guinea plans its own bauxite price index as soon as 2027 (15 novembre 2026)", url:"https://www.ecofinagency.com/news/1511-60820-guinea-plans-its-own-bauxite-price-index-as-soon-as-2027"},
+      {name:"Streamline — Guinea plans bauxite price index as early as 2027 (16 novembre 2026, d'après Bloomberg)", url:"https://streamlinefeed.co.ke/news/guinea-plans-bauxite-price-index-as-early-as-2027"},
+      {name:"Reuters via Kitco — Guinea discussing alumina, energy investments with Glencore (14 septembre 2026)", url:"https://www.kitco.com/news/off-the-wire/2026-09-14/guinea-discussing-alumina-energy-investments-glencore-after-bauxite"}
+    ]
+  },
+  {
+    id: "nimba-convention-2026",
+    added: "2026-12-13T13:00:00-05:00",
+    date: "2026-12-13",
+    verified: false,
+    archivable: true,   // news: moves to Archives 30 days after its date
+    topic: "mines",
+    topicLabel: {fr:"Mines", en:"Mining"},
+    title: {fr:"Nimba Mining Company : les députés ratifient la convention de la bauxite de Tinguilinta",
+            en:"Nimba Mining Company: lawmakers ratify the Tinguilinta bauxite agreement"},
+    summary: {fr:"Le 7 décembre 2026, l'Assemblée nationale a adopté le projet de loi autorisant la ratification de la convention minière entre l'État et Nimba Mining Company, la société publique qui exploite la bauxite de Tinguilinta depuis le retrait de la concession de GAC. Ce que prévoit la convention, les chiffres de la société, les réserves des députés, et ce que cela change pour l'IT.",
+              en:"On 7 December 2026, the National Assembly passed the bill authorising ratification of the mining agreement between the state and Nimba Mining Company, the state-owned company that has mined Tinguilinta bauxite since GAC's concession was withdrawn. What the agreement provides, the company's figures, lawmakers' reservations, and what it means for IT."},
+    howto: {
+      fr:[
+        "Le vote : le lundi 7 décembre 2026, en séance plénière au Palais du Peuple à Conakry, les députés ont adopté le projet de loi autorisant la ratification de la convention minière de base entre la République de Guinée et Nimba Mining Company SA (NMC), pour l'exploitation des gisements de bauxite de Tinguilinta, dans la préfecture de Boké (AGP). Le rapporteur de la commission Mines et Industries, Moussa Sakoba Keïta, a présenté un avis favorable, assorti de recommandations. Les sources consultées ne donnent pas le décompte des voix.",
+        "La convention : signée le 3 août 2026 à la Présidence de la République et approuvée par décret, elle fixe les droits et obligations de l'État et de la société pour toute la durée de l'exploitation, y compris sur les plans fiscal, douanier, environnemental et social (NMC). Elle couvre toute la chaîne, de l'extraction à Tinguilinta à la commercialisation, en passant par le transport ferroviaire et les opérations portuaires à Kamsar. Selon Guinee7, elle est conclue pour 25 ans renouvelables et compte 8 chapitres, 40 articles et 8 annexes.",
+        "La société : NMC a été créée en août 2025 par décret présidentiel, après le retrait par l'État de la concession de Guinea Alumina Corporation (GAC). Elle appartient entièrement à l'État guinéen, par l'intermédiaire d'une société mère. Selon le rapport de la commission, relayé par Guinee7, elle a repris les actifs industriels de GAC, évalués à 1,4 milliard de dollars, pour 350 millions de dollars, sans dette directe ni garantie souveraine. Ses opérations ont été lancées officiellement le 4 novembre 2025 (Présidence), et son premier navire de 200 000 tonnes est parti le 5 novembre 2025 (NMC).",
+        "La production : selon NMC, 9,2 millions de tonnes de bauxite ont été produites au 7 décembre 2026, et la société vise 14 millions de tonnes en 2027. En août 2026, elle annonçait 10 millions de tonnes pour 2026 et une capacité nominale de 12 millions de tonnes par an à partir de 2027 : l'objectif pour 2027 a donc été relevé. Le rapport de la commission parle de 9 millions de tonnes à fin novembre 2026.",
+        "De la mine au navire : la concession couvre 690 km² entre Sangarédi et Boké, et la mine tourne 24 heures sur 24, toute l'année. Chaque train compte trois locomotives et jusqu'à 150 wagons de 86 tonnes, soit près de 12 900 tonnes, et met environ trois heures pour rejoindre la côte, sur une voie ferrée partagée. NMC donne environ 86 km entre la mine et son port sur sa page Opérations, et 92 km dans son communiqué d'août 2026. À Kamsar, le parc de stockage contient 1,3 million de tonnes ; des barges de 10 000 tonnes chargent la bauxite au bout d'une jetée de 1,5 km et la transfèrent, à 40 km au large, sur des navires Capesize d'environ 180 000 tonnes, remplis en quatre jours et demi environ.",
+        "Glencore : le 7 septembre 2026 à Paris, après un appel d'offres international, NMC a signé avec Glencore un accord de préfinancement de plus de 300 millions de dollars, pour commercialiser 10 à 12 millions de tonnes de bauxite par an pendant cinq ans (NMC). Selon l'AGP, ce préfinancement s'élève à 351,75 millions de dollars et a servi à régler le différend avec GAC et Emirates Global Aluminium (EGA).",
+        "La raffinerie : NMC prépare une raffinerie d'alumine d'une capacité de 1,2 million de tonnes par an ; les études sont en cours et la mise en service est visée en 2031 (NMC). Les documents de NMC consultés n'en donnent pas le coût. Parmi ses recommandations, la commission demande un calendrier contraignant pour sa construction (AGP).",
+        "Les réserves des députés : selon l'AGP, le rapport de la commission s'interroge sur le préfinancement, les garanties accordées au prêteur, les exonérations fiscales et la gestion des revenus miniers. Selon Guinee7, il demande que les avantages accordés à la société soient « proportionnés, temporaires, mesurables », et note que la contribution aux communautés locales passe de 1,5 à 3 millions de dollars. La commission recommande plus de transparence, un contrôle parlementaire renforcé et la protection des communautés touchées. Le directeur général de NMC, Patrice L'Huillier, a reconnu l'importance de rendre compte régulièrement des résultats de la société à l'Assemblée nationale (NMC)."
+      ],
+      en:[
+        "The vote: on Monday 7 December 2026, in a plenary session at the Palais du Peuple in Conakry, lawmakers passed the bill authorising ratification of the basic mining agreement between the Republic of Guinea and Nimba Mining Company SA (NMC), for mining the Tinguilinta bauxite deposits in Boké prefecture (AGP). The rapporteur of the Mines and Industries committee, Moussa Sakoba Keïta, gave a favourable opinion, with recommendations. The sources consulted do not give the vote count.",
+        "The agreement: signed on 3 August 2026 at the Presidency and approved by decree, it sets out the rights and obligations of the state and the company for the whole life of the operation, including tax, customs, environmental and social matters (NMC). It covers the whole chain, from mining at Tinguilinta to marketing, including rail transport and port operations at Kamsar. According to Guinee7, it runs for 25 years, renewable, and has 8 chapters, 40 articles and 8 annexes.",
+        "The company: NMC was created in August 2025 by presidential decree, after the state withdrew the concession of Guinea Alumina Corporation (GAC). It is wholly owned by the Guinean state, through a parent company. According to the committee report, as carried by Guinee7, it took over GAC's industrial assets, valued at 1.4 billion dollars, for 350 million dollars, with no direct debt and no sovereign guarantee. Its operations were officially launched on 4 November 2025 (Presidency), and its first 200,000-tonne ship sailed on 5 November 2025 (NMC).",
+        "Output: according to NMC, 9.2 million tonnes of bauxite had been produced by 7 December 2026, and the company is aiming for 14 million tonnes in 2027. In August 2026 it announced 10 million tonnes for 2026 and a nominal capacity of 12 million tonnes a year from 2027, so the 2027 target has been raised. The committee report gives 9 million tonnes at the end of November 2026.",
+        "From mine to ship: the concession covers 690 km² between Sangarédi and Boké, and the mine runs around the clock, all year. Each train has three locomotives and up to 150 wagons of 86 tonnes, nearly 12,900 tonnes in all, and takes about three hours to reach the coast on a shared railway. NMC gives about 86 km between the mine and its port on its Operations page, and 92 km in its August 2026 release. At Kamsar, the stockyard holds 1.3 million tonnes; 10,000-tonne barges load the bauxite at the end of a 1.5 km jetty and transfer it, 40 km offshore, to Capesize ships of about 180,000 tonnes, each filled in about four and a half days.",
+        "Glencore: on 7 September 2026 in Paris, after an international tender, NMC signed a prefinancing agreement of more than 300 million dollars with Glencore, to market 10 to 12 million tonnes of bauxite a year for five years (NMC). According to AGP, the prefinancing amounts to 351.75 million dollars and was used to settle the dispute with GAC and Emirates Global Aluminium (EGA).",
+        "The refinery: NMC is planning an alumina refinery with a capacity of 1.2 million tonnes a year; studies are under way and it aims to start operating in 2031 (NMC). The NMC documents consulted do not give its cost. Among its recommendations, the committee asks for a binding timetable for building it (AGP).",
+        "Lawmakers' reservations: according to AGP, the committee report raises questions about the prefinancing, the guarantees given to the lender, the tax exemptions and the management of mining revenue. According to Guinee7, it asks for the company's advantages to be \"proportionate, temporary, measurable\", and notes that the contribution to local communities rises from 1.5 to 3 million dollars. The committee recommends more transparency, stronger parliamentary oversight and protection for affected communities. NMC's chief executive, Patrice L'Huillier, acknowledged the importance of reporting the company's results regularly to the National Assembly (NMC)."
+      ]
+    },
+    table: {
+      caption: {fr:"Nimba Mining Company en chiffres : ce que disent les sources",
+                en:"Nimba Mining Company in figures: what the sources say"},
+      head: {fr:["Indicateur", "Chiffre", "Source"],
+             en:["Indicator", "Figure", "Source"]},
+      rows: {
+        fr:[
+          ["Création", "Août 2025, par décret présidentiel ; 100 % État", "NMC (4 août 2025) ; Présidence (5 août 2025)"],
+          ["Convention", "Signée le 3 août 2026 ; 25 ans renouvelables ; ratification votée le 7 décembre 2026", "NMC ; Guinee7 ; AGP"],
+          ["Concession", "690 km² entre Sangarédi et Boké", "NMC, page Opérations"],
+          ["Ressources", "Près de 400 millions de tonnes dans la zone à développer d'ici 2040 ; 476 millions de tonnes de réserves selon l'AGP", "NMC ; AGP"],
+          ["Production", "Plus de 1 million de tonnes expédiées fin 2025 ; 9 millions de tonnes fin novembre 2026 ; 9,2 millions de tonnes au 7 décembre 2026", "NMC (août 2026) ; commission (Guinee7) ; NMC (décembre 2026)"],
+          ["Objectif 2027", "12 millions de tonnes par an (annonce d'août 2026), puis 14 millions de tonnes (annonce de décembre 2026)", "NMC"],
+          ["Mine-port", "Environ 86 km ; 92 km dans le communiqué d'août 2026", "NMC, page Opérations ; NMC (août 2026)"],
+          ["Préfinancement Glencore", "Plus de 300 millions de dollars ; 351,75 millions selon l'AGP", "NMC (septembre 2026) ; AGP"],
+          ["Effectifs", "420 employés (août 2026) ; plus de 2 000 travailleurs, sous-traitants compris (décembre 2026) ; 98 % de Guinéens", "NMC"],
+          ["Raffinerie d'alumine", "1,2 million de tonnes par an, mise en service visée en 2031 ; coût non précisé", "NMC (décembre 2026)"]
+        ],
+        en:[
+          ["Creation", "August 2025, by presidential decree; 100% state-owned", "NMC (4 August 2025); Presidency (5 August 2025)"],
+          ["Agreement", "Signed on 3 August 2026; 25 years, renewable; ratification passed on 7 December 2026", "NMC; Guinee7; AGP"],
+          ["Concession", "690 km² between Sangarédi and Boké", "NMC, Operations page"],
+          ["Resources", "Nearly 400 million tonnes in the area to be developed by 2040; 476 million tonnes of reserves according to AGP", "NMC; AGP"],
+          ["Output", "More than 1 million tonnes shipped by the end of 2025; 9 million tonnes at the end of November 2026; 9.2 million tonnes at 7 December 2026", "NMC (August 2026); committee (Guinee7); NMC (December 2026)"],
+          ["2027 target", "12 million tonnes a year (August 2026 announcement), then 14 million tonnes (December 2026 announcement)", "NMC"],
+          ["Mine to port", "About 86 km; 92 km in the August 2026 release", "NMC, Operations page; NMC (August 2026)"],
+          ["Glencore prefinancing", "More than 300 million dollars; 351.75 million according to AGP", "NMC (September 2026); AGP"],
+          ["Workforce", "420 employees (August 2026); more than 2,000 workers including contractors (December 2026); 98% Guinean", "NMC"],
+          ["Alumina refinery", "1.2 million tonnes a year, start-up targeted for 2031; cost not given", "NMC (December 2026)"]
+        ]
+      },
+      note: {fr:"Chiffres tels que publiés par chaque source ; quand deux sources diffèrent, les deux sont indiquées.",
+             en:"Figures as published by each source; where two sources differ, both are shown."}
+    },
+    takeaways: {
+      fr:[
+        "La promulgation de la loi de ratification et la publication du texte de la convention, que nous n'avons pas trouvé en ligne.",
+        "Les résultats 2027 : la société atteindra-t-elle les 14 millions de tonnes annoncés, et rendra-t-elle compte à l'Assemblée comme son directeur général s'y est engagé ?",
+        "Le calendrier de la raffinerie d'alumine visée pour 2031 (voir notre article sur la bauxite en Guinée et celui sur l'accord Guinée-Chine)."
+      ],
+      en:[
+        "The promulgation of the ratification law and the publication of the agreement's text, which we could not find online.",
+        "The 2027 results: will the company reach the 14 million tonnes announced, and will it report to the Assembly as its chief executive has pledged?",
+        "The timetable for the alumina refinery targeted for 2031 (see our article on bauxite in Guinea and the one on the Guinea–China agreement)."
+      ]
+    },
+    audiences: {
+      students: {
+        fr:[
+          "La difficulté : une mine, une voie ferrée, un port et des navires forment une seule chaîne ; un retard à un endroit se répercute partout, et les chiffres publiés ne concordent pas toujours (86 ou 92 km, 12 ou 14 millions de tonnes).",
+          "Compétence 1, la simulation : avec Python (SimPy), modélisez la chaîne de NMC à partir des chiffres publiés (trains de 12 900 tonnes, trajet de trois heures, barges de 10 000 tonnes, Capesize de 180 000 tonnes) et calculez combien de trains par jour il faut pour 14 millions de tonnes par an.",
+          "Compétence 2, l'analyse de données : construisez un tableau des chiffres de production publiés par NMC depuis 2025, avec la date et la source de chacun, et tracez une courbe avec un tableur ou pandas.",
+          "Compétence 3, la cartographie : avec QGIS et OpenStreetMap, tracez la voie ferrée Sangarédi-Kamsar et mesurez-la vous-même."
+        ],
+        en:[
+          "The difficulty: a mine, a railway, a port and ships form a single chain; a delay in one place is felt everywhere, and the published figures do not always match (86 or 92 km, 12 or 14 million tonnes).",
+          "Skill 1, simulation: with Python (SimPy), model NMC's chain from the published figures (12,900-tonne trains, three-hour trips, 10,000-tonne barges, 180,000-tonne Capesize ships) and work out how many trains a day are needed for 14 million tonnes a year.",
+          "Skill 2, data analysis: build a table of the output figures NMC has published since 2025, with the date and source of each, and plot a curve with a spreadsheet or pandas.",
+          "Skill 3, mapping: with QGIS and OpenStreetMap, trace the Sangarédi-Kamsar railway and measure it yourself."
+        ]
+      },
+      teams: {
+        fr:[
+          "Le manque à combler : la société s'est engagée à rendre compte régulièrement à l'Assemblée, et la commission demande plus de transparence ; sans indicateurs définis à l'avance, chaque rapport sera difficile à comparer au précédent.",
+          "Format proposé : un tableau de bord trimestriel avec un petit nombre d'indicateurs fixes (tonnes produites, tonnes expédiées, emplois, sommes versées aux communautés, avancement de la raffinerie), chacun relié à sa source dans les systèmes de la société.",
+          "Objectif mesurable : en deux trimestres, chaque indicateur est produit automatiquement à partir des données d'exploitation, sans ressaisie manuelle."
+        ],
+        en:[
+          "The gap to close: the company has pledged to report regularly to the Assembly, and the committee is asking for more transparency; without indicators defined in advance, each report will be hard to compare with the last.",
+          "Proposed format: a quarterly dashboard with a small set of fixed indicators (tonnes produced, tonnes shipped, jobs, payments to communities, refinery progress), each linked to its source in the company's systems.",
+          "Measurable goal: within two quarters, every indicator is produced automatically from operating data, with no manual re-entry."
+        ]
+      },
+      firms: {
+        fr:[
+          "Les services demandés : planification et suivi des trains et des barges, gestion des stocks au port, maintenance des équipements, cybersécurité des automates industriels, et outils de reporting et d'audit interne.",
+          "Les clients probables : Nimba Mining Company, ses sous-traitants de la mine et du port, les autres sociétés de bauxite de la région de Boké et les services de l'État chargés des mines.",
+          "Une offre à proposer : un pilote de suivi en temps réel des tonnages de la mine au navire, sur trois mois, avec un tableau de bord pour la direction."
+        ],
+        en:[
+          "The services in demand: planning and tracking of trains and barges, stock management at the port, equipment maintenance, cybersecurity for industrial controllers, and reporting and internal audit tools.",
+          "Likely buyers: Nimba Mining Company, its mine and port contractors, the other bauxite companies in the Boké region and the state's mining services.",
+          "An offer to make: a three-month pilot tracking tonnages in real time from mine to ship, with a dashboard for management."
+        ]
+      }
+    },
+    image: {src:"/img/articles/nimba-convention-2026.jpg", width:1200, height:900, alt:{fr:"Un train de bauxite, alors exploité par GAC, part de Kamsar vers Sangarédi (2020)", en:"A bauxite train, then run by GAC, leaves Kamsar for Sangarédi (2020)"},
+            credit:"Aboubacarkhoraa", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", page:"https://commons.wikimedia.org/wiki/File:Traint_de_GAC_a_Kamsar.jpg"},
+    source: {name:"Nimba Mining Company — Guinea Ratifies Nimba Mining Company's Mining Agreement (9 décembre 2026)", url:"https://nimbamining.gn/en/news/ratification-de-la-convention-miniere-de-nimba-mining-company-la-guinee-reaffirm/"},
+    moreSources: [
+      {name:"AGP — la convention de Nimba Mining Company pour l'exploitation du gisement de Tinguilinta adoptée par les députés (8 décembre 2026)", url:"https://agpguinee.com/guinee-mines-la-convention-de-nimba-mining-company-pour-lexploitation-du-gisement-de-tinguilinta-adoptee-par-les-deputes/"},
+      {name:"AGP — l'Assemblée nationale examine deux conventions majeures dans les mines et l'énergie (7 décembre 2026)", url:"https://agpguinee.com/guinee-lassemblee-nationale-examine-deux-conventions-majeures-dans-les-mines-et-lenergie/"},
+      {name:"Nimba Mining Company — Nimba Mining Company secures its mining convention and celebrates its first year of operations (6 août 2026)", url:"https://nimbamining.gn/en/news/nimba-mining-company-secures-its-mining-convention-and-celebrates-its-fi/"},
+      {name:"Nimba Mining Company — partenariat stratégique avec Glencore (17 septembre 2026)", url:"https://nimbamining.gn/en/news/nimba-mining-company-et-glencore-concluent-un-partenariat-strategique-pour-la-co/"},
+      {name:"Nimba Mining Company — Opérations (mine, chemin de fer, port)", url:"https://nimbamining.gn/en/operations/"},
+      {name:"Présidence de la République — démarrage effectif des opérations de Nimba Mining Company (5 novembre 2025)", url:"https://presidence.gov.gn/programme-simandou-2040-la-guinee-franchit-un-cap-historique-avec-le-demarrage-effectif-des-operations-de-nimba-mining-company-s-a-une-societe-guineenne-a-100/"},
+      {name:"Guinee7 — les députés autorisent la ratification de la convention minière entre l'État et Nimba Mining Company (8 décembre 2026)", url:"https://www.guinee7.com/2026/12/08/guinee-les-deputes-autorisent-la-ratification-de-la-convention-miniere-entre-letat-et-nimba-mining-company/"},
+      {name:"Financial Afrik — ratification de la convention minière de base de Nimba Mining Company (9 décembre 2026)", url:"https://www.financialafrik.com/2026/12/09/guinee-ratification-de-la-convention-miniere-de-base-de-nimba-mining-company-nmc-sa/"}
+    ]
+  },
   {
     id: "china-framework-review-2026",
     added: "2026-12-08T13:00:00-05:00",
