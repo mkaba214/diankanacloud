@@ -25,7 +25,7 @@ flowchart LR
     CRON["content-refresh.yml<br/>every 2 days, 06:30 UTC"]
   end
 
-  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 25 pages + 404"]
+  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 28 pages + 404"]
   CRON --> REFRESH -->|"draft PR: staging/leads-*.json"| Repo
   DNS["Cloudflare<br/>DNS + email routing"] --> GHP
 
@@ -52,7 +52,7 @@ Solid arrows are requests at run time. Dotted arrows are third-party scripts in 
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`. |
+| Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. An article can carry an optional data table (`table`). Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`, which also sets `<html lang>`. |
 | Build | `scripts/build.mjs` | Renders every route with jsdom into `dist/`, with its own title, description, canonical link and og:image, plus sitemap and robots.txt. Writes a redirect page for each old article address in `MOVED` (merged or removed articles). Builds the Tailwind CSS and copies `img/`, `ads.txt` and `favicon.ico`. |
 | Article checks | `scripts/validate-articles.mjs` | Fails the build on a missing or invalid field: text, sources, audiences, image licence and size. |
 | Deploy | `.github/workflows/pages.yml` | On a PR: `npm audit`, the tests, then the build. On `main`: the same, then publish to GitHub Pages. |
@@ -118,7 +118,14 @@ Each line is a merged pull request on `main`, oldest first.
 | #48 | 2026-12-08 | Those four verified; 2023 Kaloum depot explosion added; SGP and SONAP clarified | `index.html` |
 | #49 | 2026-12-08 | Mining article: Siguiri, retraining gold panners | `index.html`, `img/articles/` |
 | #50 | 2026-12-08 | Siguiri article verified | `index.html` |
-| this PR | — | Change log brought up to date (#29–#50) | `docs/architecture.md` |
+| #51 | 2026-12-08 | Change log brought up to date (#29–#50) | `docs/architecture.md` |
+| #52 | 2026-12-08 | Mining article: review of the Guinea–China $20bn framework agreement, with the first article data table; About page highlights SGP; new official sites | `index.html`, `scripts/validate-articles.mjs`, `img/articles/`, `docs/requirements.md` |
+| #53 | 2026-12-08 | Guinea–China article verified | `index.html` |
+| #54 | 2026-12-13 | Mining articles: Nimba Mining convention; alumina refineries, Simandou and bauxite index. Wide tables scroll inside their box on mobile (`min-w-0`) | `index.html`, `img/articles/`, `docs/requirements.md` |
+| #55 | 2026-12-13 | Those two articles verified | `index.html` |
+| #56 | 2026-12-13 | `<html lang>` follows the FR/EN switch | `index.html` |
+| #57 | 2026-12-13 | Content refresh: official RSS feeds first (AGP, Presidency, Ministry of Mines, Guinee7), GDELT optional; world news and politics left out | `scripts/refresh/`, `content-refresh.yml`, docs |
+| this PR | — | Change log brought up to date (#51–#57); page count 28 | `docs/architecture.md`, `docs/infrastructure.svg` |
 
 Changes made outside the repo:
 
