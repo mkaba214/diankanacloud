@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-16T02:34:13.554Z",
+  "window": {
+    "from": "2026-12-13T22:06:41.000Z",
+    "to": "2026-12-16T02:34:13.554Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Carburant présumé frelaté en Guinée : Alphonse Charles Wright annonce l’ouverture d’une enquête",
+      "url": "https://www.guinee7.com/2026/12/14/carburant-presume-frelate-en-guinee-alphonse-charles-wright-annonce-louverture-dune-enquete/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-14T23:20:18Z",
+      "topic": "petrole",
+      "topicLabel": "Pétrole / énergie",
+      "forwardLooking": true
+    },
+    {
+      "title": "Guinée/Assemblée nationale : deux accords de financement adoptés et le budget 2027 examiné en plénière",
+      "url": "https://agpguinee.com/guinee-assemblee-nationale-deux-accords-de-financement-adoptes-et-le-budget-2027-examine-en-pleniere/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-14T11:33:54Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "Forécariah : le service du contenu local du Ministère des Mines à l’écoute des communautés impactées par les activités minières",
+      "url": "https://agpguinee.com/forecariah-le-service-du-contenu-local-du-ministere-des-mines-a-lecoute-des-communautes-impactees-par-les-activites-minieres/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-15T17:36:38Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": false
+    },
+    {
+      "title": "Guinée : une vingtaine de personnes en situation de handicap formées à l’art oratoire par Orange Digital Center",
+      "url": "https://www.guinee7.com/2026/12/16/guinee-une-vingtaine-de-personnes-en-situation-de-handicap-formees-a-lart-oratoire-par-orange-digital-center/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-16T00:38:11Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": false
+    }
+  ]
+}
