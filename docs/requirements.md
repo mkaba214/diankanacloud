@@ -28,6 +28,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - Ministry of Economy and Finance: https://www.mef.gov.gn
     - Government portal: https://gouvernement.gov.gn
     - Ministry of Mines and Geology: https://mines.gov.gn
+    - Ministry of Energy: https://www.energie.gov.gn
     - Ministry of Justice and Human Rights: https://justiceguinee.gov.gn
     - AGP (state news agency): https://agpguinee.com
     - ARPT (telecoms regulator): https://www.arpt.gov.gn
