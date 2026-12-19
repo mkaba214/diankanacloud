@@ -1,0 +1,31 @@
+{
+  "generated": "2026-12-19T12:40:16.654Z",
+  "window": {
+    "from": "2026-12-17T13:39:48.000Z",
+    "to": "2026-12-19T12:40:16.654Z"
+  },
+  "source": "agpguinee.com, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Forécariah/Maferinyah : Un atelier lancé pour valider la plateforme numérique de demande de passeport",
+      "url": "https://agpguinee.com/forecariah-maferinyah-un-atelier-lance-pour-valider-la-plateforme-numerique-de-demande-de-passeport/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-18T12:55:47Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": true
+    },
+    {
+      "title": "Quiz MégaWin 3 : Orange Guinée récompense ses nouveaux gagnants du mois de novembre",
+      "url": "https://www.guinee7.com/2026/12/18/quiz-megawin-3-orange-guinee-recompense-ses-nouveaux-gagnants-du-mois-de-novembre/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-18T10:27:48Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": true
+    }
+  ]
+}
