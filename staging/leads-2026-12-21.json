@@ -1,0 +1,31 @@
+{
+  "generated": "2026-12-21T15:59:15.110Z",
+  "window": {
+    "from": "2026-12-19T12:39:53.000Z",
+    "to": "2026-12-21T15:59:15.110Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Mamou : douze (12) personnes inculpées pour orpaillage illégal à Ouré-Kaba",
+      "url": "https://agpguinee.com/mamou-douze-12-personnes-inculpees-pour-orpaillage-illegal-a-oure-kaba/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-21T13:40:19Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": false
+    },
+    {
+      "title": "Guinée/Sécurité : cérémonie de clôture de l’atelier de validation de la plateforme numérique des passeports biométriques",
+      "url": "https://agpguinee.com/guinee-securite-latelier-de-validation-de-la-plateforme-numerique-des-passeports-biometriques-cloture-a-maferinyah/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-20T12:48:03Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": false
+    }
+  ]
+}
