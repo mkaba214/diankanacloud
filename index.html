@@ -359,7 +359,7 @@ const ARTICLES = [
     id: "mining-revenue-laws-2026",
     added: "2026-12-20T18:00:00-05:00",
     date: "2026-12-20",
-    verified: false,
+    verified: true,
     archivable: true,   // news: moves to Archives 30 days after its date
     topic: "mines",
     topicLabel: {fr:"Mines", en:"Mining"},
@@ -392,30 +392,30 @@ const ARTICLES = [
     table: {
       caption: {fr:"Les chiffres des deux lois et de Simandou",
                 en:"The figures behind the two laws and Simandou"},
-      head: {fr:["Indicateur", "Chiffre", "Source"],
-             en:["Indicator", "Figure", "Source"]},
+      head: {fr:["Indicateur", "Chiffre"],
+             en:["Indicator", "Figure"]},
       rows: {
         fr:[
-          ["Layidi : dates", "Adoptée le 25 novembre 2026 ; promulguée le 9 décembre 2026", "Programme Simandou 2040"],
-          ["Layidi : capital initial", "1 milliard de dollars, en cinq ans au plus", "Programme Simandou 2040 ; VisionGuinee"],
-          ["Layidi : ressources", "30 % des recettes de l'État tirées de Simandou ; 5 % des recettes des nouveaux projets extractifs", "Programme Simandou 2040 ; Financial Afrik"],
-          ["Layidi : gouvernance", "100 % État ; 9 administrateurs dont 7 indépendants ; durée 99 ans renouvelables", "Programme Simandou 2040"],
-          ["NMC : promulgation", "Décret lu le 19 décembre 2026 ; ratification votée le 7 décembre", "Guineenews ; Guinéelive ; AGP"],
-          ["NMC : fiscalité", "Régime dérogatoire de 5 ans, forfait de 5 millions de dollars par an", "Eco Business"],
-          ["Simandou : expéditions 2026", "28 à 31 millions de tonnes (prévisions initiales : 16 à 19 millions)", "Reuters, cité par Finimize et Ecofin"],
-          ["Simandou : prévisions 2027", "78 Mt (Kpler) ; 60 à 65 Mt (Wood Mackenzie) ; 64,9 Mt (S&P Global)", "Ecofin"],
-          ["Simandou : pleine capacité", "120 Mt par an, début 2029 selon CRU (au lieu de 2030)", "Finimize"]
+          ["Layidi : dates", "Adoptée le 25 novembre 2026 ; promulguée le 9 décembre 2026"],
+          ["Layidi : capital initial", "1 milliard de dollars, en cinq ans au plus"],
+          ["Layidi : ressources", "30 % des recettes de l'État tirées de Simandou ; 5 % des recettes des nouveaux projets extractifs"],
+          ["Layidi : gouvernance", "100 % État ; 9 administrateurs dont 7 indépendants ; durée 99 ans renouvelables"],
+          ["NMC : promulgation", "Décret lu le 19 décembre 2026 ; ratification votée le 7 décembre"],
+          ["NMC : fiscalité", "Régime dérogatoire de 5 ans, forfait de 5 millions de dollars par an"],
+          ["Simandou : expéditions 2026", "28 à 31 millions de tonnes (prévisions initiales : 16 à 19 millions)"],
+          ["Simandou : prévisions 2027", "78 Mt (Kpler) ; 60 à 65 Mt (Wood Mackenzie) ; 64,9 Mt (S&P Global)"],
+          ["Simandou : pleine capacité", "120 Mt par an, début 2029 selon CRU (au lieu de 2030)"]
         ],
         en:[
-          ["Layidi: dates", "Passed on 25 November 2026; signed into law on 9 December 2026", "Simandou 2040 programme"],
-          ["Layidi: initial capital", "1 billion dollars, within five years at most", "Simandou 2040 programme; VisionGuinee"],
-          ["Layidi: funding", "30% of state revenue from Simandou; 5% of revenue from new extractive projects", "Simandou 2040 programme; Financial Afrik"],
-          ["Layidi: governance", "100% state-owned; 9 board members, 7 of them independent; 99 years, renewable", "Simandou 2040 programme"],
-          ["NMC: signed into law", "Decree read on 19 December 2026; ratification passed on 7 December", "Guineenews; Guinéelive; AGP"],
-          ["NMC: tax", "5-year special regime, flat 5 million dollars a year", "Eco Business"],
-          ["Simandou: 2026 shipments", "28 to 31 million tonnes (initial forecasts: 16 to 19 million)", "Reuters, cited by Finimize and Ecofin"],
-          ["Simandou: 2027 forecasts", "78 Mt (Kpler); 60 to 65 Mt (Wood Mackenzie); 64.9 Mt (S&P Global)", "Ecofin"],
-          ["Simandou: full capacity", "120 Mt a year, early 2029 according to CRU (instead of 2030)", "Finimize"]
+          ["Layidi: dates", "Passed on 25 November 2026; signed into law on 9 December 2026"],
+          ["Layidi: initial capital", "1 billion dollars, within five years at most"],
+          ["Layidi: funding", "30% of state revenue from Simandou; 5% of revenue from new extractive projects"],
+          ["Layidi: governance", "100% state-owned; 9 board members, 7 of them independent; 99 years, renewable"],
+          ["NMC: signed into law", "Decree read on 19 December 2026; ratification passed on 7 December"],
+          ["NMC: tax", "5-year special regime, flat 5 million dollars a year"],
+          ["Simandou: 2026 shipments", "28 to 31 million tonnes (initial forecasts: 16 to 19 million)"],
+          ["Simandou: 2027 forecasts", "78 Mt (Kpler); 60 to 65 Mt (Wood Mackenzie); 64.9 Mt (S&P Global)"],
+          ["Simandou: full capacity", "120 Mt a year, early 2029 according to CRU (instead of 2030)"]
         ]
       },
       note: {fr:"Chiffres tels que publiés par chaque source. La page officielle du fonds affiche « 11 milliard $ » en titre et « 1 milliard de dollars » dans le texte ; les autres sources donnent 1 milliard. Mt = millions de tonnes.",
@@ -525,26 +525,26 @@ const ARTICLES = [
     table: {
       caption: {fr:"ARPT Cyber Challenge 2026 : les chiffres et le palmarès",
                 en:"ARPT Cyber Challenge 2026: figures and results"},
-      head: {fr:["Élément", "Détail", "Source"],
-             en:["Item", "Detail", "Source"]},
+      head: {fr:["Élément", "Détail"],
+             en:["Item", "Detail"]},
       rows: {
         fr:[
-          ["Calendrier", "Inscriptions dès le 18 novembre ; qualifications du 30 novembre au 9 décembre ; finale les 16 et 17 décembre 2026", "Guinee7"],
-          ["Participation", "364 inscrits, 204 équipes ; 55 % de 21 à 25 ans ; 11 % de femmes", "Guinee7 ; ARPT (Guineenews)"],
-          ["Format", "Capture The Flag (CTF) ; 10 équipes en finale", "Guinee7"],
-          ["1er prix", "0x224 : 100 millions de GNF, deux ordinateurs, un trophée", "Guinee7, Guineenews"],
-          ["2e à 5e", "Nakama_Zero (80 M), thanatoss.SH (60 M), Sherlock (40 M), Sudo224 (20 M) ; deux ordinateurs et un trophée chacune", "Guinee7"],
-          ["Prix spécial féminin", "Daloba Sidya Makanera (0x224) selon Guineenews ; « Miss Dm » et « Rana », 30 M GNF, selon Guinee7", "Guineenews ; Guinee7"],
-          ["Prix spécial régional", "Captain Hook et 0x90 : 30 millions de GNF", "Guinee7"]
+          ["Calendrier", "Inscriptions dès le 18 novembre ; qualifications du 30 novembre au 9 décembre ; finale les 16 et 17 décembre 2026"],
+          ["Participation", "364 inscrits, 204 équipes ; 55 % de 21 à 25 ans ; 11 % de femmes"],
+          ["Format", "Capture The Flag (CTF) ; 10 équipes en finale"],
+          ["1er prix", "0x224 : 100 millions de GNF, deux ordinateurs, un trophée"],
+          ["2e à 5e", "Nakama_Zero (80 M), thanatoss.SH (60 M), Sherlock (40 M), Sudo224 (20 M) ; deux ordinateurs et un trophée chacune"],
+          ["Prix spécial féminin", "Daloba Sidya Makanera (0x224) selon Guineenews ; « Miss Dm » et « Rana », 30 M GNF, selon Guinee7"],
+          ["Prix spécial régional", "Captain Hook et 0x90 : 30 millions de GNF"]
         ],
         en:[
-          ["Timetable", "Registration from 18 November; qualifiers 30 November to 9 December; final on 16 and 17 December 2026", "Guinee7"],
-          ["Participation", "364 registrants, 204 teams; 55% aged 21 to 25; 11% women", "Guinee7; ARPT (Guineenews)"],
-          ["Format", "Capture The Flag (CTF); 10 teams in the final", "Guinee7"],
-          ["1st prize", "0x224: 100 million GNF, two computers, a trophy", "Guinee7, Guineenews"],
-          ["2nd to 5th", "Nakama_Zero (80M), thanatoss.SH (60M), Sherlock (40M), Sudo224 (20M); two computers and a trophy each", "Guinee7"],
-          ["Special women's prize", "Daloba Sidya Makanera (0x224) according to Guineenews; \"Miss Dm\" and \"Rana\", 30M GNF, according to Guinee7", "Guineenews; Guinee7"],
-          ["Special regional prize", "Captain Hook and 0x90: 30 million GNF", "Guinee7"]
+          ["Timetable", "Registration from 18 November; qualifiers 30 November to 9 December; final on 16 and 17 December 2026"],
+          ["Participation", "364 registrants, 204 teams; 55% aged 21 to 25; 11% women"],
+          ["Format", "Capture The Flag (CTF); 10 teams in the final"],
+          ["1st prize", "0x224: 100 million GNF, two computers, a trophy"],
+          ["2nd to 5th", "Nakama_Zero (80M), thanatoss.SH (60M), Sherlock (40M), Sudo224 (20M); two computers and a trophy each"],
+          ["Special women's prize", "Daloba Sidya Makanera (0x224) according to Guineenews; \"Miss Dm\" and \"Rana\", 30M GNF, according to Guinee7"],
+          ["Special regional prize", "Captain Hook and 0x90: 30 million GNF"]
         ]
       },
       note: {fr:"Chiffres tels que publiés par chaque source ; quand deux sources diffèrent, les deux sont indiquées. Montants en francs guinéens (M = millions).",
@@ -646,30 +646,30 @@ const ARTICLES = [
     table: {
       caption: {fr:"L'électricité en Guinée : les chiffres donnés au lancement de l'AME",
                 en:"Electricity in Guinea: the figures given at the AME launch"},
-      head: {fr:["Indicateur", "Chiffre", "Source"],
-             en:["Indicator", "Figure", "Source"]},
+      head: {fr:["Indicateur", "Chiffre"],
+             en:["Indicator", "Figure"]},
       rows: {
         fr:[
-          ["Coût du kWh pour EDG", "2 300 GNF ; environ 15 cents de dollar", "Premier ministre (Guinee360)"],
-          ["Prix de vente aux consommateurs", "800 GNF le kWh", "Premier ministre (Guinee360, Guineenews)"],
-          ["Part du coût couverte", "Environ 35 %", "Notre calcul (800 ÷ 2 300)"],
-          ["Subvention de l'État", "300 à 400 millions de dollars par an", "Premier ministre (Guineenews, Guinee360)"],
-          ["Subvention prévue en 2027", "Plus de 5 000 milliards de GNF", "Projet de loi de finances 2027 (Guinee360)"],
-          ["Pertes techniques", "Près de 45 %", "Premier ministre (Guineenews)"],
-          ["Ampoules à incandescence", "50 MW perdus", "Premier ministre (Afrikinfomedias)"],
-          ["Tarif visé pour l'industrie", "5 à 6 cents de dollar le kWh", "Premier ministre (Guinee360)"],
-          ["Création de l'AME", "Décret du 15 août 2026 ; tutelles Énergie et Finances", "AGP"]
+          ["Coût du kWh pour EDG", "2 300 GNF ; environ 15 cents de dollar"],
+          ["Prix de vente aux consommateurs", "800 GNF le kWh"],
+          ["Part du coût couverte", "Environ 35 % (notre calcul : 800 ÷ 2 300)"],
+          ["Subvention de l'État", "300 à 400 millions de dollars par an"],
+          ["Subvention prévue en 2027", "Plus de 5 000 milliards de GNF"],
+          ["Pertes techniques", "Près de 45 %"],
+          ["Ampoules à incandescence", "50 MW perdus"],
+          ["Tarif visé pour l'industrie", "5 à 6 cents de dollar le kWh"],
+          ["Création de l'AME", "Décret du 15 août 2026 ; tutelles Énergie et Finances"]
         ],
         en:[
-          ["Cost of a kWh to EDG", "2,300 GNF; about 15 US cents", "Prime Minister (Guinee360)"],
-          ["Price to consumers", "800 GNF per kWh", "Prime Minister (Guinee360, Guineenews)"],
-          ["Share of cost covered", "About 35%", "Our calculation (800 ÷ 2,300)"],
-          ["State subsidy", "300 to 400 million dollars a year", "Prime Minister (Guineenews, Guinee360)"],
-          ["Subsidy planned for 2027", "More than 5,000 billion GNF", "Draft 2027 finance bill (Guinee360)"],
-          ["Technical losses", "Close to 45%", "Prime Minister (Guineenews)"],
-          ["Incandescent bulbs", "50 MW wasted", "Prime Minister (Afrikinfomedias)"],
-          ["Target price for industry", "5 to 6 US cents per kWh", "Prime Minister (Guinee360)"],
-          ["AME created", "Decree of 15 August 2026; under the Energy and Finance ministries", "AGP"]
+          ["Cost of a kWh to EDG", "2,300 GNF; about 15 US cents"],
+          ["Price to consumers", "800 GNF per kWh"],
+          ["Share of cost covered", "About 35% (our calculation: 800 ÷ 2,300)"],
+          ["State subsidy", "300 to 400 million dollars a year"],
+          ["Subsidy planned for 2027", "More than 5,000 billion GNF"],
+          ["Technical losses", "Close to 45%"],
+          ["Incandescent bulbs", "50 MW wasted"],
+          ["Target price for industry", "5 to 6 US cents per kWh"],
+          ["AME created", "Decree of 15 August 2026; under the Energy and Finance ministries"]
         ]
       },
       note: {fr:"Chiffres tels que donnés par chaque source ; le décret de création n'a pas été trouvé en ligne, son contenu est rapporté par l'AGP.",
@@ -908,32 +908,32 @@ const ARTICLES = [
     table: {
       caption: {fr:"Nimba Mining Company en chiffres : ce que disent les sources",
                 en:"Nimba Mining Company in figures: what the sources say"},
-      head: {fr:["Indicateur", "Chiffre", "Source"],
-             en:["Indicator", "Figure", "Source"]},
+      head: {fr:["Indicateur", "Chiffre"],
+             en:["Indicator", "Figure"]},
       rows: {
         fr:[
-          ["Création", "Août 2025, par décret présidentiel ; 100 % État", "NMC (4 août 2025) ; Présidence (5 août 2025)"],
-          ["Convention", "Signée le 3 août 2026 ; 25 ans renouvelables ; ratification votée le 7 décembre 2026", "NMC ; Guinee7 ; AGP"],
-          ["Concession", "690 km² entre Sangarédi et Boké", "NMC, page Opérations"],
-          ["Ressources", "Près de 400 millions de tonnes dans la zone à développer d'ici 2040 ; 476 millions de tonnes de réserves selon l'AGP", "NMC ; AGP"],
-          ["Production", "Plus de 1 million de tonnes expédiées fin 2025 ; 9 millions de tonnes fin novembre 2026 ; 9,2 millions de tonnes au 7 décembre 2026", "NMC (août 2026) ; commission (Guinee7) ; NMC (décembre 2026)"],
-          ["Objectif 2027", "12 millions de tonnes par an (annonce d'août 2026), puis 14 millions de tonnes (annonce de décembre 2026)", "NMC"],
-          ["Mine-port", "Environ 86 km ; 92 km dans le communiqué d'août 2026", "NMC, page Opérations ; NMC (août 2026)"],
-          ["Préfinancement Glencore", "Plus de 300 millions de dollars ; 351,75 millions selon l'AGP", "NMC (septembre 2026) ; AGP"],
-          ["Effectifs", "420 employés (août 2026) ; plus de 2 000 travailleurs, sous-traitants compris (décembre 2026) ; 98 % de Guinéens", "NMC"],
-          ["Raffinerie d'alumine", "1,2 million de tonnes par an, mise en service visée en 2031 ; coût non précisé", "NMC (décembre 2026)"]
+          ["Création", "Août 2025, par décret présidentiel ; 100 % État"],
+          ["Convention", "Signée le 3 août 2026 ; 25 ans renouvelables ; ratification votée le 7 décembre 2026"],
+          ["Concession", "690 km² entre Sangarédi et Boké"],
+          ["Ressources", "Près de 400 millions de tonnes dans la zone à développer d'ici 2040 ; 476 millions de tonnes de réserves selon l'AGP"],
+          ["Production", "Plus de 1 million de tonnes expédiées fin 2025 ; 9 millions de tonnes fin novembre 2026 ; 9,2 millions de tonnes au 7 décembre 2026"],
+          ["Objectif 2027", "12 millions de tonnes par an (annonce d'août 2026), puis 14 millions de tonnes (annonce de décembre 2026)"],
+          ["Mine-port", "Environ 86 km ; 92 km dans le communiqué d'août 2026"],
+          ["Préfinancement Glencore", "Plus de 300 millions de dollars ; 351,75 millions selon l'AGP"],
+          ["Effectifs", "420 employés (août 2026) ; plus de 2 000 travailleurs, sous-traitants compris (décembre 2026) ; 98 % de Guinéens"],
+          ["Raffinerie d'alumine", "1,2 million de tonnes par an, mise en service visée en 2031 ; coût non précisé"]
         ],
         en:[
-          ["Creation", "August 2025, by presidential decree; 100% state-owned", "NMC (4 August 2025); Presidency (5 August 2025)"],
-          ["Agreement", "Signed on 3 August 2026; 25 years, renewable; ratification passed on 7 December 2026", "NMC; Guinee7; AGP"],
-          ["Concession", "690 km² between Sangarédi and Boké", "NMC, Operations page"],
-          ["Resources", "Nearly 400 million tonnes in the area to be developed by 2040; 476 million tonnes of reserves according to AGP", "NMC; AGP"],
-          ["Output", "More than 1 million tonnes shipped by the end of 2025; 9 million tonnes at the end of November 2026; 9.2 million tonnes at 7 December 2026", "NMC (August 2026); committee (Guinee7); NMC (December 2026)"],
-          ["2027 target", "12 million tonnes a year (August 2026 announcement), then 14 million tonnes (December 2026 announcement)", "NMC"],
-          ["Mine to port", "About 86 km; 92 km in the August 2026 release", "NMC, Operations page; NMC (August 2026)"],
-          ["Glencore prefinancing", "More than 300 million dollars; 351.75 million according to AGP", "NMC (September 2026); AGP"],
-          ["Workforce", "420 employees (August 2026); more than 2,000 workers including contractors (December 2026); 98% Guinean", "NMC"],
-          ["Alumina refinery", "1.2 million tonnes a year, start-up targeted for 2031; cost not given", "NMC (December 2026)"]
+          ["Creation", "August 2025, by presidential decree; 100% state-owned"],
+          ["Agreement", "Signed on 3 August 2026; 25 years, renewable; ratification passed on 7 December 2026"],
+          ["Concession", "690 km² between Sangarédi and Boké"],
+          ["Resources", "Nearly 400 million tonnes in the area to be developed by 2040; 476 million tonnes of reserves according to AGP"],
+          ["Output", "More than 1 million tonnes shipped by the end of 2025; 9 million tonnes at the end of November 2026; 9.2 million tonnes at 7 December 2026"],
+          ["2027 target", "12 million tonnes a year (August 2026 announcement), then 14 million tonnes (December 2026 announcement)"],
+          ["Mine to port", "About 86 km; 92 km in the August 2026 release"],
+          ["Glencore prefinancing", "More than 300 million dollars; 351.75 million according to AGP"],
+          ["Workforce", "420 employees (August 2026); more than 2,000 workers including contractors (December 2026); 98% Guinean"],
+          ["Alumina refinery", "1.2 million tonnes a year, start-up targeted for 2031; cost not given"]
         ]
       },
       note: {fr:"Chiffres tels que publiés par chaque source ; quand deux sources diffèrent, les deux sont indiquées.",
