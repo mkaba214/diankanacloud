@@ -25,7 +25,7 @@ flowchart LR
     CRON["content-refresh.yml<br/>every 2 days, 06:30 UTC"]
   end
 
-  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 28 pages + 404"]
+  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 31 pages + 404"]
   CRON --> REFRESH -->|"draft PR: staging/leads-*.json"| Repo
   DNS["Cloudflare<br/>DNS + email routing"] --> GHP
 
@@ -52,7 +52,7 @@ Solid arrows are requests at run time. Dotted arrows are third-party scripts in 
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. An article can carry an optional data table (`table`). Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`, which also sets `<html lang>`. |
+| Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. An article can carry an optional data table (`table`), with no Source column: sources are listed at the bottom of the article. Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`, which also sets `<html lang>`. |
 | Build | `scripts/build.mjs` | Renders every route with jsdom into `dist/`, with its own title, description, canonical link and og:image, plus sitemap and robots.txt. Writes a redirect page for each old article address in `MOVED` (merged or removed articles). Builds the Tailwind CSS and copies `img/`, `ads.txt` and `favicon.ico`. |
 | Article checks | `scripts/validate-articles.mjs` | Fails the build on a missing or invalid field: text, sources, audiences, image licence and size. |
 | Deploy | `.github/workflows/pages.yml` | On a PR: `npm audit`, the tests, then the build. On `main`: the same, then publish to GitHub Pages. |
@@ -125,7 +125,15 @@ Each line is a merged pull request on `main`, oldest first.
 | #55 | 2026-12-13 | Those two articles verified | `index.html` |
 | #56 | 2026-12-13 | `<html lang>` follows the FR/EN switch | `index.html` |
 | #57 | 2026-12-13 | Content refresh: official RSS feeds first (AGP, Presidency, Ministry of Mines, Guinee7), GDELT optional; world news and politics left out | `scripts/refresh/`, `content-refresh.yml`, docs |
-| this PR | — | Change log brought up to date (#51–#57); page count 28 | `docs/architecture.md`, `docs/infrastructure.svg` |
+| #58 | 2026-12-13 | Change log brought up to date (#51–#57); page count 28 | `docs/architecture.md`, `docs/infrastructure.svg` |
+| #60, #61 | 2026-12-18 | News leads of 16 and 17 December kept in `staging/` (not published) | `staging/` |
+| #62 | 2026-12-18 | Energy article: Energy Efficiency Agency (AME) launched; EDG's 2,300 vs 800 GNF per kWh | `index.html`, `img/articles/` |
+| #63 | 2026-12-18 | Tech article: national telecoms policy in validation; ARPT's first Cyber Challenge | `index.html` |
+| #64 | 2026-12-18 | Those two articles verified | `index.html` |
+| #65 | 2026-12-18 | Ministry of Energy added to the official sites and made the AME article's main source | `index.html`, `docs/requirements.md` |
+| #67 | 2026-12-20 | Mining article: Layidi sovereign fund and Nimba Mining agreement signed into law; Simandou 2026 shipments | `index.html`, `img/articles/` |
+| #68 | 2026-12-20 | Mining revenue article verified; article tables no longer have a Source column (sources stay at the bottom) | `index.html` |
+| this PR | — | Change log brought up to date (#58–#68); page count 31 | `docs/architecture.md`, `docs/infrastructure.svg` |
 
 Changes made outside the repo:
 
