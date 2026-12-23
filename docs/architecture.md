@@ -25,7 +25,7 @@ flowchart LR
     CRON["content-refresh.yml<br/>every 2 days, 06:30 UTC"]
   end
 
-  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 31 pages + 404"]
+  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 33 pages + 404"]
   CRON --> REFRESH -->|"draft PR: staging/leads-*.json"| Repo
   DNS["Cloudflare<br/>DNS + email routing"] --> GHP
 
@@ -52,8 +52,8 @@ Solid arrows are requests at run time. Dotted arrows are third-party scripts in 
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. An article can carry an optional data table (`table`), with no Source column: sources are listed at the bottom of the article. Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`, which also sets `<html lang>`. |
-| Build | `scripts/build.mjs` | Renders every route with jsdom into `dist/`, with its own title, description, canonical link and og:image, plus sitemap and robots.txt. Writes a redirect page for each old article address in `MOVED` (merged or removed articles). Builds the Tailwind CSS and copies `img/`, `ads.txt` and `favicon.ico`. |
+| Pages and content | `index.html` | All views (home, topics, world, archives, Ask, About, Contact, privacy) and the `ARTICLES` list. An article can carry an optional data table (`table`), with no Source column, and press outlets are not named in the article text: sources are listed at the bottom of the article. Client-side routing through `go()` and `render()`, and the FR/EN switch through `setLang()`, which also sets `<html lang>`. |
+| Build | `scripts/build.mjs` | Renders every route with jsdom (v31) into `dist/`, with its own title, description, canonical link and og:image, plus sitemap and robots.txt. Writes a redirect page for each old article address in `MOVED` (merged or removed articles). Builds the Tailwind CSS and copies `img/`, `ads.txt` and `favicon.ico`. |
 | Article checks | `scripts/validate-articles.mjs` | Fails the build on a missing or invalid field: text, sources, audiences, image licence and size. |
 | Deploy | `.github/workflows/pages.yml` | On a PR: `npm audit`, the tests, then the build. On `main`: the same, then publish to GitHub Pages. |
 | News leads | `.github/workflows/content-refresh.yml`, `scripts/refresh/` | Every other day, looks for new stories in the RSS feeds of AGP, the Presidency, the Ministry of Mines and Guinee7 (and on GDELT when it answers) and opens a draft PR with `staging/leads-*.json`. Nothing is published without review. |
@@ -133,7 +133,11 @@ Each line is a merged pull request on `main`, oldest first.
 | #65 | 2026-12-18 | Ministry of Energy added to the official sites and made the AME article's main source | `index.html`, `docs/requirements.md` |
 | #67 | 2026-12-20 | Mining article: Layidi sovereign fund and Nimba Mining agreement signed into law; Simandou 2026 shipments | `index.html`, `img/articles/` |
 | #68 | 2026-12-20 | Mining revenue article verified; article tables no longer have a Source column (sources stay at the bottom) | `index.html` |
-| this PR | — | Change log brought up to date (#58–#68); page count 31 | `docs/architecture.md`, `docs/infrastructure.svg` |
+| #69 | 2026-12-20 | Change log brought up to date (#58–#68); page count 31 | `docs/architecture.md`, `docs/infrastructure.svg` |
+| #72 | 2026-12-23 | Press outlet names removed from article text, tables and notes (sources stay at the bottom); differing figures attributed to "one source / another source" | `index.html` |
+| #73 | 2026-12-23 | Energy article on EDG grid losses, Amaria and Kankan; Tech article on the digital passport platform; EDG added to the official websites | `index.html`, `img/articles/`, `docs/requirements.md` |
+| #74 | 2026-12-23 | jsdom upgraded 25 → 31 after a parse5 advisory failed the deploy audit | `package.json`, `package-lock.json` |
+| this PR | — | EDG and passport articles verified; change log brought up to date (#69–#74); page count 33 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
 
 Changes made outside the repo:
 
