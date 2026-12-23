@@ -40,6 +40,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - SMB: https://www.smb-guinee.com
     - Nimba Mining Company: https://www.nimbamining.gn (English: https://nimbamining.gn/en/)
     - SONAP (Société nationale des pétroles): https://sonapguinee.com
+    - EDG (Électricité de Guinée): https://edg.com.gn
     - GUILAB (La Guinéenne de Large Bande): https://guilab.com.gn
     - Rio Tinto Guinée (SimFer): https://riotintoguinee.com (group Simandou page: https://www.riotinto.com/en/operations/projects/simandou)
     - AngloGold Ashanti: https://www.anglogoldashanti.com
