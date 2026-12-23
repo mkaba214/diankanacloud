@@ -1,0 +1,31 @@
+{
+  "generated": "2026-12-23T14:13:24.520Z",
+  "window": {
+    "from": "2026-12-21T15:59:06.000Z",
+    "to": "2026-12-23T14:13:24.520Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Guinée/Economie: la BCRG annonce un nouveau billet de 50.000 GNF (Communiqué)",
+      "url": "https://agpguinee.com/guinee-economie-la-bcrg-annonce-un-nouveau-billet-de-50-000-gnf-communique/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-22T21:27:24Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "Guinée : la BCRG lance un nouveau billet de 50 000 francs guinéens dès janvier 2027",
+      "url": "https://www.guinee7.com/2026/12/22/guinee-la-bcrg-lance-un-nouveau-billet-de-50-000-francs-guineens-des-janvier-2027/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-22T21:33:17Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    }
+  ]
+}
