@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-25T14:12:26.440Z",
+  "window": {
+    "from": "2026-12-23T14:13:05.000Z",
+    "to": "2026-12-25T14:12:26.440Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Lambanyi : EDG annonce la réhabilitation de plusieurs installations d’éclairage public",
+      "url": "https://agpguinee.com/lambanyi-edg-annonce-la-rehabilitation-de-plusieurs-installations-declairage-public/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-25T11:06:02Z",
+      "topic": "petrole",
+      "topicLabel": "Pétrole / énergie",
+      "forwardLooking": true
+    },
+    {
+      "title": "Guinée : la GFO et Bpifrance franchissent une nouvelle étape dans le développement des infrastructures numériques",
+      "url": "https://www.guinee7.com/2026/12/24/guinee-la-gfo-et-bpifrance-franchissent-une-nouvelle-etape-dans-le-developpement-des-infrastructures-numeriques/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-24T14:59:56Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": true
+    },
+    {
+      "title": "Nouveau billet de 50 000 GNF, inflation et hausse des devises : Dr Ousmane Kaba livre son analyse",
+      "url": "https://www.guinee7.com/2026/12/23/nouveau-billet-de-50-000-gnf-inflation-et-hausse-des-devises-dr-ousmane-kaba-livre-son-analyse/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-23T18:38:15Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "Kaloum/Économie : La commune remanie son budget 2026",
+      "url": "https://agpguinee.com/kaloum-economie-la-commune-remanie-son-budget-2026/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-24T12:30:25Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": false
+    }
+  ]
+}
