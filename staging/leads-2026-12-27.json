@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-27T13:50:57.831Z",
+  "window": {
+    "from": "2026-12-25T14:12:14.000Z",
+    "to": "2026-12-27T13:50:57.831Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Kérouané : une mission du ministère des Mines évalue le projet de convention locale avec Baowu Winning Consortium Simandou",
+      "url": "https://agpguinee.com/kerouane-une-mission-du-ministere-des-mines-evalue-le-projet-de-convention-locale-avec-baowu-winning-consortium-simandou/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-27T11:07:38Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": true
+    },
+    {
+      "title": "Noël à Kamsar : la CBG offre des cadeaux aux nouveau-nés et aux tout-petits",
+      "url": "https://www.guinee7.com/2026/12/27/noel-kamsar-cbg-cadeaux-nouveau-nes/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-27T12:16:36Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": true
+    },
+    {
+      "title": "Lambanyi : EDG annonce la réhabilitation de plusieurs installations d’éclairage public",
+      "url": "https://agpguinee.com/lambanyi-edg-annonce-la-rehabilitation-de-plusieurs-installations-declairage-public-2/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-26T21:57:06Z",
+      "topic": "petrole",
+      "topicLabel": "Pétrole / énergie",
+      "forwardLooking": true
+    },
+    {
+      "title": "Tombolia : Le conseil communal adopte un budget remanié à plus de 19 milliards GNF",
+      "url": "https://agpguinee.com/tombolia-le-conseil-communal-adopte-un-budget-remanie-a-plus-de-19-milliards-gnf-2/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-26T21:55:54Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    }
+  ]
+}
