@@ -98,6 +98,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
 - Each message is stored in Firestore (`messages`) and emailed to contact@diankanacloud.com through Brevo, with the visitor as Reply-To. Emails are capped at 100 per day. The key is stored only as the Firebase secret `BREVO_API_KEY`. [#8]
 - Page intro: topic idea, source, correction, partnership or sponsorship proposal. [#14]
 - The partnership banner above the menu stays visible. Its "Contact us" link pre-fills « Partenariat / sponsoring : », and only that link does. [#13, #15]
+- Seasonal banners go between the partnership banner and the header, in both languages, with a `data-until` date after which the page removes them. The holiday banner runs until 10 January 2027. [#81]
 - **Spam protection** [#21, #24, #26, #27]:
   - An "I'm not a robot" checkbox (reCAPTCHA key `6LerhTgu…`, Website · checkbox) must be ticked before sending.
   - The `mailContactMessage` function checks the tick with reCAPTCHA Enterprise before emailing. A message without a valid tick stays in Firestore but is not emailed.
