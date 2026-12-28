@@ -25,7 +25,7 @@ flowchart LR
     CRON["content-refresh.yml<br/>every 2 days, 06:30 UTC"]
   end
 
-  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 33 pages + 404"]
+  IDX --> BUILD --> PAGES --> GHP["GitHub Pages<br/>dist/: 35 pages + 404"]
   CRON --> REFRESH -->|"draft PR: staging/leads-*.json"| Repo
   DNS["Cloudflare<br/>DNS + email routing"] --> GHP
 
@@ -137,7 +137,9 @@ Each line is a merged pull request on `main`, oldest first.
 | #72 | 2026-12-23 | Press outlet names removed from article text, tables and notes (sources stay at the bottom); differing figures attributed to "one source / another source" | `index.html` |
 | #73 | 2026-12-23 | Energy article on EDG grid losses, Amaria and Kankan; Tech article on the digital passport platform; EDG added to the official websites | `index.html`, `img/articles/`, `docs/requirements.md` |
 | #74 | 2026-12-23 | jsdom upgraded 25 → 31 after a parse5 advisory failed the deploy audit | `package.json`, `package-lock.json` |
-| this PR | — | EDG and passport articles verified; change log brought up to date (#69–#74); page count 33 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
+| #75 | 2026-12-23 | EDG and passport articles verified; change log brought up to date (#69–#74); page count 33 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
+| #78 | 2026-12-27 | Tech article on GFO's fibre network and its Bpifrance financing; Mining article on the Kérouané local development agreement with Baowu Winning Consortium Simandou; Journal officiel, CMS legal library and Huawei added to the official websites | `index.html`, `img/articles/`, `docs/requirements.md` |
+| this PR | — | GFO and Kérouané articles verified; change log brought up to date (#75, #78); page count 35 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
 
 Changes made outside the repo:
 
