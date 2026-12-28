@@ -75,6 +75,19 @@
   </div>
 </div>
 
+<!-- HOLIDAY BANNER: season's greetings; hidden automatically after data-until -->
+<div id="holiday-banner" data-until="2027-01-10" class="bg-[#f2b705]/20 border-b border-[#f2b705]/40 text-[var(--ink)] text-xs sm:text-sm">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 text-center leading-snug">
+    <span aria-hidden="true">🎄</span>
+    <span class="i18n font-medium" data-fr="Joyeuses fêtes de la part de Diankana Cloud ! Merci à notre communauté et à tous nos partenaires, présents et futurs. Que 2027 vous apporte réussite, santé et de beaux projets à bâtir ensemble." data-en="Happy holidays from Diankana Cloud! Thank you to our community and to all our partners, present and future. May 2027 bring you success, good health and great projects to build together.">Joyeuses fêtes de la part de Diankana Cloud ! Merci à notre communauté et à tous nos partenaires, présents et futurs. Que 2027 vous apporte réussite, santé et de beaux projets à bâtir ensemble.</span>
+    <span aria-hidden="true">✨</span>
+  </div>
+</div>
+<script>
+  (function(){var b=document.getElementById('holiday-banner');
+    if(b && new Date() > new Date(b.dataset.until+'T23:59:59')) b.remove();})();
+</script>
+
 <!-- HEADER -->
 <header class="sticky top-0 z-40 bg-[var(--paper)]/95 backdrop-blur border-b border-black/5">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
