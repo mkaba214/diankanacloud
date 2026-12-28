@@ -139,7 +139,10 @@ Each line is a merged pull request on `main`, oldest first.
 | #74 | 2026-12-23 | jsdom upgraded 25 → 31 after a parse5 advisory failed the deploy audit | `package.json`, `package-lock.json` |
 | #75 | 2026-12-23 | EDG and passport articles verified; change log brought up to date (#69–#74); page count 33 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
 | #78 | 2026-12-27 | Tech article on GFO's fibre network and its Bpifrance financing; Mining article on the Kérouané local development agreement with Baowu Winning Consortium Simandou; Journal officiel, CMS legal library and Huawei added to the official websites | `index.html`, `img/articles/`, `docs/requirements.md` |
-| this PR | — | GFO and Kérouané articles verified; change log brought up to date (#75, #78); page count 35 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
+| #79 | 2026-12-27 | GFO and Kérouané articles verified; change log brought up to date (#75, #78); page count 35 | `index.html`, `docs/architecture.md`, `docs/infrastructure.svg` |
+| #80 | 2026-12-27 | GFO article: GFO's own website becomes the main source (€8,982,000 agreement, shareholders EDG and Mouna Group Technologies, about 1,200 km at end 2023); guineefibre.com added to the official websites | `index.html`, `docs/requirements.md` |
+| #81 | 2026-12-27 | Holiday banner (FR/EN) between the partner banner and the header, removed automatically after 10 January 2027 | `index.html` |
+| this PR | — | Change log brought up to date (#79–#81); holiday banner noted in the requirements | `docs/architecture.md`, `docs/requirements.md` |
 
 Changes made outside the repo:
 
