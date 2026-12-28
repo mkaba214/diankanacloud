@@ -35,6 +35,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - DTfA/WARDIP Guinée (World Bank-funded West Africa regional digital infrastructure programme): https://www.wardip-guinee.org.gn/en_GB
     - Simandou 2040 programme: https://www.simandou2040.gn (and its sub-pages)
     - ITIE Guinée (extractive industries transparency): https://itie-guinee.org
+    - Journal officiel (Secrétariat général du Gouvernement: laws and decrees): https://journal-officiel.sgg.gov.gn
   - **Companies:**
     - CBG: https://www.cbg-guinee.com (English: https://cbg-guinee.com/en/)
     - SMB: https://www.smb-guinee.com
@@ -53,6 +54,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - SEC EDGAR (US filings): https://www.sec.gov/edgar
     - planetGOLD (artisanal gold programme, UNEP and GEF): https://www.planetgold.org
     - European Investment Bank (EIB): https://www.eib.org
+    - CMS (UN Convention on Migratory Species) legal library, which hosts a bilingual copy of the amended 2011 Mining Code: https://www.cms.int
   - **US government:**
     - White House (statements from ONCD and other offices): https://www.whitehouse.gov
   - **Tech companies:**
@@ -64,6 +66,7 @@ This file records what has been decided for diankanacloud.com, so settled questi
     - Microsoft documentation: https://learn.microsoft.com
     - Amazon Web Services: https://aws.amazon.com
     - Orange group (Engage for Change): https://engageforchange.orange.com
+    - Huawei (national backbone page): https://www.huawei.com
   - **No website found or reachable** (5 December 2026), so there's no need to search again unless the owner provides an address:
     - Nimba Gold Refinery: no website found. Use the Presidency instead.
     - National Assembly and the Ministry of Posts and Telecoms: their sites don't open.
