@@ -1,0 +1,41 @@
+{
+  "generated": "2026-12-29T15:21:24.801Z",
+  "window": {
+    "from": "2026-12-27T13:50:43.000Z",
+    "to": "2026-12-29T15:21:24.801Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Télimélé : le Conseil communal dresse le bilan de 2026 et adopte un budget prévisionnel de plus de 2,5 milliards GNF pour 2027",
+      "url": "https://agpguinee.com/telimele-le-conseil-communal-dresse-le-bilan-de-2026-et-adopte-un-budget-previsionnel-de-plus-de-25-milliards-gnf-pour-2027/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-29T11:36:36Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "Dr Thierno Abdoulaye Barry : « L’économie guinéenne ne s’est jamais aussi bien portée que maintenant »",
+      "url": "https://www.guinee7.com/2026/12/28/dr-thierno-abdoulaye-barry-leconomie-guineenne-ne-sest-jamais-aussi-bien-portee-que-maintenant/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-28T10:14:18Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": false
+    },
+    {
+      "title": "Oxypur Guinée : le pari d’un entrepreneur pour conquérir le marché des gaz médicaux et industriels",
+      "url": "https://www.guinee7.com/2026/12/27/oxypure-guinee-le-pari-dun-entrepreneur-pour-conquerir-le-marche-des-gaz-medicaux-et-industriels/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-27T19:52:00Z",
+      "topic": "petrole",
+      "topicLabel": "Pétrole / énergie",
+      "forwardLooking": false
+    }
+  ]
+}
