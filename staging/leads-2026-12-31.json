@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-31T14:50:03.884Z",
+  "window": {
+    "from": "2026-12-29T15:21:09.000Z",
+    "to": "2026-12-31T14:50:03.884Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Guinée : Le budget de l État 2027 adopté à lunanimité par les députés !",
+      "url": "https://www.lexpressguinee.com/actualites-fr_Guin__e__Le_budget_de_l___tat_2027_adopt______l_unanimit___pa.html",
+      "outlet": "lexpressguinee.com",
+      "language": "fr",
+      "seen": "2026-12-31T14:15:00Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "Mamou : la commune urbaine adopte un budget de plus de 6,29 milliards GNF pour 2027",
+      "url": "https://agpguinee.com/mamou-la-commune-urbaine-adopte-un-budget-de-plus-de-629-milliards-gnf-pour-2027/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-31T12:24:44Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": true
+    },
+    {
+      "title": "EDG : Bah Oury alerte sur les 5 000 milliards GNF",
+      "url": "https://guineematin.com/2026/12/31/edg-bah-oury-denonce-une-hemorragie-financiere-permanente-les-subventions-atteignent-5-000-milliards-gnf/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-12-31T11:45:00Z",
+      "topic": "petrole",
+      "topicLabel": "Pétrole / énergie",
+      "forwardLooking": false
+    },
+    {
+      "title": "Boké/Culture: Le Consortium SMB-Winning célèbre les lauréats du Concours d’éloquence",
+      "url": "https://agpguinee.com/boke-culture-le-consortium-smb-winning-celebre-les-laureats-du-concours-deloquence/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-30T15:43:00Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": false
+    }
+  ]
+}
