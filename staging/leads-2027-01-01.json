@@ -1,0 +1,51 @@
+{
+  "generated": "2027-01-01T15:16:33.112Z",
+  "window": {
+    "from": "2026-12-31T14:49:51.000Z",
+    "to": "2027-01-01T15:16:33.112Z"
+  },
+  "source": "agpguinee.com, presidence.gov.gn, mines.gov.gn, guinee7.com, GDELT",
+  "status": "staged, not reviewed",
+  "leads": [
+    {
+      "title": "Adresse à la Nation : bilan de 2026, Simandou 2040, pouvoir dachat … les grandes annonces de Mamadi Doumbouya pour 2027",
+      "url": "https://www.guinee7.com/2026/12/31/adresse-a-la-nation-bilan-de-2026-simandou-2040-pouvoir-dachat-les-grandes-annonces-de-mamadi-doumbouya-pour-2027/",
+      "outlet": "guinee7.com",
+      "language": "fr",
+      "seen": "2026-12-31T22:30:00Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": true
+    },
+    {
+      "title": "Guinée: »En 2026, le MCENI a lancé plusieurs projets structurants pour renforcer l’accès aux services numériques » (Ministre Fana Soumah)",
+      "url": "https://agpguinee.com/guinee-en-2026-le-mceni-a-lance-plusieurs-projets-structurants-pour-renforcer-lacces-aux-services-numeriques-ministre-fana-soumah/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2026-12-31T15:02:21Z",
+      "topic": "tech",
+      "topicLabel": "Tech / IT",
+      "forwardLooking": true
+    },
+    {
+      "title": "Guinée/Investissement minier : Sun Da Mining, le fleuron de la coopération sino-guinéenne qui réinvente la mine responsable",
+      "url": "https://agpguinee.com/guinee-investissement-minier-sun-da-mining-le-fleuron-de-la-cooperation-sino-guineenne-qui-reinvente-la-mine-responsable/",
+      "outlet": "agpguinee.com",
+      "language": "fr",
+      "seen": "2027-01-01T07:39:40Z",
+      "topic": "mines",
+      "topicLabel": "Mines",
+      "forwardLooking": false
+    },
+    {
+      "title": "Dansa Kourouma au gouvernement : « Nous voulons une croissance qui fasse reculer la pauvreté »",
+      "url": "https://guineematin.com/2026/12/31/dansa-kourouma-au-gouvernement-nous-voulons-une-croissance-qui-fasse-reculer-la-pauvrete/",
+      "outlet": "guineematin.com",
+      "language": "fr",
+      "seen": "2026-12-31T16:30:00Z",
+      "topic": "finance",
+      "topicLabel": "Économie / finance",
+      "forwardLooking": false
+    }
+  ]
+}
